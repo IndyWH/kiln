@@ -1,0 +1,12 @@
+19:19:58 [0m[34m[INFO] [0mscx_cake 1.2.2 x86_64-unknown-linux-gnu
+19:19:58 [0m[34m[INFO] [0mBuild SHA256 3f6b269430462d42a2252c835f340a20004bd68d21e40fc235fb4f9693ebaebb
+19:19:58 [0m[34m[INFO] [0mCPU          24 cores / 32 hardware threads
+19:19:58 [0m[34m[INFO] [0mCache        1 shared last-level cache domain
+19:19:58 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+19:19:58 [0m[34m[INFO] [0mIdle         No CPU idle driver; no idle-exit cost applied
+19:19:58 [0m[34m[INFO] [0mHybrid CPU   16 high-capacity logical CPUs preferred
+19:19:58 [0m[34m[INFO] [0mPlacement    No additional core ranking applied
+19:19:58 [0m[34m[INFO] [0mTask state   Native kernel support
+19:19:58 [0m[34m[INFO] [0m🍰 Running
+19:24:46 [0m[34m[INFO] [0mStopped
+EXIT: unregistered from user space

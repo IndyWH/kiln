@@ -1,0 +1,6 @@
+Prediction, written 20 Nov 2026 before the full run (after a 5-second trial of BORE and lavd):
+- Idle CPU (7-Zip) and idle NVMe (IOPS, latency, sequential): every scheduler within 3% of BORE.
+  The disk is the limit there, not the scheduler.
+- Under the compile load: BORE best or tied on wake-up delay, NVMe latency and audio.
+  bpfland and flash (built for interactive work) closest to BORE; lavd behind on this test.
+- Audio: none clean at 32 samples under full load; at most one or two clean at 64.

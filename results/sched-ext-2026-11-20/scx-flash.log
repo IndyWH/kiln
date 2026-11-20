@@ -1,0 +1,12 @@
+19:04:59 [0m[34m[INFO] [0mscx_flash 1.1.4 x86_64-unknown-linux-gnu SMT on
+19:04:59 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_flash -m performance
+19:04:59 [0m[34m[INFO] [0mSetting idle QoS to 32 us
+19:04:59 [0m[34m[INFO] [0mNUMA nodes: 1
+19:04:59 [0m[34m[INFO] [0mDisabling NUMA optimizations
+19:04:59 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+19:04:59 [0m[34m[INFO] [0mscheduler flags: 0x36
+19:04:59 [0m[34m[INFO] [0mprimary CPU domain = 0x0000ffff
+19:04:59 [0m[34m[INFO] [0mcpufreq performance level: max
+19:04:59 [0m[34m[INFO] [0mSMT sibling CPUs: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+EXIT: unregistered from user space
+19:09:55 [0m[34m[INFO] [0mUnregister scx_flash scheduler

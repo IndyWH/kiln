@@ -1,0 +1,12 @@
+19:10:00 [0m[34m[INFO] [0mNUMA nodes: 1
+19:10:00 [0m[34m[INFO] [0mDisabling NUMA optimizations
+19:10:00 [0m[34m[INFO] [0mscx_cosmos 1.1.7 x86_64-unknown-linux-gnu SMT on
+19:10:00 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_cosmos -m performance
+19:10:00 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+19:10:00 [0m[34m[INFO] [0mPrimary CPUs: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+19:10:00 [0m[34m[INFO] [0mscheduler flags: 0x36
+19:10:00 [0m[34m[INFO] [0mSetting up performance counters for 32 CPUs...
+19:10:00 [0m[34m[INFO] [0mPerformance counters configured successfully for all CPUs
+19:10:00 [0m[34m[INFO] [0mSMT sibling CPUs: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+EXIT: unregistered from user space
+19:15:00 [0m[34m[INFO] [0mUnregister scx_cosmos scheduler

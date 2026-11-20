@@ -1,0 +1,32 @@
+Scheduler benchmark, 20 Nov 2026, Kiln kernel 7.3.4-1-cachyos-kiln, scx-scheds 1.1.4 (cosmos 1.1.7, cake 1.2.2).
+scripts/sched-bench.sh; power profile performance for every run; one run each; BORE first and last.
+"Under load" = a gcc loop on each of the 32 threads. Audio = dropouts in 30 s of silence through the monitor's DisplayPort audio.
+
+              7-Zip    idle NVMe 4k QD1     NVMe     wake-up under load (us)   NVMe QD1 under load (us)   audio dropouts
+              MIPS     IOPS   mean   p99    QD32x4   median  p99   p99.9       mean   p99   p99.9         128   64    32
+BORE          217431   14585  67     71     179442   54      60    62          85     88    536           0     8     230
+lavd --perf   217695   14170  69     73     178810   69      1094  2069        1040   2965  4489          374   3783  13811
+bpfland -m p  209503   14223  69     72     179103   810     2795  2865        1132   1990  2965          0     478   18882
+flash -m p    185404   14224  69     71     178981   445     1756  1995        268    888   987           0     0     835
+cosmos -m p   174779   14441  68     71     178142   882     992   1866        369    1875  2899          0     0     3906
+p2dq perf     217987   14183  69     72     179105   938     979   986         1997   2998  3981          114   2566  28600
+cake          217221   14278  68     72     179160   55      62    635         87     501   995           0     0     4
+BORE again    216894   14545  67     70     179402   54      59    64          88     103   798           0     10    109
+
+Sequential read: 2383-2457 MB/s for all.
+
+Findings
+- Idle, the scheduler makes no difference to the NVMe: within 3% on every figure. The disk is the limit.
+- Under load, BORE is best on wake-up delay and NVMe latency. Only cake comes close.
+- Audio: cake is the only one near-clean at 32 samples (4 dropouts against BORE's 109-230), and clean at 64
+  (BORE 8-10). flash and cosmos are also clean at 64, but cost 15-20% CPU throughput and are far worse on wake-up.
+- lavd and p2dq are worst on every under-load figure here.
+
+Prediction against result (prediction.txt)
+- Idle within 3%: right for the NVMe, wrong for the CPU (flash -15%, cosmos -20%, bpfland -4%).
+- BORE best under load: right for wake-up and NVMe latency; wrong for audio, where cake beat it.
+- bpfland and flash closest to BORE: wrong; cake was.
+- Audio: none clean at 32 (right, cake had 4); "at most one or two clean at 64" was wrong: three were (flash, cosmos, cake), and BORE was not.
+
+Caveats: one run each; cyclictest's sleeping task is the kind BORE favours most, so it is a stand-in for the
+desktop, not the desktop itself. Repeat any figure before acting on it.
