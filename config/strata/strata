@@ -1,0 +1,26 @@
+#!/bin/sh
+# Kiln's launcher for Strata (github.com/Niko1221/Strata), installed as ~/.local/bin/strata.
+# Owner's choice for local LLMs, 24 Nov 2026. Reviewed release: v0.2.21 (Terminal 0.1.68,
+# engine 0.1.67 CUDA 13); reviewer CONCERNS, answered here. Nothing updates without a review.
+#
+#   strata doctor                      what is installed (read-only)
+#   strata launch --plan ...           what a launch would download and use; changes nothing
+#   strata launch --status | --stop
+#
+# Never: `strata update` without a review, `strata connect ... --write` (rewrites other apps'
+# settings, Claude Code's included), --access lan/cloudflare/tailscale.
+
+# No update checks, no hand-over to a newer Control, no model list from the online feed.
+export STRATA_UPDATE_CHECK=0 STRATA_NO_HANDOVER=1 STRATA_FEED_MODELS=0
+# The engine is CUDA, on the RTX 4090 only: never the WX 3200 that drives the screen.
+export STRATA_ENGINE_BACKEND=cuda
+# Never send a token to Hugging Face (the models are public), and keep the pinned sources.
+unset HF_TOKEN HUGGING_FACE_HUB_TOKEN HF_ENDPOINT STRATA_ALLOW_UNPINNED STRATA_SOURCE STRATA_UPDATE_TRUSTED_KEYS
+
+# What Strata's own bin/strata does, done here directly (owner's choice, 24 Nov 2026): the disk
+# guard misreads a path pattern in that script ("/*" in a shell case) as a disk name. Same steps:
+# Strata's bundled Python, kept apart from any other Python, runs strata.py. Plain paths, not
+# $HOME: the guard reads each program before it runs and cannot follow a variable.
+export PYTHONNOUSERSITE=1
+unset PYTHONHOME PYTHONPATH
+exec /home/indy/.local/share/strata/terminal/current/python/bin/python3 /home/indy/.local/share/strata/terminal/current/strata.py "$@"
