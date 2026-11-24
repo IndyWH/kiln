@@ -21,6 +21,16 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 20 and 24 Nov 2026 — Claude Code, updates, limine, the rescue check, kernel 7.3.6
+
+- 20 Nov: system check and maintenance (145 updates, six stale .pacnew files removed, package cache trimmed), Chrome 158 (reviewer: CONCERNS, answered: checksum against Google's index, package listed before install). Watcher now warns about a new NVIDIA driver before it is installed. Scheduler benchmark (results/sched-ext-2026-11-20): BORE stays; cake for audio work, on demand with `scxctl start -s cake` (lessons/audio.md). Pond Linux looked at and declined (an early preview from a two-person company).
+- 24 Nov: 125 updates including NVIDIA 620.73.04 and kernels 7.3.5 / LTS 6.18.60-3. The kernel upgrade removed the installer's old /boot/vmlinuz-* copies and the rescue check raised a false alarm; the hook and the watcher now check the menu's LTS entry, its cmdline and its files' BLAKE2 hashes (lessons/snapshots.md; reviewer CONCERNS twice, answered; the owner ran install.sh). limine 12.11.1 by the owner's choice (reviewer CONCERNS: 3-day-old release, F8 "UEFI OS" fallback untested; back-out written in lessons/snapshots.md); booted fine. Chrome 158.0.8127.88.
+- Kiln's kernel 7.3.6-1, the first real run of kernel/rebuild.sh, all three stages, now the last good one. Stage 1 build plus install took 19 minutes. A restart mid-build is now blocked: the stages run as `systemd-run --user` jobs inside `systemd-inhibit --mode=block`. AutoFDO conversion failed with llvm-profgen --perfdata ("Invalid perf script input", also on 14 Nov); profile.sh now converts through `perf script` text (--perfscript), and rebuild.sh has `tools-reviewed` for a helper changed mid-rebuild (reviewer GO). Tests point at CachyOS d16eb41; they compare with CachyOS's live repo, so they fail again whenever CachyOS moves on: update the commit then.
+- modprobed-db is recording the drivers mlrig uses (plan: build only those from 7.3.6 or 7.4 on; kernel/README.md).
+- Strata (owner's choice for local LLMs; never Ollama): v0.2.21 downloaded and unpacked in ~/.cache/kiln-strata/v0.2.21, reviewer CONCERNS: the engine must go in ~/.local/share/strata/components/engine/0.1.67-linux-x86_64-cuda-cuda13/, the Q2_0 pack is 66 GB with its table, the table in RAM is tight (~77 of 94 GB), and self-updates are switched off by environment settings in a wrapper. Not installed yet.
+- Daily forum help for the owner: one unanswered topic a day (older than 24 h), Claude drafts in Chrome, the owner submits. Log in ~/Documents/forum-help-log.md. First: the snapper rollback topic.
+- Open: the rules hook used the assistant's chat text as the change description for some Write tool changes (#574, #575, #577 in the change log); look into it.
+
 ### 17 Nov 2026 — Claude Code, snapshots, updates, secrets block, the forum
 
 - Snapshots: real changes were deleted within an hour (limit 50 counted empty pairs). Now 50-500 with the free-space fallback; boot menu shows "before" snapshots, max 30. Reviewer: CONCERNS, answered. lessons/snapshots.md. Known: `undo` fails if the last change's pair was tidied away; the root fix (hook deletes its own empty pairs) is for a reviewed change.

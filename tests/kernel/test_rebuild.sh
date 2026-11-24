@@ -33,8 +33,8 @@ setup() {  # last good made from upstream commit $1, its PKGBUILD edited by sed 
 run() { KILN_KERNEL_CACHE=$T kernel/rebuild.sh "$@" > "$T/out" 2>&1; echo "exit $?" >> "$T/out"; }
 
 # Every call uses the test cache: never the real one, where a check could start a real rebuild.
-echo "1. Last good is today's CachyOS commit"
-setup 8c1b372
+echo "1. Last good is the current CachyOS commit"
+setup d16eb41
 run; expect "nothing new" "Nothing new"
 
 echo "2. Last good is 7.3.3 (6d02fae), its own profiles"
@@ -49,17 +49,17 @@ run reviewed; expect "test cache refuses reviewed" "only check, status and cance
 run cancel; expect "cancel at review" "Rebuild forgotten"
 
 echo "3. Last good differs only in the NVIDIA version, profiles made with it"
-setup 8c1b372 's/^_nv_ver=.*/_nv_ver=620.60.01/'
+setup d16eb41 's/^_nv_ver=.*/_nv_ver=620.60.01/'
 run; expect "quick rebuild" "Mode: quick"
 run cancel
 
 echo "4. Last good differs in one config line"
-setup 8c1b372 "" '1i # kiln test line'
+setup d16eb41 "" '1i # kiln test line'
 run; expect "full rebuild" "Mode: full"
 run cancel
 
 echo "5. Last good differs in a build line that is not about NVIDIA"
-setup 8c1b372 's/^_tagrel=1/_tagrel=1 # x/'
+setup d16eb41 's/^_tagrel=1/_tagrel=1 # x/'
 run; expect "full rebuild" "Mode: full"
 run cancel
 
