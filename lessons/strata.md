@@ -24,3 +24,15 @@ Without `--plan` and with `--yes` it downloads, then serves on 127.0.0.1:8080 (n
 - 128K context: an 85K-token prompt was read in 12.2 s (6,900 tokens/s) and the answer came at 169 tokens/s; it found the one hidden sentence.
 - Quality: logic and code right (the code was run and checked); a CachyOS question (why snapper rollback does not change what boots) answered fluently and wrongly (ZFS, limine.cfg). Check its specialist facts.
 - Model maximum: 256K (trained); 512K only with rope scaling, which Strata calls experimental.
+
+## Inkling-2-Mini SQ-20 (24 Nov 2026; reviewer CONCERNS, answered)
+
+- Its own "shape engine", strata-inkling 0.1.67 CUDA 13, in ~/.local/share/strata/components/shapes/inkling2/engine/0.1.67-linux-x86_64-cuda-cuda13/ (signed by the same key). Every Inkling launch reads the update feed and would fetch a newer engine by itself: the launcher sets STRATA_UPDATE_FEED to the reviewed local copy, and STRATA_REQUIRE_SIGNED_COMPONENTS=1.
+- 19.3 GB, "lossless", runs wholly on the 4090 (23.4 GB on the card at 128K, 7 GB RAM). Launch: `--family inkling-2-mini --model SQ-20 --drafting auto` (its DSpark drafter is inside the model; `dspark` is not a valid value). Qwen must be stopped first: the card holds one.
+- The tokenizer.json in packs/inkling-2-mini-sq-20/tokenizer is a 250-byte summary Strata writes from the model file, not Hugging Face's 26 MB file, so its hash differs from Hugging Face's; that is expected.
+- Same tests as Qwen Q2_0: short answers 128 to 197 tokens/s and far less thinking (78 to 402 hidden tokens), so 0.5 to 2.7 s against Qwen's up to 11 s. Puzzle and code right (code run and checked). The snapper question still wrong, though vaguer. Long text: 94K tokens read in 36 s (2,600/s, Qwen 6,900/s) and the answer after it came at only 20 tokens/s (Qwen 169); it found the hidden sentence.
+- Use: Inkling for many short, quick answers; Qwen for long documents.
+
+## Keeping graphics memory free
+
+`--set vram-reserve-mib=N` keeps N MiB of the card free for other programs. Qwen Q2_0 with 10240: 13.9 GB on the card instead of 23.4; short answers 130 tok/s (was 146), code 120 (150), long text read at the same speed, the answer after it 114 (169).

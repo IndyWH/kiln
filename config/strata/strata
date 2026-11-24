@@ -12,10 +12,17 @@
 
 # No update checks, no hand-over to a newer Control, no model list from the online feed.
 export STRATA_UPDATE_CHECK=0 STRATA_NO_HANDOVER=1 STRATA_FEED_MODELS=0
+# Every launch of a shape-engine model (Inkling) reads the update feed and would fetch a newer
+# engine by itself: point it at the reviewed local copy, so it finds itself up to date
+# (reviewer, 24 Nov 2026). Change this folder only after reviewing a new release.
+export STRATA_UPDATE_FEED=/home/indy/.cache/kiln-strata/v0.2.21
+# Refuse any engine whose manifest is not signed (both installed ones are).
+export STRATA_REQUIRE_SIGNED_COMPONENTS=1
 # The engine is CUDA, on the RTX 4090 only: never the WX 3200 that drives the screen.
 export STRATA_ENGINE_BACKEND=cuda
 # Never send a token to Hugging Face (the models are public), and keep the pinned sources.
-unset HF_TOKEN HUGGING_FACE_HUB_TOKEN HF_ENDPOINT STRATA_ALLOW_UNPINNED STRATA_SOURCE STRATA_UPDATE_TRUSTED_KEYS
+unset HF_TOKEN HUGGING_FACE_HUB_TOKEN HF_ENDPOINT STRATA_ALLOW_UNPINNED STRATA_SOURCE STRATA_UPDATE_TRUSTED_KEYS \
+    STRATA_INKLING_SOURCE STRATA_INKLING_GGUF_SOURCE STRATA_INKLING_DRAFTER_SOURCE STRATA_COMPONENTS_DIR
 
 # What Strata's own bin/strata does, done here directly (owner's choice, 24 Nov 2026): the disk
 # guard misreads a path pattern in that script ("/*" in a shell case) as a disk name. Same steps:
