@@ -10,6 +10,10 @@
 - `build.sh 1|2|3`: builds as the owner in ~/.cache/kiln-kernel/stageN. Installing is separate. Move old packages out of the stage folder first, or makepkg refuses.
 - `profile.sh`: records the AutoFDO and Propeller profiles while a kernel build runs.
 
+## Only the drivers mlrig uses (planned)
+
+Owner, 24 Nov 2026: build only the drivers this machine uses, with CachyOS's `_localmodcfg=yes`. It reads the list in ~/.local/share/modprobed-db/modprobed.db, kept by `modprobed-db` (cachyos repo; user service on, scanning hourly via `config/systemd/user/modprobed-db.timer.d/kiln.conf`). Started with 159 of 6,598. Gain: build time only; a driver never loaded costs nothing when running. Cost: a device first used after the build does not work on this kernel until the next rebuild (the stock kernel has all drivers). Plan: collect for 2 to 3 weeks (the Scarlett, USB sticks, Bluetooth, Cowork's VM drivers), then switch it on for 7.3.6 or 7.4 and compare build times with the full build of 7.3.5.
+
 ## Costs
 
 - After an nvidia-utils update, the 4090 does not work on this kernel until it is rebuilt. The desktop's card and the stock kernels are not affected. `kiln-watch` warns when a new driver is among the waiting updates, before it is installed, so the update and `kernel/rebuild.sh` can be done in one sitting; and again after, if the module and driver differ.

@@ -12,6 +12,7 @@ Checks: failed services, the Crucial P2's health (only that disk, by serial), bt
 free space, the boot partition's free space, snapshots, the rescue entry and disk guard, Kiln's own kernel's NVIDIA module, pending updates (and a new NVIDIA driver among them), new Arch and
 CachyOS news, AUR packages behind (and Chrome against Google), packages still generic. News is fetched as data and only its titles kept.
 """
+import hashlib
 import json
 import os
 import re
@@ -29,7 +30,7 @@ STATE = "/var/lib/kiln-watch/state.json"
 OWNER, OWNER_UID = "indy", 1000
 FEEDS = (("Arch news", "https://archlinux.org/feeds/news/"),
          ("CachyOS blog", "https://cachyos.org/rss.xml"))
-RESCUE_KERNEL = "/boot/vmlinuz-linux-cachyos-lts"
+RESCUE_ENTRY = "//linux-cachyos-lts"
 BOOT_MENU = "/boot/limine.conf"
 GUARD = "/usr/local/lib/kiln-guard/kiln_guard.py"
 BIG_PACKAGES = re.compile(r"^(linux-cachyos\S*|nvidia\S*|limine\S*|systemd|glibc|mesa|hyprland)\s")
@@ -148,14 +149,109 @@ def check_snapshots(r):
         r.fact("Snapshots: %s." % ", ".join(counts))
 
 
-def check_rescue_and_guard(r):
+def rescue_entry(menu_text, root_uuid=""):
+    """Reads the boot menu's top-level rescue entry. Returns (files, problem): the files it
+    loads as (path under /, BLAKE2b-512 or ""), and what is wrong with the entry itself, or
+    "". limine.conf names them `path:` (kernel) and `module_path:` (initramfs) as
+    boot():/folder/file#hash, and limine refuses a file whose hash differs. Only a
+    128-character hash (BLAKE2b-512) is compared; another length (BLAKE3 is 64) only needs
+    the file. Only the top-level entry counts, not the copies in the snapshot entries.
+    Kept the same as kiln_rules.py's copy; a test checks the two agree."""
+    files, inside, found, kernel, initramfs, protocol, cmdline = [], False, False, False, False, "", ""
+    for line in menu_text.splitlines():
+        word = line.strip()
+        if word.startswith("/"):
+            inside = word == RESCUE_ENTRY
+            found = found or inside
+            continue
+        if not inside:
+            continue
+        key, _, value = word.partition(":")
+        value = value.strip()
+        if key in ("path", "module_path"):
+            if not value.startswith("boot():/") or ".." in value:
+                return [], "a file line in the rescue entry is not on the boot partition"
+            name, _, digest = value[len("boot():"):].partition("#")
+            digest = digest.lower()
+            files.append(("/boot" + name, digest if len(digest) == 128 else ""))
+            kernel = kernel or key == "path"
+            initramfs = initramfs or key == "module_path"
+        elif key == "protocol":
+            protocol = value
+        elif key == "cmdline":
+            cmdline = value
+    if not found:
+        return [], "the rescue LTS entry is not in the boot menu"
+    if not (kernel and initramfs):
+        return [], "the rescue entry has no kernel or no initramfs line"
+    if protocol != "linux":
+        return [], "the rescue entry's protocol is not linux"
+    words = cmdline.split()
+    if "rootflags=subvol=/@" not in words or (root_uuid and "root=UUID=" + root_uuid not in words):
+        return [], "the rescue entry does not start this system (root= or rootflags= is wrong)"
+    return files, ""
+
+
+def blake2b_of(path):
+    h = hashlib.blake2b()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def rescue_problem():
+    """"" when the rescue LTS kernel would boot, else what is wrong. Every file the entry
+    loads is opened and hashed, with or without a hash in the menu."""
     try:
-        with open(BOOT_MENU) as f:
-            in_menu = any(line.strip() == "//linux-cachyos-lts" for line in f)
+        with open(BOOT_MENU, encoding="utf-8", errors="replace") as f:
+            menu = f.read()
     except OSError:
-        in_menu = False
-    if not (in_menu and os.path.exists(RESCUE_KERNEL)):
-        r.bad("The rescue LTS kernel is missing from the boot menu.")
+        return "the boot menu could not be read"
+    code, out = run("findmnt", "-n", "-o", "UUID", "/")
+    lines = [l.strip() for l in out.splitlines() if l.strip()] if code == 0 else []
+    files, problem = rescue_entry(menu, lines[0] if lines else "")
+    if problem:
+        return problem
+    for path, want in files:
+        try:
+            have = blake2b_of(path)
+        except OSError:
+            return "a file the rescue entry loads is missing: %s" % path
+        if want and have != want:
+            return "a file the rescue entry loads does not match the menu's checksum: %s" % path
+    return ""
+
+
+# Limine looks for its menu next to its own EFI file first, then in these places, before
+# /boot/limine.conf; a stray copy in any of them would quietly replace the real menu.
+SHADOW_MENUS = ("/boot/EFI/limine/limine.conf", "/boot/EFI/BOOT/limine.conf",
+                "/boot/boot/limine/limine.conf", "/boot/boot/limine.conf",
+                "/boot/limine/limine.conf")
+LOADERS = ("/boot/EFI/limine/limine_x64.efi", "/boot/EFI/BOOT/BOOTX64.EFI")
+
+
+def boot_loader_problem():
+    found = []
+    stray = [p for p in SHADOW_MENUS if os.path.exists(p)]
+    if stray:
+        found.append("a second boot menu would be read instead of /boot/limine.conf: %s"
+                     % ", ".join(stray))
+    empty = [p for p in LOADERS if not (os.path.isfile(p) and os.path.getsize(p) > 0)]
+    if empty:
+        found.append("a boot loader file is missing or empty: %s" % ", ".join(empty))
+    return "; ".join(found)
+
+
+def check_rescue_and_guard(r):
+    problem = rescue_problem()
+    loader = boot_loader_problem()
+    if loader:
+        r.bad("Boot loader: %s." % loader)
+    if problem:
+        busy = (" pacman was updating at the time, so this may be mid-update: check again."
+                if os.path.exists("/var/lib/pacman/db.lck") else "")
+        r.bad("The rescue LTS kernel may not boot: %s.%s" % (problem, busy))
     else:
         r.fact("Rescue LTS kernel: in the boot menu.")
     code, out = run(sys.executable or "/usr/bin/python3", GUARD, "status")

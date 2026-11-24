@@ -52,6 +52,6 @@ cmp "$HERE/kiln_rules.py" "$GUARD/kiln_rules.py"
 snapper -c home list >/dev/null
 sudo -u "$OWNER" sudo -n snapper -c home list >/dev/null
 sudo -u "$OWNER" test -w /var/log/kiln/changes.log
-test -e /boot/vmlinuz-linux-cachyos-lts
+python3 "$GUARD/kiln_rules.py" rescue
 python3 "$GUARD/kiln_guard.py" status | tail -1
 echo "Done. Restart Claude Code so it loads the new hooks and rules."

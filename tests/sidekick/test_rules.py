@@ -261,17 +261,18 @@ class Flow(unittest.TestCase):
         r.process_alive = lambda pid, start: (pid, start) in self.alive
         self.count = {"root": 10, "home": 20}
         self.notices = []
-        self.real = r.snapper, r.rescue_entry_present, r.notify
+        self.real = r.snapper, r.rescue_problem, r.notify, r.pacman_running
 
         def fake(config, *args):
             self.count[config] += 1
             return str(self.count[config])
         r.snapper = fake
-        r.rescue_entry_present = lambda: True
+        r.rescue_problem = lambda: ""
+        r.pacman_running = lambda: False
         r.notify = self.notices.append
 
     def tearDown(self):
-        r.snapper, r.rescue_entry_present, r.notify = self.real
+        r.snapper, r.rescue_problem, r.notify, r.pacman_running = self.real
         r.claude_process, r.process_alive = self.real_proc
         r.guard_blocks = self.real_guard
 
@@ -342,9 +343,23 @@ class Flow(unittest.TestCase):
         self.assertEqual(r.hook_post({"tool_use_id": "none"}), 0)
 
     def test_missing_rescue_kernel_is_reported(self):
-        r.rescue_entry_present = lambda: False
+        r.rescue_problem = lambda: "a file the rescue entry loads is missing: /boot/x"
         self.assertEqual(r.hook_post(self.run_change("a")), 2)
         self.assertTrue(any("rescue" in n for n in self.notices))
+
+    def test_rescue_not_judged_mid_update(self):
+        r.rescue_problem = lambda: "a file the rescue entry loads does not match"
+        r.pacman_running = lambda: True
+        self.assertEqual(r.hook_post(self.run_change("a")), 0)
+
+    def test_rescue_entry_from_the_menu(self):
+        for name, args, want in RESCUE_CASES:
+            with self.subTest(name):
+                files, problem = r.rescue_entry(*args)
+                self.assertEqual(bool(problem), want is None, problem)
+                if want is not None:
+                    self.assertEqual(files, want)
+
 
     def test_big_change_sends_a_notice(self):
         r.hook_post(self.run_change("a", command="sudo pacman -Syu"))
@@ -532,6 +547,35 @@ class Undo(unittest.TestCase):
             "c..... /home/indy/.git-credentials"))
         self.assertEqual(r.changed_settings(listing), [
             "/home/indy/.config/hypr/hyprland.lua", "/home/indy/.config/my app/new file"])
+
+
+
+# Shared with tests/watch/test_watch.py, which checks kiln-watch's copy gives the same answers.
+UUID = "cfa7-1"
+A, B = "a" * 128, "B" * 128
+RESCUE_MENU = "\n".join([
+    "/+CachyOS", "  //linux-cachyos", "  path: boot():/m/linux-cachyos/vmlinuz#" + A,
+    "  //linux-cachyos-lts", "  comment: rescue", "  protocol: linux",
+    "  module_path: boot():/m/linux-cachyos-lts/initramfs#" + B,
+    "  path: boot():/m/linux-cachyos-lts/vmlinuz#" + A,
+    "  cmdline: quiet rw rootflags=subvol=/@ root=UUID=" + UUID,
+    "  //Snapshots", "     ///1031", "     ////linux-cachyos-lts",
+    "     path: boot():/m/limine_history/vmlinuz_x#" + B])
+GOOD = [("/boot/m/linux-cachyos-lts/initramfs", B.lower()), ("/boot/m/linux-cachyos-lts/vmlinuz", A)]
+RESCUE_CASES = [
+    ("the real shape", (RESCUE_MENU, UUID), GOOD),
+    ("no root UUID known", (RESCUE_MENU,), GOOD),
+    ("BLAKE3 or no hash: file only", (RESCUE_MENU.replace("#" + A, "#" + "c" * 64), UUID),
+     [GOOD[0], (GOOD[1][0], "")]),
+    ("only in a snapshot entry", (RESCUE_MENU.replace("  //linux-cachyos-lts", "  //other"), UUID), None),
+    ("no kernel line", (RESCUE_MENU.replace("  path: boot():/m/linux-cachyos-lts/vmlinuz", "  cmdline2: x"), UUID), None),
+    ("no initramfs line", (RESCUE_MENU.replace("  module_path:", "  comment:"), UUID), None),
+    ("not linux", (RESCUE_MENU.replace("protocol: linux", "protocol: efi"), UUID), None),
+    ("another system", (RESCUE_MENU, "other-uuid"), None),
+    ("another subvolume", (RESCUE_MENU.replace("subvol=/@ ", "subvol=/@old "), UUID), None),
+    ("outside the boot partition", (RESCUE_MENU.replace("/m/linux-cachyos-lts/vmlinuz", "/../x"), UUID), None),
+    ("empty menu", ("", UUID), None),
+]
 
 
 if __name__ == "__main__":

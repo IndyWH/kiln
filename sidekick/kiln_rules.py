@@ -6,6 +6,7 @@ Commands:
   post     PostToolUse hook. Takes the after snapshot, checks the rescue entry.
   session  SessionStart hook. Tells Claude what changed since the last session.
   undo     Rolls back the last change. Run as root, through /usr/local/bin/undo.
+  rescue   Says whether the rescue LTS kernel would boot (used by install.sh).
 
 Act, then inform (docs/PHILOSOPHY.md). Only outward actions, such as git push, ask.
 Hard limits block silently: the rescue pieces and the owner's personal files.
@@ -90,8 +91,9 @@ RESCUE_PACKAGES = ("linux-cachyos-lts", "linux-cachyos-lts-nvidia-open", "limine
                    "limine-snapper-sync", "limine-mkinitcpio-hook", "snapper", "snap-pac",
                    "btrfs-progs")
 RESCUE_UNITS = ("limine-snapper-sync", "limine-snapper-watcher", "snapper-cleanup")
-RESCUE_KERNEL = "/boot/vmlinuz-linux-cachyos-lts"
+RESCUE_ENTRY = "//linux-cachyos-lts"
 BOOT_MENU = "/boot/limine.conf"
+PACMAN_LOCK = "/var/lib/pacman/db.lck"
 REMOVERS = {"rm", "shred", "unlink", "rmdir", "trash", "trash-put", "gio"}
 # The owner's secrets, relative to their home. Everything Claude reads goes to Anthropic as
 # part of the conversation, so Claude neither reads nor changes these (owner, 17 Nov 2026).
@@ -921,16 +923,100 @@ def hook_pre(payload):
     return 0
 
 
-def rescue_entry_present():
-    """The LTS kernel is on disk and in the boot menu."""
+def rescue_entry(menu_text, root_uuid=""):
+    """Reads the boot menu's top-level rescue entry. Returns (files, problem): the files it
+    loads as (path under /, BLAKE2b-512 or ""), and what is wrong with the entry itself, or
+    "". limine.conf names them `path:` (kernel) and `module_path:` (initramfs) as
+    boot():/folder/file#hash, and limine refuses a file whose hash differs. Only a
+    128-character hash (BLAKE2b-512) is compared; another length (BLAKE3 is 64) only needs
+    the file. Only the top-level entry counts, not the copies in the snapshot entries.
+    Kept the same as kiln-watch's copy; a test checks the two agree."""
+    files, inside, found, kernel, initramfs, protocol, cmdline = [], False, False, False, False, "", ""
+    for line in menu_text.splitlines():
+        word = line.strip()
+        if word.startswith("/"):
+            inside = word == RESCUE_ENTRY
+            found = found or inside
+            continue
+        if not inside:
+            continue
+        key, _, value = word.partition(":")
+        value = value.strip()
+        if key in ("path", "module_path"):
+            if not value.startswith("boot():/") or ".." in value:
+                return [], "a file line in the rescue entry is not on the boot partition"
+            name, _, digest = value[len("boot():"):].partition("#")
+            digest = digest.lower()
+            files.append(("/boot" + name, digest if len(digest) == 128 else ""))
+            kernel = kernel or key == "path"
+            initramfs = initramfs or key == "module_path"
+        elif key == "protocol":
+            protocol = value
+        elif key == "cmdline":
+            cmdline = value
+    if not found:
+        return [], "the rescue LTS entry is not in the boot menu"
+    if not (kernel and initramfs):
+        return [], "the rescue entry has no kernel or no initramfs line"
+    if protocol != "linux":
+        return [], "the rescue entry's protocol is not linux"
+    words = cmdline.split()
+    if "rootflags=subvol=/@" not in words or (root_uuid and "root=UUID=" + root_uuid not in words):
+        return [], "the rescue entry does not start this system (root= or rootflags= is wrong)"
+    return files, ""
+
+
+def rescue_problem():
+    """"" when the rescue LTS kernel would boot: the boot menu has its entry, the entry
+    starts this system, and every file it loads is there with the hash the menu expects.
+    Otherwise what is wrong. (Not /boot/vmlinuz-*: limine-mkinitcpio-hook keeps kernels in
+    /boot/<machine-id>/, and a kernel upgrade removes the installer's old copies.)"""
     done = subprocess.run(["sudo", "-n", "cat", BOOT_MENU], capture_output=True,
-                          text=True, timeout=20, check=False)
-    kernel = subprocess.run(["sudo", "-n", "test", "-e", RESCUE_KERNEL],
-                            capture_output=True, timeout=20, check=False)
+                          timeout=20, check=False)
     if done.returncode != 0:
-        return False
-    in_menu = any(line.strip() == "//linux-cachyos-lts" for line in done.stdout.splitlines())
-    return in_menu and kernel.returncode == 0
+        return "the boot menu could not be read"
+    found = subprocess.run(["findmnt", "-n", "-o", "UUID", "/"], capture_output=True,
+                           text=True, timeout=20, check=False)
+    lines = [l.strip() for l in found.stdout.splitlines() if l.strip()] if found.returncode == 0 else []
+    files, problem = rescue_entry(done.stdout.decode("utf-8", "replace"), lines[0] if lines else "")
+    if problem:
+        return problem
+    sums = subprocess.run(["sudo", "-n", "b2sum", "--"] + [p for p, _ in files],
+                          capture_output=True, text=True, timeout=60, check=False)
+    have = {}
+    for line in sums.stdout.splitlines():
+        digest, _, path = line.partition("  ")
+        have[path] = digest.lower()
+    for path, want in files:
+        if path not in have:
+            return "a file the rescue entry loads is missing: %s" % path
+        if want and have[path] != want:
+            return "a file the rescue entry loads does not match the menu's checksum: %s" % path
+    return ""
+
+
+def pacman_alive():
+    """A pacman process is running. Its lock file alone is not enough: a killed pacman
+    leaves the lock behind, and that must not switch the rescue check off."""
+    for pid in os.listdir("/proc"):
+        if pid.isdigit():
+            try:
+                with open("/proc/%s/comm" % pid) as f:
+                    if f.read().strip() == "pacman":
+                        return True
+            except OSError:
+                pass
+    return False
+
+
+def pacman_running(wait=30):
+    """True if pacman is still updating after `wait` seconds. Mid-update, a kernel file can
+    be new while the menu still has the old hash, which is not a fault."""
+    for _ in range(wait):
+        if not (os.path.exists(PACMAN_LOCK) and pacman_alive()):
+            return False
+        time.sleep(1)
+    return os.path.exists(PACMAN_LOCK) and pacman_alive()
 
 
 def hook_post(payload):
@@ -952,11 +1038,16 @@ def hook_post(payload):
     if BIG.search(record.get("command") or ""):
         notify("Change #%d %s: %s" % (number, "failed" if failed else "done",
                                        record.get("said", "")))
-    if snaps and not rescue_entry_present():
-        notify("The rescue kernel is missing from the boot menu.")
-        print("The rescue LTS kernel is no longer in the boot menu. Tell the owner now, "
-              "and put it back, or run undo.", file=sys.stderr)
-        return 2
+    if snaps and pacman_running():
+        add_line(number, "NOTE rescue check skipped: pacman was still running after 30 s")
+    elif snaps:
+        problem = rescue_problem()
+        if problem:
+            notify("The rescue kernel may not boot: %s." % problem)
+            print("The rescue LTS kernel may not boot: %s. Tell the owner now, then find out "
+                  "why and fix it, or run undo. (Not mid-update: pacman had finished.)" % problem,
+                  file=sys.stderr)
+            return 2
     return 0
 
 
@@ -1128,6 +1219,10 @@ def main(argv):
         except (RuntimeError, OSError, subprocess.SubprocessError) as why:
             print("undo failed: %s" % why)
             return 1
+    if command == "rescue":
+        problem = rescue_problem()
+        print("Rescue LTS kernel: %s" % (problem or "would boot (entry, system and checksums match)"))
+        return 1 if problem else 0
     if command == "session":
         try:
             raw = sys.stdin.read() if not sys.stdin.isatty() else ""

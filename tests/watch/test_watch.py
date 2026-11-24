@@ -46,5 +46,20 @@ class DriverWaiting(unittest.TestCase):
         self.assertEqual(self.check([]), [])
 
 
+class RescueEntrySameAsHook(unittest.TestCase):
+    """kiln-watch keeps its own copy of the hook's rescue_entry; both must give the same answers."""
+
+    def test_same_answers(self):
+        import sys
+        root = os.path.join(HERE, "..", "..")
+        sys.path[:0] = [os.path.join(root, "guard"), os.path.join(root, "sidekick"),
+                        os.path.join(root, "tests", "sidekick")]
+        import kiln_rules
+        import test_rules
+        for name, args, _ in test_rules.RESCUE_CASES:
+            with self.subTest(name):
+                self.assertEqual(w.rescue_entry(*args), kiln_rules.rescue_entry(*args))
+
+
 if __name__ == "__main__":
     unittest.main()
