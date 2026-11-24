@@ -9,6 +9,8 @@
 #   kernel/rebuild.sh back              put back the last good Kiln kernel, then restart
 #   kernel/rebuild.sh cancel            forget a rebuild waiting for review
 #   kernel/rebuild.sh seed              record the installed stage 3 kernel as the last good one
+#   kernel/rebuild.sh tools-reviewed    mid-rebuild, after the reviewer has read a changed
+#                                       kernel/build.sh or kernel/profile.sh: use them from now on
 #
 # A new kernel version takes all three stages, so three restarts:
 #   check    fetch CachyOS's build scripts; if they changed, make Kiln's PKGBUILD from them,
@@ -253,7 +255,7 @@ boot_files() {  # Limine's layout: /boot/<machine-id>/<kernel>/vmlinuz and initr
 # changes only how well the profiles fit, so it is reported, not stopped for.
 same_tools() {
     [ "$(b2sum kernel/build.sh kernel/profile.sh)" = "$(cat "$FILES/tools.b2sum")" ] ||
-        die "kernel/build.sh or kernel/profile.sh changed since the review; review again, then kernel/rebuild.sh reviewed"
+        die "kernel/build.sh or kernel/profile.sh changed since the review; have the reviewer read them, then kernel/rebuild.sh reviewed (before stage 1) or kernel/rebuild.sh tools-reviewed (during a rebuild)"
     [ "$(pacman -Q clang llvm lld rust)" = "$(cat "$FILES/compiler")" ] ||
         say "Note: the compiler was updated since the review; the profiles may fit a little less well."
 }
@@ -390,6 +392,13 @@ back)
     say "The last good Kiln kernel is back: $(pacman -Q linux-cachyos-kiln). Restart to use it."
     say "kernel/ in the repo still holds the newer, reviewed files; the next check compares with the last good ones." ;;
 reviewed) reviewed "${2:-}" ;;
+tools-reviewed)
+    # Only for a rebuild under way: the reviewed build files stay; only the two helpers' sums change.
+    case $step in boot1|boot2|boot3) ;; *) die "no rebuild past review (step: $step); use kernel/rebuild.sh reviewed" ;; esac
+    old=$(cat "$FILES/tools.b2sum")
+    b2sum kernel/build.sh kernel/profile.sh > "$FILES/tools.b2sum.new" && mv "$FILES/tools.b2sum.new" "$FILES/tools.b2sum"
+    say "Recorded as reviewed (was, then now):"; say "$old"; cat "$FILES/tools.b2sum"
+    say "Next: kernel/rebuild.sh" ;;
 fingerprint) fingerprint "${2:?folder}" ;;
 seed)
     # Once, or after a build by hand: record the installed stage 3 kernel, built in

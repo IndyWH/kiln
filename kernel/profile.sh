@@ -32,11 +32,16 @@ perf record -e BR_INST_RETIRED.NEAR_TAKEN:k -a -N -b -c 500009 -o "$out/kernel.d
 sysctl -q kernel.kptr_restrict="$restrict"
 echo "Converting, $(date +%T)"
 chown "$owner:" "$out"/*
-# On the stage 2 kernel (14 Nov 2026) llvm-profgen rejected the recording ("Invalid perf
-# script input"), cause not yet known; the Propeller step below still worked, so carry on to it.
-# Stage 3 uses stage 1's AutoFDO profile, so this one is not needed.
-llvm-profgen --kernel --binary="$vmlinux" --perfdata="$out/kernel.data" -o "$out/kiln.afdo" ||
+# llvm-profgen given the recording itself (--perfdata) runs perf behind the scenes and
+# rejected it twice ("Invalid perf script input": 14 Nov 2026 on stage 2, and 24 Nov on stage 1
+# with perf 7.3.6). Given perf's text output (--perfscript), the same recording converts. So
+# write the text first, as the owner, next to the recording, and remove it after.
+# Stage 3 uses stage 1's AutoFDO profile, so a failure on stage 2 only skips that profile.
+runuser -u "$owner" -- perf script -i "$out/kernel.data" -F ip,brstack --show-mmap-events \
+    > "$out/kernel.script" 2> "$out/perf-script.err" &&
+    llvm-profgen --kernel --binary="$vmlinux" --perfscript="$out/kernel.script" -o "$out/kiln.afdo" ||
     echo "AutoFDO conversion failed; going on to Propeller"
+rm -f "$out/kernel.script"
 # Propeller, from the same recording, when the tool is given (built from google/llvm-propeller;
 # see kernel/README.md). Run as the owner, never as root.
 if [ -n "${3:-}" ]; then
