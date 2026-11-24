@@ -307,6 +307,7 @@ Look into it, or put the last good kernel back: kernel/rebuild.sh back"
 
 profile() {  # out_dir workload_stage [propeller tool]
     local log; log=$R/log/profile-$(basename "$1").log
+    same_tools  # profile.sh runs as root: check it is the reviewed one first (reviewer, 24 Nov 2026)
     rm -rf "${1:?}"
     say "Recording the profile during a kernel build, about 10 minutes. Log: $log"
     sudo kernel/profile.sh "$1" "$(ls -d "$K/stage$2"/src/cachyos-*/)" ${3:+"$3"} > "$log" 2>&1 ||
