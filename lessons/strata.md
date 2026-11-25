@@ -36,3 +36,7 @@ Without `--plan` and with `--yes` it downloads, then serves on 127.0.0.1:8080 (n
 ## Keeping graphics memory free
 
 `--set vram-reserve-mib=N` keeps N MiB of the card free for other programs. Qwen Q2_0 with 10240: 13.9 GB on the card instead of 23.4; short answers 130 tok/s (was 146), code 120 (150), long text read at the same speed, the answer after it 114 (169).
+
+## OpenConsult's engine bench (25 Nov 2026)
+
+Whole card, context 16,384, on OpenConsult's local branch `strata-bench` (a `strata` kind: Strata's server gives llama.cpp's /props and timings). Full results in ~/Documents/strata-bench/RESULTS.md. Neither model is a candidate engine: 9 to 12 of 48 chains at temperature 0 failed, nearly all on the answer form, because Strata checks a json_schema answer after writing instead of holding the model to it (llama.cpp and vLLM hold it). Qwen Q2_0 met the time marks (typical pass 5.6 s; Gemma on vLLM 3.5 s); Inkling did not (7.7 s). On completed chains both fired every emergency alarm. Thinking off (`enable_thinking: false`) works on Inkling: 0 hidden tokens. A `systemd-run --user` launch of `strata launch --no-tui` needs `-p RemainAfterExit=yes`, or the engine dies when the launcher returns.
