@@ -21,6 +21,13 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 25 and 26 Nov 2026 — Claude Code, OpenConsult bench on Strata, updates, the forum
+
+- OpenConsult's engine bench on Strata (Inkling-2-Mini SQ-20, Qwen Q2_0), whole card: neither model is a candidate engine. Strata checks the JSON answer form only afterwards, so 9 to 12 of 48 temperature-0 chains failed. Results in ~/Documents/strata-bench/RESULTS.md and lessons/strata.md. The OpenConsult change (a `strata` kind) is on its local branch `strata-bench`, not committed; push is disabled for that clone (owner: never upload it). Waiting for the owner: commit it there, or discard it.
+- 29 updates in two rounds (zstd 1.6.0, sched-ext tools), a restart, all well after it. Sentry amber from our own work, looked at and accepted.
+- Forum: the audio topic 39465 and the sleep topic 39380 posted by the owner. The daily forum cron lasts only for the session: re-create it in each new session (memory note daily-forum-help).
+- Open: the rules hook still sometimes takes the chat text as the change description (#694, #695).
+
 ### 20 and 24 Nov 2026 — Claude Code, updates, limine, the rescue check, kernel 7.3.6
 
 - 20 Nov: system check and maintenance (145 updates, six stale .pacnew files removed, package cache trimmed), Chrome 158 (reviewer: CONCERNS, answered: checksum against Google's index, package listed before install). Watcher now warns about a new NVIDIA driver before it is installed. Scheduler benchmark (results/sched-ext-2026-11-20): BORE stays; cake for audio work, on demand with `scxctl start -s cake` (lessons/audio.md). Pond Linux looked at and declined (an early preview from a two-person company).
