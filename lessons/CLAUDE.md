@@ -17,5 +17,7 @@ The first line of each section says what it holds.
 | [secrets](secrets.md) | Anything near keys, the keyring, browser profiles or saved logins; a refusal from the secrets rule |
 | [browsers](browsers.md) | Chrome, Firefox, Claude Desktop, their graphics card and DNS |
 | [strata](strata.md) | Local LLMs: Strata's install, launcher, models and how to run it |
+| [wordcraft](wordcraft.md) | WordCraft built from source: its no-update patch (re-apply each rebuild), install, back-out |
+| [libreoffice](libreoffice.md) | LibreOffice (removed 27 Nov): its zxing-cpp crash, and why a web app's Word (WebDAV) links do not work on Linux |
 
 Never put another disk's full serial number here. This folder is copied to a public repo, so show the last 4 characters only.

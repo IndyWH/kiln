@@ -5,6 +5,8 @@
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
 1. Boot times: `scripts/measure.sh boot` after each of 5 restarts, when the owner can restart. Same day, try the BORE kernel as an extra entry (see the log).
+2. 28 Nov: read the results of 27 Nov's OpenConsult benches (~/Documents/vllm-bench/results, results-mps, results-params; PLAN.md sections 5 and 6) and write them up for the owner and Cowork. Key open question: Gemma 26B's alarms do not fire on vLLM 0.34.0 (H2, H5, H6) where 0.31.0 held them.
+3. 28 Nov: Strata as a local coding agent, owner agreed: ~/Documents/strata-coding/PLAN.md (Qwen3.8 IQ3_S first, Aider and OpenCode, reviewer before each download and install).
 
 Known gap: snapshots 1 to 6 are older than the guard. Booting one from the menu starts without the guard.
 
