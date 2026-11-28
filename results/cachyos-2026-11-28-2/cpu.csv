@@ -1,0 +1,13 @@
+tool,threads,repeat,score
+sysbench,1,1,1737.46
+7zip,1,1,10847
+sysbench,32,1,39217.82
+7zip,32,1,217379
+sysbench,1,2,1731.21
+7zip,1,2,10806
+sysbench,32,2,39337.48
+7zip,32,2,217424
+sysbench,1,3,1721.51
+7zip,1,3,10830
+sysbench,32,3,39384.04
+7zip,32,3,217326

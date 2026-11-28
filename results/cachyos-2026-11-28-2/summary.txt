@@ -1,0 +1,7 @@
+Kiln measurement: cachyos, 2026-11-28
+Audio: smallest clean buffer 256 samples (5.33 ms), every core 99.9% busy. Worst timing 0.16 wait, 0.00 busy, as a share of the buffer.
+Audio, not clean: 128=dropouts
+Responsiveness: wake-up delay median 0.06 ms, 99% 0.06 ms, worst 2.07 ms, every core 100.0% busy.
+CPU: sysbench 1731 (1 thread), 39337 (32 threads) events per second. 7-Zip 10830 (1 thread), 217379 (32 threads) MIPS.
+Setup: power mode balanced, screen on card1-DP-4 1002:6981 
+Details: results/cachyos-2026-11-28-2
