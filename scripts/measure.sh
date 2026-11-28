@@ -3,6 +3,7 @@
 #
 #   measure.sh run    CPU speed, audio latency and responsiveness, once
 #   measure.sh boot   save this boot's times; run once after each of 5 reboots
+#   measure.sh audio LABEL   audio under load only, into results/audio-check-DATE/LABEL
 #   measure.sh new    start a fresh results folder
 #
 # Add --short for a quick test, kept apart from real results.
@@ -454,6 +455,24 @@ case $MODE in
   run)
     keep_awake "$@"
     run_all
+    ;;
+  audio)
+    # Audio under load only (28 Nov 2026), for finding what changed: results/audio-check-DATE/LABEL.
+    need gcc pw-cat pw-top wpctl
+    SINK=$(wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null | sed -n 's/.*node\.name = "\(.*\)".*/\1/p')
+    [ -n "$SINK" ] || { echo "No audio output found. Is PipeWire running?"; exit 1; }
+    DIR="results/audio-check-$(date +%F)/${2:-now}"
+    mkdir -p "$DIR"
+    LOG="$DIR/run.log"
+    trap cleanup EXIT
+    trap 'exit 130' INT TERM
+    say "Audio output: $SINK; kernel $(uname -r); $(pipewire --version 2>/dev/null | tail -1)"
+    awk '$1 > 4 {print "Warning: the machine is already busy. Close other apps for a fair result."}' /proc/loadavg | tee -a "$LOG"
+    say "Starting the compile load on all $CORES threads"
+    start_load
+    run_audio
+    stop_load
+    say "Finished, $(date '+%F %T')"
     ;;
   boot)
     run_boot
