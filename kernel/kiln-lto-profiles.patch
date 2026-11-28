@@ -1,7 +1,7 @@
 diff --color -ru a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
 --- a/scripts/Makefile.autofdo
 +++ b/scripts/Makefile.autofdo
-@@ -25,4 +25,13 @@
+@@ -25,4 +25,14 @@
    KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
  endif
  
@@ -9,6 +9,7 @@ diff --color -ru a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
 +ifdef CONFIG_LTO_CLANG_FULL
 +  ifdef CLANG_AUTOFDO_PROFILE
 +    KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
++    KBUILD_LDFLAGS += --mllvm=-sample-profile-use-profi=false
 +  endif
 +  KBUILD_LDFLAGS += --mllvm=-enable-fs-discriminator=true --mllvm=-improved-fs-discriminator=true
 +  KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
