@@ -15,3 +15,7 @@ Prediction:
 - Boot times: within 0.5 s.
 - If anything moves, it moves slightly in the new kernel's favour (Google measured Profi as slower with
   FS-AFDO profiles), but too little to see above the noise here.
+
+## Before-run note (28 Nov 18:15)
+
+Audio is worse than on 14 Nov: smallest clean buffer 512 samples (256 had 6 dropouts), against 128 on 14 Nov (cachyos-2026-11-14-5, the Kiln kernel then). CPU and wake-up delay match 14 Nov. Not yet explained: the kernel (7.3.6-1 since 24 Nov), the audio device chosen, or something running. To check after the rebuild, before blaming the new kernel.
