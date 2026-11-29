@@ -388,6 +388,46 @@ class HookRules(Base):
             with self.subTest(command=command):
                 self.assertFalse(self.blocked(command))
 
+    def test_builder_unit_exemption(self):
+        """Option A (29 Nov 2026): only a listed builder account inside kilnbuilder.slice skips the
+        command reading; anything else is read and judged as before."""
+        import pwd
+        me = pwd.getpwuid(os.getuid()).pw_name
+        listed = os.path.join(self.root, "builders")
+        with open(listed, "w") as f:
+            f.write("# builders\n%s /home/%s/x\n" % (me, me))
+        unlisted = os.path.join(self.root, "builders-other")
+        with open(unlisted, "w") as f:
+            f.write("someoneelse /home/someoneelse/x\n")
+        inside = os.path.join(self.root, "cgroup-in")
+        with open(inside, "w") as f:
+            f.write("0::/kilnbuilder.slice/kiln-builder.service\n")
+        outside = os.path.join(self.root, "cgroup-out")
+        with open(outside, "w") as f:
+            f.write("0::/user.slice/user-1000.slice/session-2.scope\n")
+        real_stat = os.stat
+
+        def as_root(mode):
+            def fake(path, *a, **k):
+                st = real_stat(path, *a, **k)
+                return os.stat_result((mode, st.st_ino, st.st_dev, st.st_nlink, 0, 0, st.st_size,
+                                       st.st_atime, st.st_mtime, st.st_ctime))
+            return fake
+
+        with mock.patch.object(g.os, "stat", side_effect=as_root(0o100644)):
+            self.assertTrue(g.in_builder_unit(listed, inside))
+            self.assertFalse(g.in_builder_unit(listed, outside))
+            self.assertFalse(g.in_builder_unit(unlisted, inside))
+            self.assertFalse(g.in_builder_unit(listed, inside, uid=0))
+        with mock.patch.object(g.os, "stat", side_effect=as_root(0o100664)):
+            self.assertFalse(g.in_builder_unit(listed, inside))  # group-writable list
+        self.assertFalse(g.in_builder_unit(listed, inside))      # list not owned by root
+        self.assertFalse(g.in_builder_unit(os.path.join(self.root, "missing"), inside))
+        # Outside the unit (as in every other test here) the command is still read and judged.
+        self.assertTrue(self.blocked("wipefs -a /dev/sda"))
+        with mock.patch.object(g, "in_builder_unit", return_value=True):
+            self.assertFalse(self.blocked("wipefs -a /dev/sda"))
+
     def test_cd_is_followed(self):
         """A cd in the same command is followed, but the start folder is still
         checked, as a cd inside a subshell ends with it."""

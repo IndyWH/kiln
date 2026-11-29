@@ -759,8 +759,37 @@ def check_path(path, cwd, reading=False):
         raise Blocked("Writing to %s is not allowed." % full)
 
 
+BUILDERS = "/etc/kiln/builders"
+BUILDER_SLICE = "/kilnbuilder.slice/"
+
+
+def in_builder_unit(builders=BUILDERS, cgroup="/proc/self/cgroup", uid=None):
+    """True only for a builder account (listed in the root-owned /etc/kiln/builders) running inside the
+    builder's sealed system unit (kilnbuilder.slice). That unit has no devices, no root and no way to lift
+    the kernel's read-only lock, so the operating system already does the guard's job there; the guard's
+    command reading, which cannot follow every shell form, is skipped (owner, 29 Nov 2026, option A;
+    Kiln docs/BUILDER.md). Both marks are set by root; neither can be set by the builder."""
+    import pwd
+    uid = os.getuid() if uid is None else uid
+    if uid == 0:
+        return False
+    try:
+        st = os.stat(builders)
+        if st.st_uid != 0 or st.st_mode & 0o022:
+            return False  # The list must be root's and writable by root alone.
+        names = {line.split()[0] for line in open(builders)
+                 if line.strip() and not line.lstrip().startswith("#")}
+        if pwd.getpwuid(uid).pw_name not in names:
+            return False
+        return any(BUILDER_SLICE in line for line in open(cgroup))
+    except (OSError, KeyError, IndexError):
+        return False
+
+
 def decide(payload, disks):
     """Raises Blocked if the tool call must not run. Never runs the call."""
+    if in_builder_unit():
+        return
     tool_input = payload.get("tool_input") or {}
     cwd = payload.get("cwd")
     reading = payload.get("tool_name") == "Read"
