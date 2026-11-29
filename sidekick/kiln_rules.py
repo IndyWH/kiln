@@ -116,7 +116,9 @@ SECRET_ABSOLUTE = ("/home/.snapshots", "/etc/shadow", "/etc/shadow-", "/etc/gsha
                    "/etc/ssh/ssh_host_ecdsa_key", "/root")
 # The GermOS builder's home holds its own Claude login and history: the same list applies
 # there (29 Nov 2026, docs/BUILDER.md).
-SECRET_ABSOLUTE += tuple("/home/germos/" + p for p in SECRET_PATHS) + ("/etc/kiln/builder-token",)
+SECRET_ABSOLUTE += tuple("/home/germos/" + p for p in SECRET_PATHS) + (
+    "/etc/kiln/builder-token",
+    "/home/germos/.claude/settings.json")  # holds the token during a run (builder-run.sh)
 READ_TOOLS = ("Read", "Grep", "Glob", "NotebookRead")
 # Programs that read whole folders: given a parent of a secret, they read the secret too.
 FOLDER_READERS = {"grep", "egrep", "fgrep", "zgrep", "ugrep", "rg", "ag", "ack", "tar", "bsdtar",

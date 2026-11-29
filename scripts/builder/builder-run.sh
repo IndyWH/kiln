@@ -29,6 +29,17 @@ token_file="${CREDENTIALS_DIRECTORY:-/nonexistent}/claude-token"
 [ -r "$token_file" ] || { say "no token: the owner runs claude setup-token (docs/BUILDER.md)"; exit 4; }
 CLAUDE_CODE_OAUTH_TOKEN=$(head -c 4096 "$token_file" | tr -d '[:space:]'); export CLAUDE_CODE_OAUTH_TOKEN
 export ENABLE_CLAUDEAI_MCP_SERVERS=false
+# Claude Code keeps the token out of the commands it runs, but GermOS's grows start their own `claude -p`
+# from such commands. Every Claude Code of this account reads its user settings, so the token goes into
+# their env block for this run only (mode 600), and the template without it is put back at the end.
+python3 -I -c '
+import json, os, sys
+s = json.load(open(sys.argv[1]))
+s.setdefault("env", {})["CLAUDE_CODE_OAUTH_TOKEN"] = os.environ["CLAUDE_CODE_OAUTH_TOKEN"]
+fd = os.open(sys.argv[2], os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+os.write(fd, json.dumps(s, indent=2).encode()); os.close(fd)
+' "$lib/settings.json" "$HOME/.claude/settings.json" || { say "could not write the run's settings"; exit 4; }
+trap 'install -m 644 "$lib/settings.json" "$HOME/.claude/settings.json"' EXIT
 
 export GIT_AUTHOR_NAME="GermOS builder" GIT_AUTHOR_EMAIL="builder@germos.localhost"
 export GIT_COMMITTER_NAME="GermOS builder" GIT_COMMITTER_EMAIL="builder@germos.localhost"
