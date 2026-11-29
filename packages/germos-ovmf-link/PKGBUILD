@@ -1,0 +1,15 @@
+# Kiln's own package: a link so GermOS's frozen gates find the UEFI firmware where Ubuntu kept it.
+# GermOS (github.com/IndyWH/germos) passes -bios /usr/share/ovmf/OVMF.fd in 38 places; Arch's edk2-ovmf keeps
+# the same kind of combined image at /usr/share/edk2/x64/OVMF.4m.fd. edk2-ovmf already links /usr/share/ovmf to
+# /usr/share/edk2, so the link goes in /usr/share/edk2. Remove with: sudo pacman -R germos-ovmf-link
+pkgname=germos-ovmf-link
+pkgver=1
+pkgrel=1
+pkgdesc="Link /usr/share/edk2/OVMF.fd (seen as /usr/share/ovmf/OVMF.fd) to edk2-ovmf's OVMF.4m.fd, for GermOS's gates (Kiln)"
+arch=(any)
+license=(GPL-2.0-only)
+depends=(edk2-ovmf)
+package() {
+  install -d "$pkgdir/usr/share/edk2"
+  ln -s x64/OVMF.4m.fd "$pkgdir/usr/share/edk2/OVMF.fd"
+}

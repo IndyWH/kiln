@@ -8,6 +8,7 @@
             "type": "command",
             "command": "/usr/bin/python3",
             "args": [
+              "-I",
               "/usr/local/lib/kiln-guard/kiln_rules.py",
               "pre"
             ],
@@ -25,6 +26,7 @@
             "type": "command",
             "command": "/usr/bin/python3",
             "args": [
+              "-I",
               "/usr/local/lib/kiln-guard/kiln_rules.py",
               "post"
             ],
@@ -41,6 +43,7 @@
             "type": "command",
             "command": "/usr/bin/python3",
             "args": [
+              "-I",
               "/usr/local/lib/kiln-guard/kiln_rules.py",
               "post"
             ],
@@ -56,6 +59,7 @@
             "type": "command",
             "command": "/usr/bin/python3",
             "args": [
+              "-I",
               "/usr/local/lib/kiln-guard/kiln_rules.py",
               "session"
             ],

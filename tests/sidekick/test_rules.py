@@ -578,5 +578,167 @@ RESCUE_CASES = [
 ]
 
 
+class Window(unittest.TestCase):
+    """The window is the nearest Claude Code process above the hook; a run it starts is
+    its own window (29 Nov 2026: shared locks were reviewed and dropped)."""
+
+    def setUp(self):
+        self.real = r.proc_info, r.os.getppid
+
+    def tearDown(self):
+        r.proc_info, r.os.getppid = self.real
+
+    def tree(self, procs, hook_parent):
+        r.proc_info = procs.get
+        r.os.getppid = lambda: hook_parent
+
+    def test_plain_window(self):
+        self.tree({50: ("sh", 40, "9"), 40: ("claude", 30, "7"), 30: ("fish", 1, "5")}, 50)
+        self.assertEqual(r.claude_process(), (40, "7"))
+
+    def test_nested_run_is_its_own_window(self):
+        self.tree({70: ("sh", 60, "12"), 60: ("claude", 45, "11"), 45: ("zsh", 40, "10"),
+                   40: ("claude", 30, "7"), 30: ("fish", 1, "5")}, 70)
+        self.assertEqual(r.claude_process(), (60, "11"))
+
+    def test_no_claude_above(self):
+        self.tree({50: ("sh", 30, "9"), 30: ("fish", 1, "5")}, 50)
+        self.assertIsNone(r.claude_process())
+
+    def test_unknown_window_never_takes_a_live_lock(self):
+        d = tempfile.mkdtemp()
+        real = r.OPERATOR, r.process_alive, r.claude_process
+        try:
+            r.OPERATOR = d + "/operator.json"
+            r.process_alive = lambda pid, start: True
+            r.claude_process = lambda: (40, "7")
+            r.claim_operator({"session_id": "op"})
+            r.claude_process = lambda: None
+            with self.assertRaises(r.Refused):
+                r.claim_operator({"session_id": "unknown"})
+            r.claude_process = lambda: (80, "19")
+            with self.assertRaises(r.Refused):
+                r.claim_operator({"session_id": "other"})
+        finally:
+            r.OPERATOR, r.process_alive, r.claude_process = real
+
+
+BUILDER_HOME = "/home/germos"
+GERMOS = BUILDER_HOME + "/germos"
+
+
+class Builder(unittest.TestCase):
+    """A builder account from /etc/kiln/builders: its own folder only, its own log, no snapshots,
+    no lock, no permission decision; any other account is refused every change."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.saved = (r.LOG, r.PENDING, r.OPERATOR, r.BUILDER_LOGS, r.account_role, r.guard_blocks,
+                      r.snapper, r.sweep_pending)
+        r.LOG, r.PENDING, r.BUILDER_LOGS = self.dir + "/changes.log", self.dir, self.dir
+        r.OPERATOR = self.dir + "/operator.json"
+        r.account_role = lambda: ("builder", "germos", GERMOS)
+        r.guard_blocks = lambda payload: False
+        r.snapper = lambda *a: self.fail("a builder took a snapshot")
+        r.sweep_pending = lambda *a: self.fail("a builder swept the operator's pending changes")
+
+    def tearDown(self):
+        (r.LOG, r.PENDING, r.OPERATOR, r.BUILDER_LOGS, r.account_role, r.guard_blocks,
+         r.snapper, r.sweep_pending) = self.saved
+
+    def pre(self, tool, cwd=GERMOS, **tool_input):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(r.hook_pre({"tool_name": tool, "tool_use_id": "t", "cwd": cwd,
+                                         "tool_input": tool_input}), 0)
+        return out.getvalue()
+
+    def test_roles(self):
+        import pwd
+        role = self.saved[4]
+        self.assertEqual(role(uid=1000, builders=""), ("operator", None, None))
+        self.assertEqual(role(uid=0, builders="")[0], "other")
+        try:
+            uid = pwd.getpwnam("germos").pw_uid
+        except KeyError:
+            self.skipTest("no germos account here")
+        self.assertEqual(role(uid=uid, builders="germos /home/germos/germos\n"),
+                         ("builder", "germos", "/home/germos/germos"))
+        self.assertEqual(role(uid=uid, builders="")[0], "other")
+        self.assertEqual(role(uid=uid, builders="germos /home/indy/Projects/germos\n")[0], "other")
+        self.assertEqual(role(uid=uid, builders="# germos /home/germos/germos\n")[0], "other")
+
+    def test_change_logged_in_its_own_log_with_no_decision(self):
+        text = self.pre("Write", file_path=GERMOS + "/stage8/notes.md", content="x")
+        self.assertEqual(text, "")
+        with open(os.path.join(self.dir, "germos.log")) as f:
+            self.assertIn("CHANGE", f.read())
+        self.assertFalse(os.path.exists(r.LOG))
+
+    def test_edits_elsewhere_refused(self):
+        for path in (BUILDER_HOME + "/.bashrc", BUILDER_HOME + "/.claude/settings.json",
+                     HOME + "/Projects/kiln/HANDOVER.md", "/etc/hosts", GERMOS + "/.git/config",
+                     BUILDER_HOME + "/germos-other/x", "/var/log/kiln/changes.log"):
+            with self.assertRaises(r.Refused, msg=path):
+                self.pre("Write", file_path=path, content="x")
+
+    def test_scratchpad_and_memory_allowed(self):
+        self.pre("Write", file_path="/tmp/claude-%d/-home-germos-germos/x.txt" % os.getuid(),
+                 content="x")
+        self.pre("Write", file_path=BUILDER_HOME + "/.claude/projects/-home-germos-germos/memory/a.md",
+                 content="x")
+
+    def test_commands(self):
+        for c in ("./stage8/test-8a.sh > stage8/out/gate.log 2>&1",
+                  "python3 stage8/parts.py --seed | tee stage8/out/seed.log",
+                  "git add -A && git commit -q -m 'Ring 8c item 1'", "git stash push -m wip",
+                  "git log --oneline -3", "cat stage8/../CLAUDE.md",
+                  "qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd",
+                  "ls /tmp/claude-%d/x" % os.getuid()):
+            self.pre("Bash", command=c, description="An ordinary builder command")
+        for c in ("sudo pacman -S qemu-base", "systemctl --user restart pipewire",
+                  "/usr/bin/systemd-run --user --wait sh out/x.sh", "busctl call org.x",
+                  "echo x >> ~/.bashrc", "echo x > /home/indy/Projects/kiln/x",
+                  "cd /tmp && pip install x", "hyprctl dispatch exit", "ssh hp true",
+                  "/usr/local/bin/undo", "git config core.hooksPath .h",
+                  "cp x .git/hooks/pre-push", "git -c core.fsmonitor=./x status",
+                  "GIT_DIR=/tmp/g git status", "cat ~/.bash_profile", "cp x ../other/y",
+                  "cp x germos-sub/../../x", "cd .. && ls", "cd ~ && ls", "cd $HOME", "ls /home"):
+            with self.assertRaises(r.Refused, msg=c):
+                self.pre("Bash", command=c, description="A command a builder may not run")
+
+    def test_command_from_elsewhere_refused(self):
+        with self.assertRaises(r.Refused):
+            self.pre("Bash", cwd=BUILDER_HOME, command="touch x", description="Make a file in home")
+
+    def test_push_refused(self):
+        with self.assertRaises(r.Refused):
+            self.pre("Bash", command="git push origin main", description="Push the work")
+
+    def test_never_takes_the_lock(self):
+        self.pre("Bash", command="make -C stage8", description="Build ring 8's image")
+        self.assertFalse(os.path.exists(r.OPERATOR))
+
+    def test_post_does_nothing(self):
+        self.assertEqual(r.hook_post({"tool_use_id": "t", "tool_input": {}}), 0)
+
+    def test_session_keeps_the_owners_summary(self):
+        saved = r.LAST_SESSION
+        r.LAST_SESSION = self.dir + "/last-session"
+        try:
+            out = io.StringIO()
+            with redirect_stdout(out):
+                r.hook_session({"source": "startup"})
+            self.assertIn("builder account germos", out.getvalue())
+            self.assertFalse(os.path.exists(r.LAST_SESSION))
+        finally:
+            r.LAST_SESSION = saved
+
+    def test_other_accounts_refused(self):
+        r.account_role = lambda: ("other", None, None)
+        with self.assertRaises(r.Refused):
+            self.pre("Bash", cwd="/", command="touch /tmp/x", description="Make a file as root")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

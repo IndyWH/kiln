@@ -1,0 +1,15 @@
+#!/usr/sbin/nft -f
+# Kiln, 29 Nov 2026 (docs/BUILDER.md): the GermOS builder account (uid 952) may use loopback only for the name
+# resolver and GermOS's own cages (9997 relay, 9998 rehearsal door, 9999 broker). Every other local service of
+# the owner's (an HP day's probe on 9995, local model servers, browser debug ports) is refused. Loaded before
+# every builder run; replaces itself.
+table inet kiln_builder
+delete table inet kiln_builder
+table inet kiln_builder {
+  chain output {
+    type filter hook output priority 0; policy accept;
+    meta skuid 952 oifname "lo" tcp dport { 53, 9997, 9998, 9999 } accept
+    meta skuid 952 oifname "lo" udp dport 53 accept
+    meta skuid 952 oifname "lo" meta l4proto { tcp, udp } reject
+  }
+}

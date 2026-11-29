@@ -14,6 +14,9 @@ red = [
   "/etc/ld.so.preload", "/etc/ld.so.conf", "/etc/ld.so.conf.d/*", "/etc/polkit-1/rules.d/*",
   "/etc/ufw/*.rules", "/etc/ufw/ufw.conf", "/etc/environment", "/etc/profile", "/etc/profile.d/*",
   "/usr/local/lib/kiln-guard/*", "/etc/udev/rules.d/*kiln*", "/etc/claude-code/**",
+  # The GermOS builder account (29 Nov 2026, docs/BUILDER.md): linger would give it a user
+  # manager outside its sealed unit; its root-owned tools must never change.
+  "/var/lib/systemd/linger/*", "/usr/local/lib/kiln-builder/**",
 ]
 # Places programs start from by themselves. New or changed entries are shown (amber), or only
 # noted when a package update or an operator change explains them.
@@ -26,6 +29,7 @@ amber = [
   "/etc/modprobe.d/*", "/etc/modules-load.d/*", "/etc/sysctl.d/*", "/etc/pacman.conf",
   "/etc/pacman.d/hooks/*", "/etc/resolv.conf", "/etc/hosts", "/etc/systemd/resolved.conf.d/*",
   "/etc/kiln/*", "/etc/firefox/policies/*", "/etc/opt/chrome/policies/managed/*",
+  "/home/germos/.config/systemd/user/**", "/home/germos/.config/autostart/*",
 ]
 
 [unowned]

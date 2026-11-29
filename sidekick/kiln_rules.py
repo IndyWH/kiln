@@ -12,6 +12,9 @@ Act, then inform (docs/PHILOSOPHY.md). Only outward actions, such as git push, a
 Hard limits block silently: the rescue pieces and the owner's personal files.
 Only the operator changes the machine: helper agents (subagents) are read-only, and
 only one Claude window at a time may make changes (docs/PHILOSOPHY.md, Agents).
+A builder account listed in /etc/kiln/builders (29 Nov 2026, docs/BUILDER.md) runs fenced by
+the operating system; here it gets checks against accidents, its own log, no snapshots, no
+lock and no permission decision. Any other account is refused every change.
 
 This reads command text, so it can misjudge. Anything it does not recognise counts
 as a change, which only means one more snapshot. The disk guard runs beside it and
@@ -111,6 +114,9 @@ SECRET_ABSOLUTE = ("/home/.snapshots", "/etc/shadow", "/etc/shadow-", "/etc/gsha
                    "/etc/gshadow-", "/etc/NetworkManager/system-connections",
                    "/etc/ssh/ssh_host_ed25519_key", "/etc/ssh/ssh_host_rsa_key",
                    "/etc/ssh/ssh_host_ecdsa_key", "/root")
+# The GermOS builder's home holds its own Claude login and history: the same list applies
+# there (29 Nov 2026, docs/BUILDER.md).
+SECRET_ABSOLUTE += tuple("/home/germos/" + p for p in SECRET_PATHS) + ("/etc/kiln/builder-token",)
 READ_TOOLS = ("Read", "Grep", "Glob", "NotebookRead")
 # Programs that read whole folders: given a parent of a secret, they read the secret too.
 FOLDER_READERS = {"grep", "egrep", "fgrep", "zgrep", "ugrep", "rg", "ag", "ack", "tar", "bsdtar",
@@ -773,7 +779,7 @@ def new_entry(word, said, command, snaps):
     with open(LOG, "a+") as f:
         fcntl.flock(f, fcntl.LOCK_EX)
         f.seek(0)
-        number = sum(bool(re.match(r"^\S+ \S+  #\d+ (?:CHANGE|OUTWARD|ASKED) ", line))
+        number = sum(bool(re.match(r"^\S+ \S+  #\d+ (?:CHANGE|OUTWARD|ASKED|BUILDER) ", line))
                      for line in f) + 1
         where = numbers(snaps) if snaps else "[no snapshot]"
         f.write("%s  #%d %s %s %s\n" % (stamp, number, word, where, said))
@@ -796,23 +802,140 @@ def pending_file(payload):
 BIG = re.compile(r"\b(?:pacman|paru|yay)\b[^;&|\n]*\s-S\w*u|linux-cachyos|nvidia|limine")
 
 
+def proc_info(pid):
+    """(name, parent pid, start time) of a process, or None once it cannot be read."""
+    try:
+        with open("/proc/%d/comm" % pid) as f:
+            comm = f.read().strip()
+        with open("/proc/%d/stat" % pid) as f:
+            fields = f.read().rsplit(")", 1)[1].split()
+        return comm, int(fields[1]), fields[19]  # field 22 of stat: start time, against PID reuse
+    except (OSError, IndexError, ValueError):
+        return None
+
+
 def claude_process():
     """(pid, start time) of the Claude Code window this hook runs under, or None."""
     pid = os.getppid()
     for _ in range(12):
-        try:
-            with open("/proc/%d/comm" % pid) as f:
-                comm = f.read().strip()
-            with open("/proc/%d/stat" % pid) as f:
-                fields = f.read().rsplit(")", 1)[1].split()
-        except OSError:
+        info = proc_info(pid)
+        if info is None:
             return None
+        comm, parent, start = info
         if comm == "claude":
-            return pid, fields[19]  # field 22 of stat: start time, against PID reuse
-        pid = int(fields[1])
-        if pid <= 1:
+            return pid, start
+        if parent <= 1:
             return None
+        pid = parent
     return None
+
+
+# ---------------------------------------------------------------- builder accounts
+
+# The GermOS builder (owner, 29 Nov 2026; docs/BUILDER.md) runs as its own account, listed with
+# its project folder in a root-owned file, inside a sealed system unit. The fence is the
+# operating system (no sudo, no polkit, no other home, no devices, no LAN); the checks below
+# are a guard against accidents. The owner's account gets the operator's rules; a listed
+# account gets builder rules; any other account (root included) is refused every change.
+BUILDERS = "/etc/kiln/builders"
+BUILDER_LOGS = LOG_DIR + "/builders"
+OWNER_UID = 1000
+BUILDER_SYSTEM = re.compile(
+    r"(?:^|[\s;&|(`/])(?:sudo|su|doas|pkexec|run0|systemctl|systemd-run|loginctl|busctl|gdbus|"
+    r"dbus-send|crontab|pacman|paru|yay|makepkg|flatpak|pip3?|pipx|npm|cargo\s+install|ssh|scp|"
+    r"rsync|chsh|passwd|gsettings|dconf|hyprctl|wpctl|pactl|nmcli|ufw|mount|umount|udisksctl|"
+    r"fwupdmgr|kiln-\S+)(?=[\s;&|)`]|$)|(?:^|[\s;&|(`])(?:/usr/local/bin/)?(?:undo|restore)(?=\s|$)(?<!git restore)")
+REDIRECT = re.compile(r"(?:>>?|\btee(?:\s+-a)?)\s*['\"]?([^\s;&|'\"<>]+)")
+GIT_SETTINGS = re.compile(r"\bgit(?:\s+-[cC]\s+\S+|\s+--?[\w-]+(?:=\S+)?)*\s+(?:config|update-index\s+--fsmonitor)\b|"
+                          r"(?:^|[\s/'\"=])\.git/|\bGIT_(?:DIR|CONFIG\w*|EXEC_PATH)\b|"
+                          r"core\.(?:hooksPath|fsmonitor|sshCommand|pager|editor)")
+
+
+def account_role(uid=None, builders=None):
+    """("operator", None, None), ("builder", account, folder) or ("other", None, None)."""
+    import pwd
+    uid = os.getuid() if uid is None else uid
+    if uid == OWNER_UID:
+        return "operator", None, None
+    try:
+        text = builders if builders is not None else open(BUILDERS).read()
+    except OSError:
+        text = ""
+    for line in text.splitlines():
+        parts = line.split()
+        if len(parts) != 2 or line.lstrip().startswith("#"):
+            continue
+        try:
+            if pwd.getpwnam(parts[0]).pw_uid == uid and parts[1].startswith("/home/" + parts[0] + "/"):
+                return "builder", parts[0], os.path.realpath(parts[1])
+        except KeyError:
+            continue
+    return "other", None, None
+
+
+def inside(path, folder):
+    return (path + "/").startswith(folder + "/") and "/.git/" not in path + "/"
+
+
+def builder_own(account, folder):
+    """The folders a builder may change: its project, its scratchpad, its Claude memory."""
+    home = "/home/" + account
+    return (folder, "/tmp/claude-%d" % os.getuid(),
+            home + "/.claude/projects/" + folder.replace("/", "-"))
+
+
+def builder_check(payload, account, folder):
+    """Refuses what a builder may not do (a guard against accidents; the fence is the OS)."""
+    tool_input = payload.get("tool_input") or {}
+    cwd = payload.get("cwd") or folder
+    own = builder_own(account, folder)
+    why = ("A builder changes only its own project folder (%s). Stop and report it to Kiln's "
+           "operator; never move a refused command into a script." % folder)
+    path = tool_input.get("file_path") or tool_input.get("notebook_path")
+    if isinstance(path, str) and not any(inside(resolve(path, cwd), f) for f in own):
+        raise Refused(why)
+    command = tool_input.get("command")
+    if not isinstance(command, str):
+        return
+    message = (" If the words were only a commit message, write it to a file in the project "
+               "and use git commit -F.")
+    if not inside(resolve(cwd, folder), folder):
+        raise Refused(why + " Run commands from inside the project folder.")
+    if BUILDER_SYSTEM.search(command):
+        raise Refused("A builder runs no system or account commands. " + why + message)
+    if GIT_SETTINGS.search(command):
+        raise Refused("A builder never changes git's settings or hooks, or anything in .git/; "
+                      "plain git add, commit, log, diff and status are fine." + message)
+    for target in REDIRECT.findall(command):
+        if target.startswith("&") or target in ("/dev/null", "/dev/stdout", "/dev/stderr"):
+            continue
+        full = resolve(os.path.expanduser(target), cwd)
+        if not any(inside(full, f) for f in own) and not full.startswith("/tmp/"):
+            raise Refused(why)
+    for token in re.split(r"[\s;&|'\"<>()`=:]+", command):
+        if not re.search(r"^~|\$HOME|\$\{HOME\}|^/home|\.\./|^\.\.$", token):
+            continue
+        token = token.replace("${HOME}", "~").replace("$HOME", "~")
+        full = resolve(os.path.expanduser(token), cwd)
+        if full.startswith("/home") and not any(inside(full, f) for f in own):
+            raise Refused(why)
+
+
+def builder_log(account, kind, said, command):
+    """One line per builder change in its own append-only log, never in changes.log."""
+    with open(os.path.join(BUILDER_LOGS, account + ".log"), "a") as f:
+        f.write("%s  %s %s\n    command: %s\n" % (time.strftime("%Y-%m-%d %H:%M"), kind, said,
+                                                  " ".join(str(command).split())[:300]))
+
+
+def hook_builder(payload, account, folder, kind, said, command):
+    check_helper(payload)
+    builder_check(payload, account, folder)
+    if kind == OUTWARD:
+        raise Refused("A builder never pushes or sends anything out. Commit locally and say the "
+                      "work is ready; the owner's yes goes to Kiln's operator.")
+    builder_log(account, "CHANGE" if kind == CHANGE else kind, said, command)
+    return 0  # no decision: Claude Code's own permission check still judges the call
 
 
 def process_alive(pid, start):
@@ -844,7 +967,8 @@ def claim_operator(payload):
         except ValueError:
             held = {}
         other = held.get("pid")
-        if (me and other and [other, held.get("start")] != list(me)
+        # A window that cannot be identified never takes the lock from a live one.
+        if (other and (not me or [other, held.get("start")] != list(me))
                 and process_alive(other, held.get("start"))
                 and now - held.get("time", 0) < OPERATOR_IDLE):
             raise Refused(
@@ -901,9 +1025,17 @@ def sweep_pending(now=None):
 
 
 def hook_pre(payload):
+    role, account, folder = account_role()
     kind, said, command = judge(payload)
+    if role == "builder" and payload.get("tool_name") not in READ_TOOLS:
+        builder_check(payload, account, folder)  # also for what judge() calls free
     if kind == READ or guard_blocks(payload):
         return 0
+    if role == "builder":
+        return hook_builder(payload, account, folder, kind, said, command)
+    if role == "other":
+        raise Refused("Only the owner's account (Kiln's operator) and the builder accounts in "
+                      "%s change things through Claude Code on Kiln." % BUILDERS)
     sweep_pending()
     check_helper(payload)
     claim_operator(payload)
@@ -1020,6 +1152,8 @@ def pacman_running(wait=30):
 
 
 def hook_post(payload):
+    if account_role()[0] != "operator":
+        return 0  # builders take no snapshots and have no pending changes
     try:
         with open(pending_file(payload)) as f:
             record = json.load(f)
@@ -1053,12 +1187,22 @@ def hook_post(payload):
 
 def hook_session(payload):
     """Prints what changed since the last session. Claude reads it and tells the owner."""
-    sweep_pending()
     try:
         with open(LAST_SESSION) as f:
             since = f.read().strip()
     except OSError:
         since = ""
+    role, account, folder = account_role()
+    if role == "other":
+        print("Kiln: this account is neither the owner's nor a builder in %s, so it may change "
+              "nothing through Claude Code here." % BUILDERS)
+        return 0
+    if role != "operator":  # A builder: no summary, and the owner's next summary keeps its start.
+        print("Kiln: you are the builder account %s, started by Kiln's operator in a sealed unit "
+              "(no root, no other home, no LAN). Kiln's operator rules do not apply to you: change "
+              "only %s, and report anything else to the operator." % (account or os.getuid(), folder))
+        return 0
+    sweep_pending()
     now = time.strftime("%Y-%m-%d %H:%M")
     if (payload or {}).get("source") not in ("resume", "compact", "clear"):
         try:
