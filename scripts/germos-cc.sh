@@ -23,7 +23,6 @@ stop() { echo "!! STOP: $*"; exit 3; }
 
 # Before: nothing of the builder's running, the HP day's probe port closed, space on the P2, a clean main.
 pgrep -u germos >/dev/null && stop "a germos process is still running"
-sudo test -f /etc/kiln/builder-token || stop "no builder token: the owner runs claude setup-token (docs/BUILDER.md)"
 nc -z -w 2 127.0.0.1 9995 2>/dev/null && stop "something listens on 127.0.0.1:9995 (an HP day's probe)"
 free_gb=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
 [ "$free_gb" -ge 100 ] || stop "only ${free_gb} GB free on the P2"

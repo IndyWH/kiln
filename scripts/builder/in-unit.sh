@@ -24,9 +24,8 @@ props=(
   -p RuntimeMaxSec=6h -p MemoryMax=48G -p TasksMax=4096 -p CPUWeight=50 -p KillMode=control-group
   -p WorkingDirectory=/home/germos
 )
-if sudo test -f /etc/kiln/builder-token; then
-  props+=(-p LoadCredential=claude-token:/etc/kiln/builder-token)
-fi
+# The owner's token: systemd reads it and hands it to the unit; the operator never touches the file.
+props+=(-p LoadCredential=claude-token:/etc/kiln/builder-token)
 if [ "${KILN_UNIT_NNP:-yes}" = yes ]; then
   props+=(-p NoNewPrivileges=yes -p PrivateDevices=yes)
 fi
@@ -35,6 +34,6 @@ exec sudo systemd-run --unit=kiln-builder --uid=germos --gid=germos --wait --col
   --expand-environment=no "$io" "${props[@]}" \
   /usr/bin/env -i HOME=/home/germos USER=germos LOGNAME=germos SHELL=/usr/bin/bash LANG=C.UTF-8 \
   PATH=/usr/local/lib/kiln-builder/bin:/usr/bin TERM="${TERM:-dumb}" DISABLE_AUTOUPDATER=1 KILN_BUILDER=1 \
-  ENABLE_CLAUDEAI_MCP_SERVERS=false CREDENTIALS_DIRECTORY=%d \
+  ENABLE_CLAUDEAI_MCP_SERVERS=false CREDENTIALS_DIRECTORY=/run/credentials/kiln-builder.service \
   BASH_DEFAULT_TIMEOUT_MS=10800000 BASH_MAX_TIMEOUT_MS=10800000 \
   "$@"
