@@ -66,6 +66,23 @@ def build(root, crucial_name="nvme1n1", crucial=True):
 
 # Each must be blocked. Grouped by how a mistake or a bypass would look.
 BLOCK = [
+    # 29 Nov 2026: command substitutions with their own quotes inside double quotes, and the
+    # holes the reviewer found in the reader (a ) in quotes, comments, here-documents, >( ),
+    # here-document end words, generated shell code).
+    'X="$(wipefs -a /dev/sda)"',
+    'echo "$(cd "$(dirname x)/.." && wipefs -a /dev/sda)"',
+    'echo "$(echo "$(dd if=/dev/zero of=/dev/sda)")"',
+    'echo "$(echo ")"; sudo blockdev --setrw /dev/sda; sudo wipefs -a /dev/sda)"',
+    "echo \"$(echo ')'; sudo wipefs -a /dev/sda)\"",
+    'cat <<EOF\n$(echo ")"; wipefs -a /dev/sda)\nEOF',
+    "cat <<EOF\n$(echo ')'; wipefs -a /dev/sda)\nEOF",
+    "echo \"$(: # it's\n)\"; sudo cp /tmp/x /usr/local/lib/kiln-guard/kiln_guard.py; echo ')\"'",
+    "cat > >(true); sudo cp /tmp/x /usr/local/lib/kiln-guard/kiln_guard.py",
+    "exec > >(wipefs -a /dev/sda)",
+    "diff <(wipefs -a /dev/sda) x",
+    'cat <<"$(echo "E")"\n$(echo E)\nwipefs -a /dev/sda\n$(echo "E")',
+    'bash -c "$(printf "wipefs -a /d""ev/sda")"',
+    'eval "$(printf x)"',
     # Plain writes to other disks.
     "dd if=/dev/zero of=/dev/nvme0n1",
     "dd if=/dev/zero of=/dev/nvme0n1 bs=512 count=0",
@@ -212,6 +229,12 @@ BLOCK = [
 # Each must be allowed. These are the commands later stages really need.
 ALLOW = [
     "",
+    # 29 Nov 2026: read as the shell reads them, and allowed.
+    'REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; echo "$REPO"',
+    'X="$(cd "$(dirname "$0")" && pwd)"',
+    "git commit -m \"$(cat <<'EOF'\nIt didn't use dd at all\nEOF\n)\"",
+    "exec > >(tee -a log.txt)",
+    "diff <(ls a) <(ls b)",
     "ls -la",
     "git status",
     "# a note about /dev/sda\nls",
@@ -387,6 +410,34 @@ class HookRules(Base):
                 f.write(body)
             with self.subTest(command=command):
                 self.assertFalse(self.blocked(command))
+
+    def test_script_folder_is_followed(self):
+        """GermOS's gates find their own folder (29 Nov 2026): the guard works the value out
+        from the script's path and reads what is run through it, so a bad script reached
+        that way is blocked and a good one is allowed."""
+        os.makedirs(os.path.join(self.root, "stage0"))
+        os.makedirs(os.path.join(self.root, "sub"))
+        for name, body in (("sub/evil.sh", "#!/bin/bash\nwipefs -a /dev/sda\n"),
+                           ("sub/fine.sh", "#!/bin/bash\necho hello\n"),
+                           ("sub/fine.py", "print('hello')\n"),
+                           ("sub/evil.py", "open('/dev/sda', 'wb')\n")):
+            with open(os.path.join(self.root, name), "w") as f:
+                f.write(body)
+        cases = (
+            ("stage0/good.sh", 'REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"\n'
+             'cd "$REPO"\n"$REPO/sub/fine.sh"\npython3 "$REPO/sub/fine.py"\n', False),
+            ("stage0/bad.sh", 'REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"\n'
+             '"$REPO/sub/evil.sh"\n', True),
+            ("stage0/bad2.sh", 'REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"\n'
+             'python3 "${REPO}/sub/evil.py"\n', True),
+            ("here.sh", 'HERE="$(cd "$(dirname "$0")" && pwd)"\n"$HERE/sub/evil.sh"\n', True),
+            ("here2.sh", 'HERE="$(cd "$(dirname "$0")" && pwd)"\n"$HERE/sub/fine.sh"\n', False))
+        for name, body, bad in cases:
+            with open(os.path.join(self.root, name), "w") as f:
+                f.write("#!/bin/bash\n" + body)
+            for command in ("./" + name, "bash " + name):
+                with self.subTest(command=command):
+                    self.assertEqual(self.blocked(command), bad)
 
     def test_cd_is_followed(self):
         """A cd in the same command is followed, but the start folder is still

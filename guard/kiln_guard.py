@@ -254,6 +254,78 @@ WRAPPERS = {
 }
 
 
+def matching_paren(text, start):
+    """Index of the ) that closes the ( at text[start], read as the shell reads it: quotes,
+    backslashes, comments, here-documents and nested $( ) inside count, so a ) in any of them
+    does not close it. Raises CannotParse when it cannot be sure (29 Nov 2026)."""
+    depth, k, n = 1, start + 1, len(text)
+    pending = []  # here-document end words waiting for the next newline
+    while k < n:
+        ch = text[k]
+        if ch == "\\":
+            k += 2
+            continue
+        if ch == "'":
+            end = text.find("'", k + 1)
+            if end < 0:
+                raise CannotParse("open quote")
+            k = end + 1
+            continue
+        if ch == '"':
+            k += 1
+            while k < n and text[k] != '"':
+                if text[k] == "\\":
+                    k += 2
+                elif text.startswith("$(", k):
+                    k = matching_paren(text, k + 1) + 1
+                else:
+                    k += 1
+            if k >= n:
+                raise CannotParse("open quote")
+            k += 1
+            continue
+        if ch == "#" and (k == start + 1 or text[k - 1] in " \t\n;&|("):
+            end = text.find("\n", k)
+            k = n if end < 0 else end
+            continue
+        if text.startswith("<<", k) and not text.startswith("<<<", k):
+            k += 2
+            strip = text.startswith("-", k)
+            k += 1 if strip else 0
+            while k < n and text[k] in " \t":
+                k += 1
+            m = re.match(r"""(?:'([^']*)'|"([^"$`]*)"|([^\s;&|()<>'"$`]+))""", text[k:])
+            if not m or not (m.group(1) or m.group(2) or m.group(3)):
+                raise CannotParse("here-document end word the guard cannot read")
+            pending.append((m.group(1) or m.group(2) or m.group(3), strip))
+            k += m.end()
+            continue
+        if ch == "\n" and pending:
+            k += 1
+            for delimiter, strip in pending:
+                while True:
+                    if k >= n:
+                        raise CannotParse("here-document with no end")
+                    end = text.find("\n", k)
+                    end = n if end < 0 else end
+                    line = text[k:end]
+                    k = end + 1
+                    if (line.lstrip("\t") if strip else line) == delimiter:
+                        break
+            pending.clear()
+            continue
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                if pending:
+                    raise CannotParse("here-document with no lines")
+                return k
+        k += 1
+    raise CannotParse("open $(")
+
+
 def tokenize(text):
     """Split shell text into simple commands of (words, redirects, piped_in).
 
@@ -280,6 +352,10 @@ def tokenize(text):
                     delimiter = word[1:] if strip else word
                     if not delimiter:
                         raise CannotParse("here-document with no end word")
+                    if "$(" in delimiter or "`" in delimiter:
+                        # bash removes the quotes inside such an end word, so the guard
+                        # could not know where the text really ends.
+                        raise CannotParse("here-document end word with a substitution")
                     heredocs.append((redirects, delimiter, strip, quoted))
                 redirects.append((pending_redirect, word))
                 pending_redirect = None
@@ -348,6 +424,13 @@ def tokenize(text):
                 elif text[i] == '"':
                     i += 1
                     break
+                elif text.startswith("$(", i):
+                    # A command substitution inside double quotes has its own quoting:
+                    # "$(cd "$(dirname "$0")/.." && pwd)" is one word to the shell. It is
+                    # kept whole, and substitutions() hands its inside to the checks.
+                    end = matching_paren(text, i + 1)
+                    word += text[i:end + 1]
+                    i = end + 1
                 else:
                     word += text[i]
                     i += 1
@@ -360,6 +443,13 @@ def tokenize(text):
             i += 2
             if text[i:i + 1] == ">":
                 i += 1
+        elif text.startswith((">(", "<("), i) and not in_word:
+            # Process substitution, such as exec > >(tee log): one word whose inside is
+            # checked like a $( ) (it once made the reader give up; 29 Nov 2026).
+            end = matching_paren(text, i + 1)
+            word += "$(" + text[i + 2:end] + ")"
+            in_word = True
+            i = end + 1
         elif c in "<>":
             if in_word and word.isdigit():
                 word, in_word = "", False
@@ -390,11 +480,12 @@ def substitutions(word):
         i = word.find("$(", i)
         if i < 0:
             break
-        depth, j = 1, i + 2
-        while j < len(word) and depth:
-            depth += {"(": 1, ")": -1}.get(word[j], 0)
-            j += 1
-        out.append(word[i + 2:j - 1 if not depth else j])
+        try:
+            # Quote-aware, so a ) inside quotes does not end it early (29 Nov 2026).
+            end = matching_paren(word, i + 1)
+            out.append(word[i + 2:end])
+        except CannotParse:
+            out.append(word[i + 2:])  # Cannot find its end: check all the rest.
         i += 2
     out.extend(re.findall(r"`([^`]*)`", word))
     return out
@@ -535,6 +626,10 @@ def check_shell(name, args, disks, cwd, depth, heredoc=None):
         if a == "-c" or (name != "su" and re.match(r"^-[a-zA-Z]*c[a-zA-Z]*$", a)):
             if i + 1 >= len(args):
                 raise Blocked("A shell was given -c with nothing to read.")
+            if "$(" in args[i + 1] or "`" in args[i + 1]:
+                # The commands it runs would be made at run time, so they cannot be read now.
+                raise Blocked("A shell given commands that are generated when it runs "
+                              "cannot be checked. Write the commands out.")
             check_text(args[i + 1], disks, cwd, depth + 1)
             return
     scripts = [a for a in args if not a.startswith("-")]
@@ -550,7 +645,7 @@ def check_shell(name, args, disks, cwd, depth, heredoc=None):
         why = NotFound if not os.path.lexists(full) else Blocked
         raise why("The script %s cannot be read, so it cannot be checked."
                   % scripts[0])
-    check_text(text, disks, cwd, depth + 1)
+    check_text(text, disks, cwd, depth + 1, script=scripts[0])
 
 
 def check_file_mentions(path, text, disks):
@@ -588,6 +683,9 @@ def check_simple(words, redirects, disks, cwd, depth):
 
     if name in ("eval", "source", ".") or name in SHELLS:
         if name == "eval":
+            if any("$(" in a or "`" in a for a in args):
+                raise Blocked("eval of commands that are generated when it runs cannot "
+                              "be checked. Write the commands out.")
             check_text(" ".join(args), disks, cwd, depth + 1)
         elif name in SHELLS:
             check_shell(name, args, disks, cwd, depth,
@@ -687,10 +785,25 @@ def check_simple(words, redirects, disks, cwd, depth):
         if text.startswith("#!") and "sh" not in text.split("\n", 1)[0]:
             check_file_mentions(program, text, disks)
         else:
-            check_text(text, disks, cwd, depth + 1)
+            check_text(text, disks, cwd, depth + 1, script=program)
 
 
-def check_text(text, disks, cwd, depth=0):
+# A script finding its own folder, as every GermOS gate starts (29 Nov 2026):
+#   REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"   or   X="$(cd "$(dirname "$0")" && pwd)"
+# The guard works the value out from the script's own path, so the files named through it are
+# read and checked instead of refused as unfindable.
+SCRIPT_DIR_IDIOM = re.compile(
+    r'^([A-Za-z_]\w*)=\$\(cd "\$\(dirname "(?:\$\{BASH_SOURCE\[0\]\}|\$0)"\)(/\.\.)?" && pwd\)$')
+
+
+def expand_known(word, known):
+    """Replaces $NAME and ${NAME} of the known script-folder variables in a word."""
+    for name, value in known.items():
+        word = re.sub(r"\$\{%s\}|\$%s(?!\w)" % (name, name), lambda _m: value, word)
+    return word
+
+
+def check_text(text, disks, cwd, depth=0, script=None):
     if depth > 6:
         raise Blocked("Too many layers of shell to check.")
     if ANSI_QUOTE.search(text):
@@ -704,9 +817,25 @@ def check_text(text, disks, cwd, depth=0):
                 raise Blocked("This could not be read, and it names %s." % found)
         if any(is_dangerous(w) for w in re.split(r"[^\w.+-]+", text)):
             raise Blocked("This could not be read, and it names a disk tool.")
+        # Unreadable text must not reach the guard's own pieces either (29 Nov 2026).
+        if any(p in text for p in PROTECTED):
+            raise Blocked("This could not be read, and it names the guard's own files.")
+        if any(t in text for t in TAMPER) or re.search(r"\budevadm\b[\s\S]*\bcontrol\b", text):
+            raise Blocked("This could not be read, and it could switch the guard off.")
         return
     here = cwd  # Where a cd in this text has moved to, if it can be known.
+    known = {}  # Script-folder variables the guard can work out, such as GermOS's REPO.
     for words, redirects, piped in commands:
+        if script and len(words) == 1:
+            m = SCRIPT_DIR_IDIOM.match(words[0])
+            if m:
+                folder = os.path.dirname(script if os.path.isabs(script)
+                                         else os.path.join(cwd or ".", script))
+                known[m.group(1)] = os.path.realpath(folder + ("/.." if m.group(2) else ""))
+        if known:
+            words = [expand_known(w, known) for w in words]
+            redirects = [(op, d if op == "<<text" else expand_known(d, known))
+                         for op, d in redirects]
         for w in words + [d for op, d in redirects if op != "<<text"]:
             for inner in substitutions(w):
                 check_text(inner, disks, cwd, depth + 1)
