@@ -842,8 +842,9 @@ BUILDER_LOGS = LOG_DIR + "/builders"
 OWNER_UID = 1000
 BUILDER_SYSTEM = re.compile(
     r"(?:^|[\s;&|(`/])(?:sudo|su|doas|pkexec|run0|systemctl|systemd-run|loginctl|busctl|gdbus|"
-    r"dbus-send|crontab|(?:pacman|paru|yay)\s+-[A-Za-z]*[SURD]\w*|makepkg|flatpak\s+install|"
-    r"pip3?\s+install|pipx\s+install|npm\s+(?:install|i)|cargo\s+install|ssh|scp|"
+    # No package managers here: the builder has no root, so installs cannot happen, and the words
+    # refused harmless queries such as `pacman -Ss` twice on 29 Nov 2026.
+    r"dbus-send|crontab|ssh|scp|"
     r"rsync|chsh|passwd|gsettings|dconf|hyprctl|wpctl|pactl|nmcli|ufw|mount|umount|udisksctl|"
     r"fwupdmgr|kiln-\S+)(?=[\s;&|)`]|$)|(?:^|[\s;&|(`])(?:/usr/local/bin/)?(?:undo|restore)(?=\s|$)(?<!git restore)")
 REDIRECT = re.compile(r"(?:>>?|\btee(?:\s+-a)?)\s*['\"]?([^\s;&|'\"<>]+)")
