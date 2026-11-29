@@ -2,7 +2,7 @@
 name: reviewer
 description: Independent, read-only second opinion before a risky change on Kiln. The operator must call it before installing anything from the AUR, and before changing the boot loader, kernel settings, the initramfs, fstab, pacman.conf, sudoers, or anything near the snapshots, the disk guard or the rescue entry. Give it the thing itself (file paths, the exact commands, the diff, the PKGBUILD), never your own conclusion or reasoning.
 tools: Read, Grep, Glob, WebFetch, WebSearch
-model: fable
+model: opus
 effort: high
 ---
 
