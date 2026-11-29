@@ -847,10 +847,6 @@ BUILDER_SYSTEM = re.compile(
     r"rsync|chsh|passwd|gsettings|dconf|hyprctl|wpctl|pactl|nmcli|ufw|mount|umount|udisksctl|"
     r"fwupdmgr|kiln-\S+)(?=[\s;&|)`]|$)|(?:^|[\s;&|(`])(?:/usr/local/bin/)?(?:undo|restore)(?=\s|$)(?<!git restore)")
 REDIRECT = re.compile(r"(?:>>?|\btee(?:\s+-a)?)\s*['\"]?([^\s;&|'\"<>]+)")
-GIT_SETTINGS = re.compile(r"\bgit(?:\s+-[cC]\s+\S+|\s+--?[\w-]+(?:=\S+)?)*\s+(?:config|update-index\s+--fsmonitor)\b|"
-                          r"(?:^|[\s/'\"=])\.git/|\bGIT_(?:DIR|CONFIG\w*|EXEC_PATH)\b|"
-                          r"core\.(?:hooksPath|fsmonitor|sshCommand|pager|editor)")
-
 
 def account_role(uid=None, builders=None):
     """("operator", None, None), ("builder", account, folder) or ("other", None, None)."""
@@ -904,9 +900,9 @@ def builder_check(payload, account, folder):
         raise Refused(why + " Run commands from inside the project folder.")
     if BUILDER_SYSTEM.search(command):
         raise Refused("A builder runs no system or account commands. " + why + message)
-    if GIT_SETTINGS.search(command):
-        raise Refused("A builder never changes git's settings or hooks, or anything in .git/; "
-                      "plain git add, commit, log, diff and status are fine." + message)
+    # No text check of git's settings: the operator never runs git in the builder's copy (commits come back
+    # only as bundles), and inside the unit a planted git setting can only act as the builder itself. The
+    # check refused a plain `find -not -path ./.git/*` (29 Nov 2026).
     for target in REDIRECT.findall(command):
         if target.startswith("&") or target in ("/dev/null", "/dev/stdout", "/dev/stderr"):
             continue

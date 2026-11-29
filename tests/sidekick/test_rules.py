@@ -695,15 +695,14 @@ class Builder(unittest.TestCase):
                   "git log --oneline -3", "cat stage8/../CLAUDE.md",
                   "qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd",
                   "ls /tmp/claude-%d/x" % os.getuid(),
+                  "find . -name 'plan-8c*' -not -path './.git/*'", "cd stage7/out/wire && ls ../",
                   "python3 stage8/out/x.py 'the orchestrator copy is /home/indy/Projects/germos'"):
             self.pre("Bash", command=c, description="An ordinary builder command")
         for c in ("sudo pacman -S qemu-base", "systemctl --user restart pipewire",
                   "/usr/bin/systemd-run --user --wait sh out/x.sh", "busctl call org.x",
                   "echo x >> ~/.bashrc", "echo x > /home/indy/Projects/kiln/x",
                   "cd /tmp && pip install x", "hyprctl dispatch exit", "ssh hp true",
-                  "/usr/local/bin/undo", "git config core.hooksPath .h",
-                  "cp x .git/hooks/pre-push", "git -c core.fsmonitor=./x status",
-                  "GIT_DIR=/tmp/g git status"):
+                  "/usr/local/bin/undo"):
             with self.assertRaises(r.Refused, msg=c):
                 self.pre("Bash", command=c, description="A command a builder may not run")
 
