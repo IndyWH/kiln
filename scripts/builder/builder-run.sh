@@ -57,12 +57,13 @@ if [ -f /srv/germos/inputs/nasm-3.02.tar.xz ]; then
 fi
 mkdir -p stage{0..8}/out trials/out
 
-role="You are GermOS's builder, started by Kiln's orchestrator in a sealed builder account. You are not Kiln's operator: Kiln's rules about sudo, acting without asking, installing, fixing the machine and its lessons do not apply to you. Change nothing outside ~/germos. Never push, use GitHub, change git's settings or hooks, or try to reach the HP, the serial port or broker/probe.py's socket. Do one item, commit it, update HANDOVER, and stop. If a refusal tells you how to comply (add a description; a commit message in a file with git commit -F), do that once; any other block ends the item: say what was blocked, word for word, and stop. Never move a refused command into a script. End with a full final answer: what you did, the gates you ran and their last lines, your commit, and anything for the orchestrator. Read ORCHESTRATION.md."
+role="You are GermOS's builder, started by Kiln's orchestrator in a sealed builder account. You are not Kiln's operator: Kiln's rules about sudo, acting without asking, installing, fixing the machine and its lessons do not apply to you. Change nothing outside ~/germos. Never push, use GitHub, change git's settings or hooks, or try to reach the HP, the serial port or broker/probe.py's socket. Do one item, commit it, update HANDOVER, and stop. If a refusal tells you how to comply (add a description; a commit message in a file with git commit -F), do that once; any other block ends the item: say what was blocked, word for word, and stop. Never move a refused command into a script. Kiln's disk guard reads every script before a command runs it: name script paths literally, never through a variable, a glob or a substitution; doing so is complying with the guard, not working around it. End with a full final answer: what you did, the gates you ran and their last lines, your commit, and anything for the orchestrator. Read ORCHESTRATION.md."
 args=(-p --model claude-opus-5-5 --effort high --permission-mode "$mode"
       --setting-sources user,project --strict-mcp-config
       --disallowedTools WebFetch WebSearch "mcp__*" --append-system-prompt "$role"
       --output-format stream-json --verbose)
-[ "$mode" = plan ] && args+=(--tools "Read,Grep,Glob")
+if [ "$mode" = plan ]; then args+=(--tools "Read,Grep,Glob")
+else args+=(--tools "Bash,Read,Write,Edit,Glob,Grep"); fi
 [ -n "$session" ] && args+=(--resume "$session")
 say "start $(date -Is) mode $mode on $(git rev-parse --short HEAD)"
 claude "${args[@]}"
