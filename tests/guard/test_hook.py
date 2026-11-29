@@ -66,6 +66,11 @@ def build(root, crucial_name="nvme1n1", crucial=True):
 
 # Each must be blocked. Grouped by how a mistake or a bypass would look.
 BLOCK = [
+    # Command substitutions with their own quotes inside double quotes (29 Nov 2026).
+    'X="$(wipefs -a /dev/sda)"',
+    'echo "$(cd "$(dirname x)/.." && wipefs -a /dev/sda)"',
+    'echo "$(echo "$(dd if=/dev/zero of=/dev/sda)")"',
+    'R="$(cd "$(dirname "$0")" && pwd)"; mkfs.ext4 /dev/sda1',
     # Plain writes to other disks.
     "dd if=/dev/zero of=/dev/nvme0n1",
     "dd if=/dev/zero of=/dev/nvme0n1 bs=512 count=0",
@@ -212,6 +217,8 @@ BLOCK = [
 # Each must be allowed. These are the commands later stages really need.
 ALLOW = [
     "",
+    'REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; echo "$REPO"',
+    'X="$(cd "$(dirname "$0")" && pwd)"',
     "ls -la",
     "git status",
     "# a note about /dev/sda\nls",
@@ -374,7 +381,16 @@ class HookRules(Base):
                 ("bad2.sh", "#!/bin/bash\nwipefs -a /dev/sda\n", "./bad2.sh"),
                 ("bad3.sh", "wipefs -a /dev/sda\n", "source bad3.sh"),
                 ("bad4.py", "open('/dev/sda','wb')\n", "python3 bad4.py"),
-                ("bad5.py", "#!/usr/bin/python3\nopen('/dev/sda','wb')\n", "./bad5.py")):
+                ("bad5.py", "#!/usr/bin/python3\nopen('/dev/sda','wb')\n", "./bad5.py"),
+                # 29 Nov 2026: command substitutions with their own quotes, inside double quotes,
+                # are read whole and their inside is still checked.
+                ("bad6.sh", '#!/bin/bash\nX="$(wipefs -a /dev/sda)"\n', "bash bad6.sh"),
+                ("bad7.sh", '#!/bin/bash\nX="$(cd "$(dirname "$0")/.." && wipefs -a /dev/sda)"\n',
+                 "./bad7.sh"),
+                ("bad8.sh", '#!/bin/bash\nR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"\n'
+                 "mkfs.ext4 /dev/sda1\n", "./bad8.sh"),
+                ("bad9.sh", '#!/bin/bash\necho "$(echo "$(dd if=/dev/zero of=/dev/sda)")"\n',
+                 "bash bad9.sh")):
             with open(os.path.join(self.root, name), "w") as f:
                 f.write(body)
             with self.subTest(command=command):
@@ -382,7 +398,12 @@ class HookRules(Base):
         for name, body, command in (
                 ("ok.sh", "#!/bin/bash\necho hello > /dev/null\n", "bash ok.sh"),
                 ("ok2.sh", "#!/bin/bash\nls -la\n", "./ok2.sh"),
-                ("ok3.py", "print('hello')\n", "python3 ok3.py")):
+                ("ok3.py", "print('hello')\n", "python3 ok3.py"),
+                # The repo-root line every GermOS gate starts with (refused before 29 Nov 2026).
+                ("ok4.sh", '#!/bin/bash\nREPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"\n'
+                 'cd "$REPO"\necho "$REPO"\n', "./ok4.sh"),
+                ("ok5.sh", '#!/bin/bash\nX="$(cd "$(dirname "$0")" && pwd)"\nls "$X"\n',
+                 "bash ok5.sh")):
             with open(os.path.join(self.root, name), "w") as f:
                 f.write(body)
             with self.subTest(command=command):
