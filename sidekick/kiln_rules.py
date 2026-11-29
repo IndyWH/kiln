@@ -842,7 +842,8 @@ BUILDER_LOGS = LOG_DIR + "/builders"
 OWNER_UID = 1000
 BUILDER_SYSTEM = re.compile(
     r"(?:^|[\s;&|(`/])(?:sudo|su|doas|pkexec|run0|systemctl|systemd-run|loginctl|busctl|gdbus|"
-    r"dbus-send|crontab|pacman|paru|yay|makepkg|flatpak|pip3?|pipx|npm|cargo\s+install|ssh|scp|"
+    r"dbus-send|crontab|(?:pacman|paru|yay)\s+-[A-Za-z]*[SURD]\w*|makepkg|flatpak\s+install|"
+    r"pip3?\s+install|pipx\s+install|npm\s+(?:install|i)|cargo\s+install|ssh|scp|"
     r"rsync|chsh|passwd|gsettings|dconf|hyprctl|wpctl|pactl|nmcli|ufw|mount|umount|udisksctl|"
     r"fwupdmgr|kiln-\S+)(?=[\s;&|)`]|$)|(?:^|[\s;&|(`])(?:/usr/local/bin/)?(?:undo|restore)(?=\s|$)(?<!git restore)")
 REDIRECT = re.compile(r"(?:>>?|\btee(?:\s+-a)?)\s*['\"]?([^\s;&|'\"<>]+)")
