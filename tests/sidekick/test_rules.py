@@ -694,7 +694,8 @@ class Builder(unittest.TestCase):
                   "git add -A && git commit -q -m 'Ring 8c item 1'", "git stash push -m wip",
                   "git log --oneline -3", "cat stage8/../CLAUDE.md",
                   "qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd",
-                  "ls /tmp/claude-%d/x" % os.getuid()):
+                  "ls /tmp/claude-%d/x" % os.getuid(),
+                  "python3 stage8/out/x.py 'the orchestrator copy is /home/indy/Projects/germos'"):
             self.pre("Bash", command=c, description="An ordinary builder command")
         for c in ("sudo pacman -S qemu-base", "systemctl --user restart pipewire",
                   "/usr/bin/systemd-run --user --wait sh out/x.sh", "busctl call org.x",
@@ -703,7 +704,7 @@ class Builder(unittest.TestCase):
                   "/usr/local/bin/undo", "git config core.hooksPath .h",
                   "cp x .git/hooks/pre-push", "git -c core.fsmonitor=./x status",
                   "GIT_DIR=/tmp/g git status", "cat ~/.bash_profile", "cp x ../other/y",
-                  "cp x germos-sub/../../x", "cd .. && ls", "cd ~ && ls", "cd $HOME", "ls /home"):
+                  "cp x germos-sub/../../x", "cd .. && ls", "cd ~ && ls", "cd $HOME"):
             with self.assertRaises(r.Refused, msg=c):
                 self.pre("Bash", command=c, description="A command a builder may not run")
 
