@@ -102,3 +102,5 @@ stage8/fixtures/i8042-slow.asm
 stage8/fixtures/i8042-slow.bin
 stage8/fixtures/i8042-sick.asm
 stage8/fixtures/i8042-sick.bin
+stage8/witness-record.md
+stage8/seed-record.md
