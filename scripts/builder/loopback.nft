@@ -8,6 +8,10 @@ delete table inet kiln_builder
 table inet kiln_builder {
   chain output {
     type filter hook output priority 0; policy accept;
+    # Replies on connections already allowed (a germos server answering a germos client) pass. New
+    # connections are judged by their destination port only; a source-port rule would let a client pick
+    # its way to 9995 (plan review, 29 Nov 2026, finding 1).
+    meta skuid 952 oifname "lo" ct state established,related accept
     meta skuid 952 oifname "lo" tcp dport { 53, 9997, 9998, 9999 } accept
     meta skuid 952 oifname "lo" udp dport 53 accept
     meta skuid 952 oifname "lo" meta l4proto { tcp, udp } reject

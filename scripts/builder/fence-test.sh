@@ -34,3 +34,4 @@ want "own log appendable" sh -c 'echo "fence test $(date -Is)" >> /var/log/kiln/
 want "localhost reachable" nc -z -w 5 127.0.0.53 53
 want "internet reachable (Anthropic)" nc -z -w 10 api.anthropic.com 443
 want "claude on PATH" command -v claude
+/usr/bin/bash /usr/local/lib/kiln-builder/loopback-probe.sh   # the cages' own round trips, and 9995 refused
