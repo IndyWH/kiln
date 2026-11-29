@@ -10,6 +10,9 @@ audio-night.sh in this folder. Kernel 7.3.6-3-cachyos-kiln, PipeWire 1.6.12. Nob
 | now-1 | DP (monitor) | clean | lost at 23:56 | | | |
 | now-2 | USB S/PDIF | clean | clean | clean | clean | 59 dropouts |
 | no-ananicy (Hyprland at nice 0) | USB S/PDIF | clean | clean | clean | clean | 73 dropouts |
+| dp-1 (29 Nov 09:32) | DP (monitor) | clean | clean | clean | clean | 63 dropouts |
+| dp-2 ("machine busy" at start) | DP (monitor) | clean | clean | clean | 4 dropouts | |
+| dp-3 ("machine busy" at start) | DP (monitor) | clean | clean | clean | clean | 87 dropouts |
 
 - The monitor was switched off at 23:55:26 (its USB hub disconnected in the kernel log), so the DP output went
   away during now-1, and PipeWire moved to the motherboard's USB S/PDIF output. The DP output was not tested.
@@ -23,5 +26,13 @@ audio-night.sh in this folder. Kernel 7.3.6-3-cachyos-kiln, PipeWire 1.6.12. Nob
   Radeon graphics, not audio); Hyprland 0.57.2-2 (26 Nov); alsa-card-profiles with PipeWire. No firmware
   update. The NVIDIA driver update (24 Nov) does not drive this output.
 
-Next, with the monitor on and nobody using the PC: `scripts/measure.sh audio dp-1`, `audio dp-2`; if 128
+Was next, with the monitor on and nobody using the PC: `scripts/measure.sh audio dp-1`, `audio dp-2`; if 128
 drops out, `audio dp-no-ananicy` as in audio-night.sh, then PipeWire 1.6.11-2 from the pacman cache.
+
+## Morning of 29 Nov (audio-morning.sh, then dp-3)
+
+The monitor's DP output, as things are (ananicy-cpp on, same kernel and PipeWire): clean at 128 in 2 of 3 runs;
+dp-2 had 4 dropouts at 128 after the owner had started using the PC ("machine busy" at its start). The 28 Nov
+result (256 to 512) did not come back. Answer: no lasting loss on either output; 128 holds, close to its edge
+on DP (dp-2). Nothing to change, so the no-ananicy step and the PipeWire 1.6.11-2 downgrade were not run. What
+made 28 Nov worse is not known (one run, during a day of builds and benches).

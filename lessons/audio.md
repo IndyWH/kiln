@@ -16,3 +16,6 @@ PipeWire and sound.
   "Audio output:" line of each run before comparing runs.
 - On the USB S/PDIF output, kernel 7.3.6-3 and PipeWire 1.6.12 are clean at 128 under full load (64: 59 to 73
   dropouts). The DP output was 256 to 512 on 28 Nov: results/audio-check-2026-11-28.
+- With the monitor on (29 Nov, 3 runs): the DP output is clean at 128 in 2 of 3 (one run 4 dropouts at 128,
+  with the owner at the PC). The 28 Nov 256-to-512 did not repeat. One run is not enough to call a regression:
+  repeat a surprising audio result before chasing it.

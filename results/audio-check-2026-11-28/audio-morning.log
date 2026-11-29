@@ -1,0 +1,19 @@
+sink: alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+Audio output: alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1; kernel 7.3.6-3-cachyos-kiln; Linked with libpipewire 1.6.12
+Starting the compile load on all 32 threads
+Audio: buffer 1024, used 1024, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 512, used 512, dropouts 0, every core 99.8% busy: clean
+Audio: buffer 256, used 256, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 128, used 128, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 64, used 64, dropouts 63, every core 99.9% busy: dropouts
+Finished, 2026-11-29 09:42:19
+sink: alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+Audio output: alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1; kernel 7.3.6-3-cachyos-kiln; Linked with libpipewire 1.6.12
+Warning: the machine is already busy. Close other apps for a fair result.
+Starting the compile load on all 32 threads
+Audio: buffer 1024, used 1024, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 512, used 512, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 256, used 256, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 128, used 128, dropouts 4, every core 99.8% busy: dropouts
+Finished, 2026-11-29 09:50:42
+sink: alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
