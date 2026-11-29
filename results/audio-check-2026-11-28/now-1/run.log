@@ -1,0 +1,486 @@
+Audio output: alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1; kernel 7.3.6-3-cachyos-kiln; Linked with libpipewire 1.6.12
+Starting the compile load on all 32 threads
+R   62   1024  48000   8.7us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  32.5us  14.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.7us   8.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  56.6us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.2us  11.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  62.7us 125.7us  0.00  0.01    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.8us  10.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  57.5us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.0us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  59.2us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.9us   8.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000 104.8us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.0us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  62.6us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.1us   9.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  75.8us   8.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.4us  10.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  59.6us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.4us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  67.9us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.8us   9.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  61.8us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   8.8us   9.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  56.8us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.2us  10.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  56.9us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.4us   9.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  57.2us   8.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.9us  10.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  68.6us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.3us  10.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  61.6us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.8us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  59.2us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.3us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  64.6us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.6us  10.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  17.1us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   8.8us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.7us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.8us  10.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  79.8us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.1us   9.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  72.8us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.4us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  85.9us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.4us  10.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.5us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.5us   9.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.2us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.5us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  57.1us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.1us   9.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  76.7us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   8.8us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  76.9us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.0us  10.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.3us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.1us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  76.4us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.2us   9.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  76.4us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.3us   9.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  74.3us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.8us   8.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.4us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.6us   9.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  86.3us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.4us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.6us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.5us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.1us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   8.7us   9.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  81.0us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.2us   9.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.2us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.7us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  76.2us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.7us   9.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.3us   8.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.1us   9.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  84.3us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.9us  10.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.9us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.5us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.7us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.1us   9.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  88.4us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.2us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.7us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.0us  10.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  74.8us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.8us   9.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.3us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  13.4us   9.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  15.7us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  13.2us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  15.1us  10.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.8us  10.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.7us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.9us   9.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  74.9us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.0us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.2us  10.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.7us  10.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.7us   8.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  12.4us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  25.6us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.2us  12.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  15.4us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.6us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.2us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.2us  11.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.0us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.5us   9.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.5us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.6us  10.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.2us  10.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   8.5us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.3us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.1us   9.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  79.0us  10.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.3us   9.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  75.1us   8.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.4us   9.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.5us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  12.0us  10.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  14.4us  10.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.3us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.9us  10.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  12.0us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  15.8us  10.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.7us  10.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  76.8us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   8.4us   8.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  79.0us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  13.8us  12.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.7us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   96      0      0  17.4us   6.8us  0.00  0.00    0    F32LE 2 48000  = noctalia-sound
+R   62   1024  48000  10.7us  10.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  14.9us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.7us   9.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.4us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.2us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.1us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.9us  11.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.7us  10.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.2us   9.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  14.3us  10.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.5us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.7us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.0us  10.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  59.9us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.3us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  59.9us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.1us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.3us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.2us  10.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  14.7us  10.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  12.0us  10.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.5us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  12.3us   9.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  15.0us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  13.2us  10.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.4us  10.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.8us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  14.9us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.8us  10.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  15.6us  10.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.4us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  17.3us  10.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  12.2us  10.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.1us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.0us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  15.3us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.4us   9.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.2us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.7us   9.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.7us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.3us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  75.8us  10.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   8.5us   9.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  76.4us  10.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.2us  10.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.2us  11.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.7us   8.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  74.4us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   8.1us   9.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.8us  10.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.3us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.2us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  12.0us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  14.3us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.6us   9.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  16.3us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.8us   9.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  79.6us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.0us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  79.9us  10.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.1us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.8us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.7us  10.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.0us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.0us   9.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.1us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.9us  10.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.7us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.2us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  82.7us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.5us   9.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  79.7us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.4us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  76.1us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.8us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  79.4us   8.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   9.9us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  72.3us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.6us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.9us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000   7.7us  10.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  56.6us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.2us  11.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  82.1us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  11.1us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  77.2us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.8us  10.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  79.8us  10.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.6us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  80.2us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.3us  10.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  86.0us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.3us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  78.7us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.9us  10.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  14.5us  10.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.2us  10.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  14.6us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.9us   9.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  14.0us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62   1024  48000  10.1us   9.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89   1024  48000  75.8us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+Audio: buffer 1024, used 1024, dropouts 0, every core 99.6% busy: clean
+R   62    512  48000   9.4us  10.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  31.5us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  11.5us   9.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  15.1us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   9.6us   9.3us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  36.9us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   9.7us   8.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  35.3us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.4us  10.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  36.6us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.2us   8.8us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  58.5us   7.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  11.1us  10.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  62.6us   8.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   9.6us   9.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  57.9us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.1us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  61.1us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.4us   8.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  60.1us   9.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.2us   9.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  61.3us   9.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.3us   8.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  59.9us  10.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   9.8us   9.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  59.3us  10.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.4us   9.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  55.8us   8.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   9.3us  10.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  60.6us   8.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   9.7us   9.1us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  59.5us   8.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.2us   8.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  58.7us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.8us   9.5us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  62.4us  10.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.1us   8.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  60.3us  11.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   9.9us  10.2us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  64.1us  10.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  11.0us   8.9us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  59.4us   9.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  11.0us   9.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  64.6us   8.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   9.3us   9.6us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  58.3us   8.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   8.7us   9.4us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  59.8us   9.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000  10.5us   8.7us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  63.2us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   62    512  48000   9.0us   9.0us  0.00  0.00    0    S32LE 2 48000 alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1
+R   89    512  48000  79.8us   9.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.0us  43.9us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  14.1us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.9us  18.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  15.1us   8.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  10.9us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  62.9us  10.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.7us  10.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  63.9us  11.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  10.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  62.4us   9.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  13.1us  11.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  17.1us  11.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  60.4us   8.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.0us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  85.9us   8.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  10.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  79.7us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  10.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  77.9us   7.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.8us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  62.9us  10.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.3us  10.5us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  64.1us  11.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.4us  10.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  62.5us   9.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us   9.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  60.1us  11.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.5us  11.5us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  58.2us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.5us  11.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  17.3us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  11.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  80.4us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  13.2us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  16.1us  11.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.7us  10.3us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  15.6us  10.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.7us  11.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  82.8us  10.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.5us  10.3us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  78.4us  10.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.1us  10.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  57.5us   9.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  10.4us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  59.4us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.6us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.2us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.2us  10.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.0us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.2us  10.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.3us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  10.9us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  63.0us   9.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  10.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000 280.6us   9.1us  0.03  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.4us  11.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.5us  10.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.4us  10.3us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.4us  10.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.8us  12.0us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  19.4us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us  10.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  61.5us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  10.9us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  59.2us   8.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.6us  10.3us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  59.1us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  59.5us  10.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.5us  11.0us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  68.3us  10.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.5us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  62.7us  10.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.7us  10.9us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  61.0us   9.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.3us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  10.5us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  60.1us   8.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   7.8us  10.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  14.2us   7.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.1us  10.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  15.5us   8.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  11.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  59.3us   9.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.2us  10.5us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  57.0us   9.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.6us  11.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  58.4us  11.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.9us  10.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  60.8us  10.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.5us  10.4us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  58.2us   8.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  11.4us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  60.0us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.1us   9.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  60.4us   9.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  10.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000 417.4us   8.0us  0.04  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.8us  11.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  63.5us  10.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.0us  10.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  17.5us  10.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  13.8us  12.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  17.9us  10.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  11.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  59.9us  10.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  11.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  61.2us   8.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.3us  10.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  59.2us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  10.3us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  61.1us   8.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us   9.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  60.3us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  10.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  59.5us   9.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  11.0us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  61.1us   9.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.8us  10.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  56.7us   9.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  10.3us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  65.5us  10.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  11.4us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  61.9us   9.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  10.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  57.7us   8.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  10.9us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  60.1us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.3us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  14.8us   8.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.4us  10.9us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  16.0us  10.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  13.5us  10.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  16.1us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.4us  10.0us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  15.8us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.8us  11.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  19.8us  10.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  13.2us  10.4us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  17.8us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.1us   9.9us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.4us  10.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.0us  11.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.1us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.2us  11.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.6us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  13.9us  11.5us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.6us  10.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.9us  11.3us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.8us  10.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.4us  11.5us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.8us  12.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.5us  10.3us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  15.8us  10.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.6us  11.4us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  17.8us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.3us  11.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.5us  10.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.5us  11.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.5us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.6us  10.9us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  17.3us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.9us  11.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  16.8us  10.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.7us  11.2us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  17.7us  10.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  13.1us  12.1us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  18.1us  11.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.2us  10.0us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  16.9us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.7us  11.4us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  61.5us   8.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.0us  10.4us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  62.3us   9.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  10.7us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  56.8us   8.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  11.3us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  80.6us  10.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.8us  10.8us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  81.2us  10.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.2us  10.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  85.0us  10.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.2us  10.6us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  61.4us  10.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.4us  10.5us  0.00  0.00    0    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   89    512  48000  80.9us   8.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+Audio: buffer 512, used 512, dropouts 0, every core 99.8% busy: no-data
+Finished, 2026-11-28 23:56:59

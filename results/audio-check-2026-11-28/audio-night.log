@@ -1,0 +1,25 @@
+Audio output: alsa_output.pci-0000_0a_00.1.hdmi-stereo-extra1; kernel 7.3.6-3-cachyos-kiln; Linked with libpipewire 1.6.12
+Starting the compile load on all 32 threads
+Audio: buffer 1024, used 1024, dropouts 0, every core 99.6% busy: clean
+Audio: buffer 512, used 512, dropouts 0, every core 99.8% busy: no-data
+Finished, 2026-11-28 23:56:59
+Audio output: alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink; kernel 7.3.6-3-cachyos-kiln; Linked with libpipewire 1.6.12
+Warning: the machine is already busy. Close other apps for a fair result.
+Starting the compile load on all 32 threads
+Audio: buffer 1024, used 1024, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 512, used 512, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 256, used 256, dropouts 0, every core 99.8% busy: clean
+Audio: buffer 128, used 128, dropouts 0, every core 100.0% busy: clean
+Audio: buffer 64, used 64, dropouts 59, every core 99.9% busy: dropouts
+Finished, 2026-11-29 00:07:24
+ananicy-cpp: inactive; Hyprland nice   0
+Audio output: alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink; kernel 7.3.6-3-cachyos-kiln; Linked with libpipewire 1.6.12
+Warning: the machine is already busy. Close other apps for a fair result.
+Starting the compile load on all 32 threads
+Audio: buffer 1024, used 1024, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 512, used 512, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 256, used 256, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 128, used 128, dropouts 0, every core 99.9% busy: clean
+Audio: buffer 64, used 64, dropouts 73, every core 99.8% busy: dropouts
+Finished, 2026-11-29 00:17:51
+ananicy-cpp: active

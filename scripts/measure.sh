@@ -458,10 +458,12 @@ case $MODE in
     ;;
   audio)
     # Audio under load only (28 Nov 2026), for finding what changed: results/audio-check-DATE/LABEL.
+    keep_awake "$@"
     need gcc pw-cat pw-top wpctl
     SINK=$(wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null | sed -n 's/.*node\.name = "\(.*\)".*/\1/p')
     [ -n "$SINK" ] || { echo "No audio output found. Is PipeWire running?"; exit 1; }
-    DIR="results/audio-check-$(date +%F)/${2:-now}"
+    # KILN_AUDIO_DAY keeps a night's runs in one folder past midnight.
+    DIR="results/audio-check-${KILN_AUDIO_DAY:-$(date +%F)}/${2:-now}"
     mkdir -p "$DIR"
     LOG="$DIR/run.log"
     trap cleanup EXIT
