@@ -40,3 +40,16 @@ Without `--plan` and with `--yes` it downloads, then serves on 127.0.0.1:8080 (n
 ## OpenConsult's engine bench (25 Nov 2026)
 
 Whole card, context 16,384, on OpenConsult's local branch `strata-bench` (a `strata` kind: Strata's server gives llama.cpp's /props and timings). Full results in ~/Documents/strata-bench/RESULTS.md. Neither model is a candidate engine: 9 to 12 of 48 chains at temperature 0 failed, nearly all on the answer form, because Strata checks a json_schema answer after writing instead of holding the model to it (llama.cpp and vLLM hold it). Qwen Q2_0 met the time marks (typical pass 5.6 s; Gemma on vLLM 3.5 s); Inkling did not (7.7 s). On completed chains both fired every emergency alarm. Thinking off (`enable_thinking: false`) works on Inkling: 0 hidden tokens. A `systemd-run --user` launch of `strata launch --no-tui` needs `-p RemainAfterExit=yes`, or the engine dies when the launcher returns.
+
+## Qwen3.8-Flash-Next IQ3_S as a coding agent (29 Nov 2026; reviewer CONCERNS, answered)
+
+- The n-gram table (shard 2, 28.8 GB) is the same file for every Qwen size (setup.py ISTA_FILES, same sha256).
+  `cp --reflink=always` of Q2_0's into models/IQ3_S/ under the IQ3_S name: no extra space, 54.8 GB to download
+  instead of 83.6. Strata hashed it itself and wrote both .done marks with the pinned sums.
+- Loads in 45 s; 23.4 GB of the card, about 56 GB of RAM. Writes at 102 to 116 tokens/s (Q2_0 131 to 150),
+  reads long prompts at about 2,000 tokens/s. Served as `qwen3.8-flash-next-iq3_s`.
+- Agents: Aider 0.86.2 (hash-pinned venv, ~/.local/share/strata-coding/aider-venv) and OpenCode 2.4.2 (Arch extra),
+  each only ever run inside ~/Documents/strata-coding/fence.sh (lessons/network.md). Five small tasks:
+  OpenCode 5 of 5, Aider 4 of 5 (one runaway think; passed on retry). ~/Documents/strata-coding/RESULTS.md.
+- OpenCode 2 must run `--standalone` inside the fence: otherwise it uses a shared background server outside it.
+- Never run an agent's code, or the checks on it, outside the fence.
