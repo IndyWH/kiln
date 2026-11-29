@@ -254,44 +254,6 @@ WRAPPERS = {
 }
 
 
-def matching_paren(text, start):
-    """Index of the ) that closes the ( at text[start], as the shell reads it: quotes,
-    backslashes and nested $( ) inside count, so a ) inside quotes does not close it."""
-    depth, k, n = 1, start + 1, len(text)
-    while k < n:
-        ch = text[k]
-        if ch == "\\":
-            k += 2
-            continue
-        if ch == "'":
-            end = text.find("'", k + 1)
-            if end < 0:
-                raise CannotParse("open quote")
-            k = end + 1
-            continue
-        if ch == '"':
-            k += 1
-            while k < n and text[k] != '"':
-                if text[k] == "\\":
-                    k += 2
-                elif text.startswith("$(", k):
-                    k = matching_paren(text, k + 1) + 1
-                else:
-                    k += 1
-            if k >= n:
-                raise CannotParse("open quote")
-            k += 1
-            continue
-        if ch == "(":
-            depth += 1
-        elif ch == ")":
-            depth -= 1
-            if depth == 0:
-                return k
-        k += 1
-    raise CannotParse("open $(")
-
-
 def tokenize(text):
     """Split shell text into simple commands of (words, redirects, piped_in).
 
@@ -386,13 +348,6 @@ def tokenize(text):
                 elif text[i] == '"':
                     i += 1
                     break
-                elif text.startswith("$(", i):
-                    # A command substitution inside double quotes has its own quoting:
-                    # "$(cd "$(dirname "$0")/.." && pwd)" is one word to the shell. Keep it
-                    # whole; substitutions() hands its inside to the checks (29 Nov 2026).
-                    end = matching_paren(text, i + 1)
-                    word += text[i:end + 1]
-                    i = end + 1
                 else:
                     word += text[i]
                     i += 1
