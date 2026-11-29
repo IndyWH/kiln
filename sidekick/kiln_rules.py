@@ -913,18 +913,9 @@ def builder_check(payload, account, folder):
         full = resolve(os.path.expanduser(target), cwd)
         if not any(inside(full, f) for f in own) and not full.startswith("/tmp/"):
             raise Refused(why)
-    # Its own home outside its folders (shell start files, ~/.local, Claude's settings). Other homes are
-    # hidden by the unit (ProtectHome), so naming them in text, a HANDOVER row say, is not refused.
-    home = "/home/" + account
-    for token in re.split(r"[\s;&|'\"<>()`=:]+", command):
-        if not re.search(r"^~|\$HOME|\$\{HOME\}|^" + re.escape(home) + r"|\.\./|^\.\.$", token):
-            continue
-        token = token.replace("${HOME}", home).replace("$HOME", home)
-        if token.startswith("~"):
-            token = home + token[1:]
-        full = resolve(token, cwd)
-        if (full + "/").startswith(home + "/") and not any(inside(full, f) for f in own):
-            raise Refused(why)
+    # No check of paths merely named in a command: other homes are hidden by the unit (ProtectHome), and the
+    # builder's own home is reset before every run (builder-run.sh). Text checks of that kind could not follow
+    # a `cd` and stopped two items on plain reads (29 Nov 2026).
 
 
 def builder_log(account, kind, said, command):

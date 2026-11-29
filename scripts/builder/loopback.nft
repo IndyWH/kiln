@@ -1,19 +1,24 @@
 #!/usr/sbin/nft -f
-# Kiln, 29 Nov 2026 (docs/BUILDER.md): the GermOS builder account (uid 952) may use loopback only for the name
-# resolver and GermOS's own cages (9997 relay, 9998 rehearsal door, 9999 broker). Every other local service of
-# the owner's (an HP day's probe on 9995, local model servers, browser debug ports) is refused. Loaded before
-# every builder run; replaces itself.
+# Kiln, 29 Nov 2026 (docs/BUILDER.md): the GermOS builder account (uid 952) may open loopback connections only to
+# the name resolver (53), GermOS's cage ports (9997 relay, 9998 rehearsal door, 9999 broker), and listeners that
+# belong to its own runs, in kilnbuilder.slice (QEMU 11 hands a guest's connection to its `cmd:` helper through a listener on a random
+# port). Every other local service of the owner's (an HP day's probe on 9995, local model servers, browser debug
+# ports) is refused. Replies on connections already allowed pass. Loaded before every builder run; replaces itself.
 table inet kiln_builder
 delete table inet kiln_builder
 table inet kiln_builder {
   chain output {
     type filter hook output priority 0; policy accept;
-    # Replies on connections already allowed (a germos server answering a germos client) pass. New
-    # connections are judged by their destination port only; a source-port rule would let a client pick
-    # its way to 9995 (plan review, 29 Nov 2026, finding 1).
     meta skuid 952 oifname "lo" ct state established,related accept
-    meta skuid 952 oifname "lo" tcp dport { 53, 9997, 9998, 9999 } accept
+    meta skuid 952 oifname "lo" ct state new ct mark set 0x4b424c44
     meta skuid 952 oifname "lo" udp dport 53 accept
-    meta skuid 952 oifname "lo" meta l4proto { tcp, udp } reject
+    meta skuid 952 oifname "lo" meta l4proto udp reject
+  }
+  chain input {
+    type filter hook input priority 0; policy accept;
+    # New loopback connections a builder process opened: judged here, where the listener is known.
+    iifname "lo" ct mark 0x4b424c44 ct state new tcp dport { 53, 9997, 9998, 9999 } accept
+    iifname "lo" ct mark 0x4b424c44 ct state new socket cgroupv2 level 1 "kilnbuilder.slice" accept
+    iifname "lo" ct mark 0x4b424c44 ct state new reject
   }
 }

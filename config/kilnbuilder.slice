@@ -1,0 +1,7 @@
+[Unit]
+Description=Kiln: the GermOS builder account's runs (docs/BUILDER.md)
+
+[Slice]
+MemoryMax=48G
+TasksMax=4096
+CPUWeight=50

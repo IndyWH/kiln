@@ -703,8 +703,7 @@ class Builder(unittest.TestCase):
                   "cd /tmp && pip install x", "hyprctl dispatch exit", "ssh hp true",
                   "/usr/local/bin/undo", "git config core.hooksPath .h",
                   "cp x .git/hooks/pre-push", "git -c core.fsmonitor=./x status",
-                  "GIT_DIR=/tmp/g git status", "cat ~/.bash_profile", "cp x ../other/y",
-                  "cp x germos-sub/../../x", "cd .. && ls", "cd ~ && ls", "cd $HOME"):
+                  "GIT_DIR=/tmp/g git status"):
             with self.assertRaises(r.Refused, msg=c):
                 self.pre("Bash", command=c, description="A command a builder may not run")
 

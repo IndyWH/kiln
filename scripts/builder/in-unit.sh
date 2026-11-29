@@ -29,8 +29,15 @@ props+=(-p LoadCredential=claude-token:/etc/kiln/builder-token)
 if [ "${KILN_UNIT_NNP:-yes}" = yes ]; then
   props+=(-p NoNewPrivileges=yes -p PrivateDevices=yes)
 fi
-sudo nft -f /usr/local/lib/kiln-builder/loopback.nft
-exec sudo systemd-run --unit=kiln-builder --uid=germos --gid=germos --wait --collect --quiet \
+# Every run lives in kilnbuilder.slice; the loopback rule names that slice, so it must exist when the rule loads.
+sudo systemctl start kilnbuilder.slice
+case "${KILN_UNIT_NFT:-yes}" in
+  yes) sudo nft -f /usr/local/lib/kiln-builder/loopback.nft ;;
+  keep) ;;  # diagnosis only: whatever the operator loaded stays; the next normal run loads the rule again
+  off) sudo nft delete table inet kiln_builder 2>/dev/null || true ;;  # diagnosis only
+  *) echo "KILN_UNIT_NFT: yes, keep or off"; exit 64 ;;
+esac
+exec sudo systemd-run --unit=kiln-builder --slice=kilnbuilder.slice --uid=germos --gid=germos --wait --collect --quiet \
   --expand-environment=no "$io" "${props[@]}" \
   /usr/bin/env -i HOME=/home/germos USER=germos LOGNAME=germos SHELL=/usr/bin/bash LANG=C.UTF-8 \
   PATH=/usr/local/lib/kiln-builder/bin:/usr/bin TERM="${TERM:-dumb}" DISABLE_AUTOUPDATER=1 KILN_BUILDER=1 \
