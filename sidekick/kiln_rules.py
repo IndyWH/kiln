@@ -904,7 +904,18 @@ def builder_check(payload, account, folder):
     # No text check of git's settings: the operator never runs git in the builder's copy (commits come back
     # only as bundles), and inside the unit a planted git setting can only act as the builder itself. The
     # check refused a plain `find -not -path ./.git/*` (29 Nov 2026).
-    for target in REDIRECT.findall(command):
+    # Real output targets, read as the shell reads them (a > inside quotes is not one); only when the
+    # text cannot be read is every > in it taken as a target (29 Nov 2026: a sed pattern was refused).
+    try:
+        targets = []
+        for words, redirects, _ in tokenize(command):
+            targets += [d for op, d in redirects if op.startswith((">", "&>", "<>"))]
+            real = strip_wrappers(words)
+            if real and base(real[0]) == "tee":
+                targets += [a for a in real[1:] if not a.startswith("-")]
+    except CannotParse:
+        targets = REDIRECT.findall(command)
+    for target in targets:
         if target.startswith("&") or target in ("/dev/null", "/dev/stdout", "/dev/stderr"):
             continue
         full = resolve(os.path.expanduser(target), cwd)
