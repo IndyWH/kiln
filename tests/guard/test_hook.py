@@ -389,44 +389,76 @@ class HookRules(Base):
                 self.assertFalse(self.blocked(command))
 
     def test_builder_unit_exemption(self):
-        """Option A (29 Nov 2026): only a listed builder account inside kilnbuilder.slice skips the
-        command reading; anything else is read and judged as before."""
+        """Option A (29 Nov 2026, after its review): only a listed builder account inside the sealed unit's
+        exact cgroup, with the seal itself in place (no new privileges, no capabilities, no disk devices),
+        skips the command reading; anything else is read and judged as before. Run it as the owner, not
+        as root (root is never exempt)."""
         import pwd
         me = pwd.getpwuid(os.getuid()).pw_name
-        listed = os.path.join(self.root, "builders")
+        etc = os.path.join(self.root, "etc-kiln")
+        os.makedirs(etc)
+
+        def write(name, text):
+            path = os.path.join(self.root, name)
+            with open(path, "w") as f:
+                f.write(text)
+            return path
+        listed = os.path.join(etc, "builders")
         with open(listed, "w") as f:
             f.write("# builders\n%s /home/%s/x\n" % (me, me))
-        unlisted = os.path.join(self.root, "builders-other")
+        oneword = os.path.join(etc, "builders1")
+        with open(oneword, "w") as f:
+            f.write("%s\n" % me)
+        unlisted = os.path.join(etc, "builders2")
         with open(unlisted, "w") as f:
             f.write("someoneelse /home/someoneelse/x\n")
-        inside = os.path.join(self.root, "cgroup-in")
-        with open(inside, "w") as f:
-            f.write("0::/kilnbuilder.slice/kiln-builder.service\n")
-        outside = os.path.join(self.root, "cgroup-out")
-        with open(outside, "w") as f:
-            f.write("0::/user.slice/user-1000.slice/session-2.scope\n")
-        real_stat = os.stat
+        inside = write("cg-in", "0::/kilnbuilder.slice/kiln-builder.service\n")
+        lookalike = write("cg-look", "0::/user.slice/user-1000.slice/user@1000.service/"
+                                     "kilnbuilder.slice/kiln-builder.service\n")
+        outside = write("cg-out", "0::/user.slice/user-1000.slice/session-2.scope\n")
+        sealed = write("st-sealed", "Name:\tx\nNoNewPrivs:\t1\nCapBnd:\t0000000000000000\n")
+        no_nnp = write("st-nonnp", "Name:\tx\nNoNewPrivs:\t0\nCapBnd:\t0000000000000000\n")
+        caps = write("st-caps", "Name:\tx\nNoNewPrivs:\t1\nCapBnd:\t000001ffffffffff\n")
+        nodisk = os.path.join(self.root, "no-dev-disk")
+        disk = os.path.join(self.root, "dev-disk")
+        os.makedirs(disk)
+        real_lstat = os.lstat
 
-        def as_root(mode):
+        def as_root(mode_bits):
             def fake(path, *a, **k):
-                st = real_stat(path, *a, **k)
+                st = real_lstat(path, *a, **k)
+                mode = (st.st_mode & ~0o7777) | mode_bits
                 return os.stat_result((mode, st.st_ino, st.st_dev, st.st_nlink, 0, 0, st.st_size,
                                        st.st_atime, st.st_mtime, st.st_ctime))
             return fake
 
-        with mock.patch.object(g.os, "stat", side_effect=as_root(0o100644)):
-            self.assertTrue(g.in_builder_unit(listed, inside))
-            self.assertFalse(g.in_builder_unit(listed, outside))
-            self.assertFalse(g.in_builder_unit(unlisted, inside))
-            self.assertFalse(g.in_builder_unit(listed, inside, uid=0))
-        with mock.patch.object(g.os, "stat", side_effect=as_root(0o100664)):
-            self.assertFalse(g.in_builder_unit(listed, inside))  # group-writable list
-        self.assertFalse(g.in_builder_unit(listed, inside))      # list not owned by root
-        self.assertFalse(g.in_builder_unit(os.path.join(self.root, "missing"), inside))
-        # Outside the unit (as in every other test here) the command is still read and judged.
+        def ok(b=listed, c=inside, s=sealed, d=nodisk, **kw):
+            return g.in_builder_unit(b, c, s, d, **kw)
+        with mock.patch.object(g.os, "lstat", side_effect=as_root(0o755)):
+            self.assertTrue(ok())
+            self.assertFalse(ok(c=lookalike))         # a user-made path that only contains the slice
+            self.assertFalse(ok(c=outside))
+            self.assertFalse(ok(b=unlisted))
+            self.assertFalse(ok(b=oneword))           # the rules hook's list form: two words a line
+            self.assertFalse(ok(s=no_nnp))            # could gain privileges
+            self.assertFalse(ok(s=caps))              # has capabilities
+            self.assertFalse(ok(d=disk))              # disk devices visible
+            self.assertFalse(ok(uid=0, euid=0))
+            self.assertFalse(ok(euid=0))
+        with mock.patch.object(g.os, "lstat", side_effect=as_root(0o775)):
+            self.assertFalse(ok())                    # list or folder writable by the group
+        self.assertFalse(ok())                        # not owned by root
+        self.assertFalse(ok(b=os.path.join(etc, "missing")))
+        # Outside the unit (as in every other test here) the command is still read and judged, and the
+        # file-path checks stay on even inside it.
         self.assertTrue(self.blocked("wipefs -a /dev/sda"))
         with mock.patch.object(g, "in_builder_unit", return_value=True):
             self.assertFalse(self.blocked("wipefs -a /dev/sda"))
+            with self.assertRaises(g.Blocked):
+                g.decide({"tool_name": "Write", "cwd": self.root,
+                          "tool_input": {"file_path": "/dev/sda"}}, self.disks())
+        # The list itself is one of the guard's own files.
+        self.assertTrue(self.blocked("echo 'indy /home/indy/x' | sudo tee -a /etc/kiln/builders"))
 
     def test_cd_is_followed(self):
         """A cd in the same command is followed, but the start folder is still

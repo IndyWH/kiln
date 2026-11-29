@@ -218,7 +218,8 @@ SAFE_DEV = re.compile(
 ANSI_QUOTE = re.compile(r"\$'[^']*\\")
 
 PROTECTED = ("/etc/claude-code", "managed-settings", "/usr/local/lib/kiln-guard",
-             "99-kiln-guard", "/etc/udev/rules.d", "guard/install.sh")
+             "99-kiln-guard", "/etc/udev/rules.d", "guard/install.sh",
+             "/etc/kiln/builders")  # decides who skips the command reading (29 Nov 2026)
 TAMPER = ("--setrw", "BLKROSET", "0x125d", "disableAllHooks")
 INSTALLED_GUARD = "/usr/local/lib/kiln-guard/kiln_guard.py"
 
@@ -760,36 +761,53 @@ def check_path(path, cwd, reading=False):
 
 
 BUILDERS = "/etc/kiln/builders"
-BUILDER_SLICE = "/kilnbuilder.slice/"
+BUILDER_CGROUP = "0::/kilnbuilder.slice/kiln-builder.service"  # the sealed unit's exact cgroup line
 
 
-def in_builder_unit(builders=BUILDERS, cgroup="/proc/self/cgroup", uid=None):
-    """True only for a builder account (listed in the root-owned /etc/kiln/builders) running inside the
-    builder's sealed system unit (kilnbuilder.slice). That unit has no devices, no root and no way to lift
-    the kernel's read-only lock, so the operating system already does the guard's job there; the guard's
-    command reading, which cannot follow every shell form, is skipped (owner, 29 Nov 2026, option A;
-    Kiln docs/BUILDER.md). Both marks are set by root; neither can be set by the builder."""
+def in_builder_unit(builders=BUILDERS, cgroup="/proc/self/cgroup", status="/proc/self/status",
+                    devdisk="/dev/disk", uid=None, euid=None):
+    """True only for a builder account running inside the builder's sealed system unit (owner, 29 Nov 2026,
+    option A; Kiln docs/BUILDER.md). There the unit has no devices, no root and no way to lift the kernel's
+    read-only lock, so the operating system already does the guard's job, and the guard's command reading,
+    which cannot follow every shell form, is skipped. Every condition must hold (review of c47435d):
+      - the account (real and effective) is not root and is listed, two words a line, in /etc/kiln/builders,
+        a plain file that root owns and only root can write, in a folder the same;
+      - the process's cgroup is exactly the sealed unit's;
+      - the seal itself: no new privileges, an empty capability bounding set, and no disk devices visible."""
     import pwd
+    import stat
     uid = os.getuid() if uid is None else uid
-    if uid == 0:
+    euid = os.geteuid() if euid is None else euid
+    if uid == 0 or euid == 0 or uid != euid:
         return False
     try:
-        st = os.stat(builders)
-        if st.st_uid != 0 or st.st_mode & 0o022:
-            return False  # The list must be root's and writable by root alone.
-        names = {line.split()[0] for line in open(builders)
-                 if line.strip() and not line.lstrip().startswith("#")}
+        for path in (os.path.dirname(builders), builders):
+            st = os.lstat(path)
+            if st.st_uid != 0 or st.st_mode & 0o022 or stat.S_ISLNK(st.st_mode):
+                return False
+        if not stat.S_ISREG(os.lstat(builders).st_mode):
+            return False
+        names = set()
+        for line in open(builders):
+            parts = line.split()
+            if len(parts) == 2 and not line.lstrip().startswith("#"):
+                names.add(parts[0])
         if pwd.getpwuid(uid).pw_name not in names:
             return False
-        return any(BUILDER_SLICE in line for line in open(cgroup))
-    except (OSError, KeyError, IndexError):
+        if not any(line.rstrip("\n") == BUILDER_CGROUP for line in open(cgroup)):
+            return False
+        fields = dict(line.split(":", 1) for line in open(status) if ":" in line)
+        if fields.get("NoNewPrivs", "").strip() != "1":
+            return False
+        if int(fields.get("CapBnd", "f").strip(), 16) != 0:
+            return False
+        return not os.path.lexists(devdisk)
+    except (OSError, KeyError, IndexError, ValueError):
         return False
 
 
 def decide(payload, disks):
     """Raises Blocked if the tool call must not run. Never runs the call."""
-    if in_builder_unit():
-        return
     tool_input = payload.get("tool_input") or {}
     cwd = payload.get("cwd")
     reading = payload.get("tool_name") == "Read"
@@ -797,7 +815,7 @@ def decide(payload, disks):
         if isinstance(tool_input.get(key), str):
             check_path(tool_input[key], cwd, reading)
     command = tool_input.get("command")
-    if isinstance(command, str):
+    if isinstance(command, str) and not in_builder_unit():  # option A: only the command reading
         check_text(command, disks, cwd)
 
 
