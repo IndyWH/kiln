@@ -716,6 +716,12 @@ class Builder(unittest.TestCase):
                   "xargs sudo < list", "find . -exec sudo y \\;", "echo $((1<<true))\nsudo id\ntrue",
                   "cat <<EOF\n$(sudo id)\nEOF", "cat <<EOF > x\nok\nEOF\nsudo id",
                   "sudo cat <<'EOF'\nx\nEOF",
+                  "cat <<'EOF' | sh\nsudo id\nEOF", "tee f <<'EOF' | bash\nsudo id\nEOF",
+                  "( cat <<'EOF'\nsudo id\nEOF\n) | sh", "$(cat <<'EOF'\nsudo id\nEOF\n)",
+                  "eval `cat <<'EOF'\nsudo id\nEOF\n`", "sudo id; cat <<'EOF'\nu\nEOF",
+                  "sudo cat <<'EOF'\nu\nEOF", "env -S 'sh -s' cat <<'EOF'\nsudo id\nEOF",
+                  "git -c alias.x='!sh' x <<'EOF'\nsudo id\nEOF", "cat ${x//<</y} < in.txt\nsudo id\n/y}",
+                  "cat <<EOF\nsudo id\nEOF", "cat > a <<'EOF'\nsudo id\nEOF\necho $(true)",
                   "printf '%s' x >> ~/.bashrc",
                   "/usr/local/bin/undo"):
             with self.assertRaises(r.Refused, msg=c):

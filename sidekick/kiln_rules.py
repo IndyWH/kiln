@@ -885,33 +885,30 @@ def builder_own(account, folder):
             home + "/.claude/projects/" + folder.replace("/", "-"))
 
 
-TEXT_SINKS = {"cat", "tee", "git"}
-
-
 def builder_runs_system(command):
     """True if the command names a system or account program (BUILDER_SYSTEM, over the whole text, so sudo
     after a wrapper, inside bash -c, eval, xargs, find -exec or a pipe into a shell is still seen). The one
-    exception (30 Nov 2026): the body of a here-document fed to cat, tee or git is prose, not commands, and
-    is left out, so "no undo line" in a document is not the undo command. A body is kept when it could run
-    something ($( ) or backticks in an unquoted one), and nothing is left out when the text holds "((",
-    which the shell reader can mistake for a here-document (reviewer, 30 Nov 2026)."""
-    text = command
-    if "((" not in command:
-        try:
-            commands = tokenize(command)
-        except CannotParse:
-            commands = []
-        for words, redirects, _ in commands:
-            real = strip_wrappers(words)
-            if not real or base(real[0]) not in TEXT_SINKS:
-                continue
-            for op, body in redirects:
-                if op not in ("<<body", "<<text") or not body or body not in text:
-                    continue
-                if op == "<<body" and re.search(r"\$\(|`", body):
-                    continue
-                text = text.replace(body, "", 1)
-    return bool(BUILDER_SYSTEM.search(text))
+    exception (30 Nov 2026): a document written by one plain command, so "no undo line" in it is not the
+    undo command. Its body is left out only when (reviewer, 30 Nov 2026): the text is one command, with no
+    pipe or chain; its first words are exactly cat, tee or git commit (no wrapper, assignment or git option
+    before them); it has one here-document, whose end word is quoted; the body occurs once in the text; and
+    the rest holds no $ or backtick and no "((". Anything else is judged on the whole text."""
+    try:
+        commands = tokenize(command)
+    except CannotParse:
+        commands = None
+    if commands and len(commands) == 1 and "((" not in command:
+        words, redirects, _ = commands[0]
+        heredocs = [(op, body) for op, body in redirects if op in ("<<body", "<<text")]
+        sink = words[:1] in (["cat"], ["tee"]) or words[:2] == ["git", "commit"]
+        if sink and len(heredocs) == 1 and heredocs[0][0] == "<<text" and heredocs[0][1]:
+            body = heredocs[0][1]
+            i = command.find(body)
+            if i >= 0 and i == command.rfind(body):
+                rest = command[:i] + command[i + len(body):]
+                if not re.search(r"[$`]", rest):
+                    return bool(BUILDER_SYSTEM.search(rest))
+    return bool(BUILDER_SYSTEM.search(command))
 
 
 def builder_check(payload, account, folder):
