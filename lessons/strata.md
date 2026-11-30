@@ -53,3 +53,15 @@ Whole card, context 16,384, on OpenConsult's local branch `strata-bench` (a `str
   OpenCode 5 of 5, Aider 4 of 5 (one runaway think; passed on retry). ~/Documents/strata-coding/RESULTS.md.
 - OpenCode 2 must run `--standalone` inside the fence: otherwise it uses a shared background server outside it.
 - Never run an agent's code, or the checks on it, outside the fence.
+
+## RustingStrata 1.4.5 against Strata (30 Nov 2026; reviewer CONCERNS, answered)
+
+- Built from source (tag v1.4.5), crates fetched first, then `cargo build --offline` in a systemd-run fence with the
+  network blocked; binary ~/.local/share/rustingstrata/1.4.5. It reads Strata's Qwen3.8 GGUF files directly.
+  Only `bench` and `calibrate` were run: its `serve` without `--api-key` lets any local program download and run
+  things (reviewer). Licence: not open source; never commit it to Kiln's repo.
+- Strata won all but one cell on the same files: decode 1.2-1.5x on Q2_0, about 1.8x on IQ3_S, and long-prompt
+  prefill 2-3x (Q2_0 32K: 7,041 against about 2,900 tok/s). RustingStrata won only IQ3_S with a short prompt.
+  Its own headline numbers are from a 12 GB card. ~/Documents/rustingstrata-bench/RESULTS.md.
+- Strata's IQ3_S wrote at 133-144 tok/s today, against 102-116 on 29 Nov: those earlier runs included thinking and
+  agent prompts. Compare like for like on the same day.
