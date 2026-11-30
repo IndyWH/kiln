@@ -110,3 +110,7 @@ history/2026-11-09-ring8b-hp-serial.log
 stage8/WITNESS.md
 stage8/test-8c.sh
 stage8/checkwitness.py
+history/2026-11-30-ring8c-witness.log
+history/2026-11-30-ring8c-grow.log
+history/2026-11-30-ring8c-molt-35d7499b36033b1b-part.bin
+history/2026-11-30-ring8c-molt-35d7499b36033b1b-provenance.json
