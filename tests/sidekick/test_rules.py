@@ -697,6 +697,8 @@ class Builder(unittest.TestCase):
                   "ls /tmp/claude-%d/x" % os.getuid(),
                   "find . -name 'plan-8c*' -not -path './.git/*'", "cd stage7/out/wire && ls ../",
                   "pacman -Ss '^qemu-hw-display'", "pacman -Qq | grep -E '^qemu'",
+                  "cat >> stage8/out/p.md <<'EOF'\nthe day prints no undo line; restore nothing; ssh is not used\nEOF",
+                  "echo 'mount points and sudo words in prose'",
                   "sed 's/made in tree: [^]]*/<pycache>/' stage8/out/p.log",
                   "python3 x.py | tee -a stage8/out/run.log",
                   "python3 stage8/out/x.py 'the orchestrator copy is /home/indy/Projects/germos'"):
@@ -705,6 +707,8 @@ class Builder(unittest.TestCase):
                   "/usr/bin/systemd-run --user --wait sh out/x.sh", "busctl call org.x",
                   "echo x >> ~/.bashrc", "echo x > /home/indy/Projects/kiln/x",
                   "hyprctl dispatch exit", "ssh hp true", "echo x | tee /etc/x",
+                  "undo", "env FOO=1 undo", "echo $(sudo true)", "nice -n 5 systemctl stop x",
+                  "kiln-watch", "x=1; restore 5",
                   "printf '%s' x >> ~/.bashrc",
                   "/usr/local/bin/undo"):
             with self.assertRaises(r.Refused, msg=c):

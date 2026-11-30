@@ -884,6 +884,33 @@ def builder_own(account, folder):
             home + "/.claude/projects/" + folder.replace("/", "-"))
 
 
+SYSTEM_PROGRAMS = {
+    "sudo", "su", "doas", "pkexec", "run0", "systemctl", "systemd-run", "loginctl", "busctl", "gdbus",
+    "dbus-send", "crontab", "ssh", "scp", "rsync", "chsh", "passwd", "gsettings", "dconf", "hyprctl", "wpctl",
+    "pactl", "nmcli", "ufw", "mount", "umount", "udisksctl", "fwupdmgr", "undo", "restore"}
+
+
+def builder_runs_system(command, depth=0):
+    """True if the command runs a system or account program, judged by the programs it actually runs
+    (read with the guard's shell reader, inside $( ) too), not by words in its text: "no undo line" in a
+    here-document is not the undo command (30 Nov 2026). Unreadable text falls back to the word search."""
+    if depth > 4:
+        return True
+    try:
+        commands = tokenize(command)
+    except CannotParse:
+        return bool(BUILDER_SYSTEM.search(command))
+    for words, redirects, _ in commands:
+        names = [base(w) for w in words[:1]] + [base(w) for w in (strip_wrappers(words) or [])[:1]]
+        if any(n in SYSTEM_PROGRAMS or n.startswith("kiln-") for n in names):
+            return True
+        for w in words + [d for op, d in redirects if op != "<<text"]:
+            for inner in substitutions(w):
+                if builder_runs_system(inner, depth + 1):
+                    return True
+    return False
+
+
 def builder_check(payload, account, folder):
     """Refuses what a builder may not do (a guard against accidents; the fence is the OS)."""
     tool_input = payload.get("tool_input") or {}
@@ -901,7 +928,7 @@ def builder_check(payload, account, folder):
                "and use git commit -F.")
     if not inside(resolve(cwd, folder), folder):
         raise Refused(why + " Run commands from inside the project folder.")
-    if BUILDER_SYSTEM.search(command):
+    if builder_runs_system(command):
         raise Refused("A builder runs no system or account commands. " + why + message)
     # No text check of git's settings: the operator never runs git in the builder's copy (commits come back
     # only as bundles), and inside the unit a planted git setting can only act as the builder itself. The
