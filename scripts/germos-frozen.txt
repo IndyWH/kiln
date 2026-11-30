@@ -104,3 +104,6 @@ stage8/fixtures/i8042-sick.asm
 stage8/fixtures/i8042-sick.bin
 stage8/witness-record.md
 stage8/seed-record.md
+history/2026-11-09-ring8b-molt-35d7499b36033b1b-provenance.json
+history/2026-11-09-ring8b-molt-35d7499b36033b1b-part.bin
+history/2026-11-09-ring8b-hp-serial.log
