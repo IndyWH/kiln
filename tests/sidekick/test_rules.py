@@ -698,7 +698,8 @@ class Builder(unittest.TestCase):
                   "find . -name 'plan-8c*' -not -path './.git/*'", "cd stage7/out/wire && ls ../",
                   "pacman -Ss '^qemu-hw-display'", "pacman -Qq | grep -E '^qemu'",
                   "cat >> stage8/out/p.md <<'EOF'\nthe day prints no undo line; restore nothing; ssh is not used\nEOF",
-                  "echo 'mount points and sudo words in prose'",
+                  "git commit -q -F - <<'EOF'\nRing 8c: no undo line; restore nothing\nEOF",
+                  "tee stage8/out/n.md <<'EOF'\nsudo and mount, in prose\nEOF",
                   "sed 's/made in tree: [^]]*/<pycache>/' stage8/out/p.log",
                   "python3 x.py | tee -a stage8/out/run.log",
                   "python3 stage8/out/x.py 'the orchestrator copy is /home/indy/Projects/germos'"):
@@ -709,6 +710,12 @@ class Builder(unittest.TestCase):
                   "hyprctl dispatch exit", "ssh hp true", "echo x | tee /etc/x",
                   "undo", "env FOO=1 undo", "echo $(sudo true)", "nice -n 5 systemctl stop x",
                   "kiln-watch", "x=1; restore 5",
+                  "FOO=1 sudo make install", "timeout 60 sudo x", "if sudo -n true; then :; fi",
+                  "bash -c 'cd x && sudo y'", "timeout 600 bash -c 'sudo y'", "eval sudo y",
+                  "bash <<'EOF'\nsudo y\nEOF", "bash <<< 'x; sudo y'", "echo 'x; sudo y' | sh",
+                  "xargs sudo < list", "find . -exec sudo y \\;", "echo $((1<<true))\nsudo id\ntrue",
+                  "cat <<EOF\n$(sudo id)\nEOF", "cat <<EOF > x\nok\nEOF\nsudo id",
+                  "sudo cat <<'EOF'\nx\nEOF",
                   "printf '%s' x >> ~/.bashrc",
                   "/usr/local/bin/undo"):
             with self.assertRaises(r.Refused, msg=c):

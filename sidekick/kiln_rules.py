@@ -843,12 +843,13 @@ BUILDERS = "/etc/kiln/builders"
 BUILDER_LOGS = LOG_DIR + "/builders"
 OWNER_UID = 1000
 BUILDER_SYSTEM = re.compile(
-    r"(?:^|[\s;&|(`/])(?:sudo|su|doas|pkexec|run0|systemctl|systemd-run|loginctl|busctl|gdbus|"
+    r"(?:^|[\s;&|(`/'\"])(?:sudo|su|doas|pkexec|run0|systemctl|systemd-run|loginctl|busctl|gdbus|"
     # No package managers here: the builder has no root, so installs cannot happen, and the words
     # refused harmless queries such as `pacman -Ss` twice on 29 Nov 2026.
     r"dbus-send|crontab|ssh|scp|"
     r"rsync|chsh|passwd|gsettings|dconf|hyprctl|wpctl|pactl|nmcli|ufw|mount|umount|udisksctl|"
-    r"fwupdmgr|kiln-\S+)(?=[\s;&|)`]|$)|(?:^|[\s;&|(`])(?:/usr/local/bin/)?(?:undo|restore)(?=\s|$)(?<!git restore)")
+    r"fwupdmgr|kiln-\S+)(?=[\s;&|)`'\"]|$)|(?:^|[\s;&|(`'\"])(?:/usr/local/bin/)?(?:undo|restore)(?=[\s'\"]|$)"
+    r"(?<!git restore)")
 REDIRECT = re.compile(r"(?:>>?|\btee(?:\s+-a)?)\s*['\"]?([^\s;&|'\"<>]+)")
 
 def account_role(uid=None, builders=None):
@@ -884,31 +885,33 @@ def builder_own(account, folder):
             home + "/.claude/projects/" + folder.replace("/", "-"))
 
 
-SYSTEM_PROGRAMS = {
-    "sudo", "su", "doas", "pkexec", "run0", "systemctl", "systemd-run", "loginctl", "busctl", "gdbus",
-    "dbus-send", "crontab", "ssh", "scp", "rsync", "chsh", "passwd", "gsettings", "dconf", "hyprctl", "wpctl",
-    "pactl", "nmcli", "ufw", "mount", "umount", "udisksctl", "fwupdmgr", "undo", "restore"}
+TEXT_SINKS = {"cat", "tee", "git"}
 
 
-def builder_runs_system(command, depth=0):
-    """True if the command runs a system or account program, judged by the programs it actually runs
-    (read with the guard's shell reader, inside $( ) too), not by words in its text: "no undo line" in a
-    here-document is not the undo command (30 Nov 2026). Unreadable text falls back to the word search."""
-    if depth > 4:
-        return True
-    try:
-        commands = tokenize(command)
-    except CannotParse:
-        return bool(BUILDER_SYSTEM.search(command))
-    for words, redirects, _ in commands:
-        names = [base(w) for w in words[:1]] + [base(w) for w in (strip_wrappers(words) or [])[:1]]
-        if any(n in SYSTEM_PROGRAMS or n.startswith("kiln-") for n in names):
-            return True
-        for w in words + [d for op, d in redirects if op != "<<text"]:
-            for inner in substitutions(w):
-                if builder_runs_system(inner, depth + 1):
-                    return True
-    return False
+def builder_runs_system(command):
+    """True if the command names a system or account program (BUILDER_SYSTEM, over the whole text, so sudo
+    after a wrapper, inside bash -c, eval, xargs, find -exec or a pipe into a shell is still seen). The one
+    exception (30 Nov 2026): the body of a here-document fed to cat, tee or git is prose, not commands, and
+    is left out, so "no undo line" in a document is not the undo command. A body is kept when it could run
+    something ($( ) or backticks in an unquoted one), and nothing is left out when the text holds "((",
+    which the shell reader can mistake for a here-document (reviewer, 30 Nov 2026)."""
+    text = command
+    if "((" not in command:
+        try:
+            commands = tokenize(command)
+        except CannotParse:
+            commands = []
+        for words, redirects, _ in commands:
+            real = strip_wrappers(words)
+            if not real or base(real[0]) not in TEXT_SINKS:
+                continue
+            for op, body in redirects:
+                if op not in ("<<body", "<<text") or not body or body not in text:
+                    continue
+                if op == "<<body" and re.search(r"\$\(|`", body):
+                    continue
+                text = text.replace(body, "", 1)
+    return bool(BUILDER_SYSTEM.search(text))
 
 
 def builder_check(payload, account, folder):
