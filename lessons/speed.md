@@ -22,3 +22,10 @@ Measuring speed on CachyOS, and what made a difference.
 - Kiln's own kernel (14 Nov 2026, results/kernel-kiln-2026-11-13): BORE, full LTO, -O3, AutoFDO and Propeller from this machine gave no CPU gain against stock CachyOS 7.3.4 and 70 ms off a 38 s boot; the worst wake-up under full load fell from 2.43-3.96 ms (stock, 6 runs) to 2.07-2.20 ms (Kiln, 5 runs). Compare against the stock kernel of the same version: the first round's CPU lead was only against the older stock.
 - Boot time here is mostly firmware (21 s) and the Limine menu wait (5 s); the kernel is under 1 s.
 - sched-ext schedulers against BORE, 20 Nov 2026 (`results/sched-ext-2026-11-20/`, `scripts/sched-bench.sh`, one run each): idle NVMe identical for all; under full load BORE gave the best wake-up delay (median 54 us, 99.9% 62 us) and NVMe latency; lavd and p2dq were worst. cake was the one surprise: wake-up near BORE's, and the fewest audio dropouts (clean at 64 samples, 4 dropouts at 32, against BORE's 8-10 and 109-230). flash and cosmos cost 15-20% CPU throughput. Keep BORE; try cake again, with repeats, for low-latency audio work.
+
+## Old profiles on a new kernel (8 Dec 2026)
+
+- Kiln's kernel 7.3.8 built once with the AutoFDO and Propeller profiles from 7.3.6 (`kernel/rebuild.sh reviewed --saved-profiles`)
+  gave 4 objtool "unreachable instruction" warnings on vmlinux, in __schedule among others; the fresh-profile 7.3.6 build gave none.
+  It was not booted. A point release is enough drift for Propeller. For a new kernel version, use the three-stage rebuild.
+  Details: results/kernel-7.3.8-2026-12-08.
