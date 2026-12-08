@@ -6,6 +6,10 @@
 #   kernel/rebuild.sh                   the next step
 #   kernel/rebuild.sh status            where a rebuild is up to
 #   kernel/rebuild.sh reviewed [--full] go on, after the reviewer has read the review file
+#   kernel/rebuild.sh reviewed --saved-profiles
+#                                       one build, one restart: the final kernel made with the
+#                                       profiles saved from the last full rebuild, even if the
+#                                       kernel changed since (they then fit less well)
 #   kernel/rebuild.sh back              put back the last good Kiln kernel, then restart
 #   kernel/rebuild.sh cancel            forget a rebuild waiting for review
 #   kernel/rebuild.sh seed              record the installed stage 3 kernel as the last good one
@@ -331,8 +335,22 @@ replace_dir() {  # new_folder target: swap in whole, never leave a half-made one
 reviewed() {
     [ "$step" = review ] || die "nothing waiting for review (step: $step)"
     pkgs_in "$LAST_GOOD"
-    local mode d=$R/new first; mode=$(get mode); [ "${1:-}" = --full ] && mode=full
-    first=1; [ "$mode" = quick ] && first=3
+    local mode d=$R/new first; mode=$(get mode)
+    case ${1:-} in
+    "") ;;
+    --full) mode=full ;;
+    --saved-profiles) mode=saved ;;
+    *) die "reviewed takes --full, --saved-profiles or nothing" ;;
+    esac
+    if [ "$mode" = saved ]; then  # same X.Y only: 7.3 profiles never go on 7.4 (reviewer, 8 Dec 2026)
+        local was now
+        was=$(sed -n 's/^kernel \([0-9]*\.[0-9]*\).*/\1/p' "$PROFILES/fingerprint")
+        now=$(sed -n 's/^kernel \([0-9]*\.[0-9]*\).*/\1/p' "$d/fingerprint")
+        [ -n "$was" ] && [ "$was" = "$now" ] ||
+            die "the saved profiles are from kernel ${was:-?}, this is ${now:-?}: --saved-profiles only within one series; use reviewed --full"
+        say "Using the profiles saved from $(sed -n 's/^kernel //p' "$PROFILES/fingerprint") on $(sed -n 's/^kernel //p' "$d/fingerprint")."
+    fi
+    first=1; case $mode in quick|saved) first=3 ;; esac
     if [ "$(get built)" = "$first" ]; then  # built, but the install stopped: install again
         say "Stage $first is already built from the reviewed files."
         install_stage "$first"; restart_now "$first"; return
@@ -355,7 +373,7 @@ reviewed() {
         -- PKGBUILD.cachyos config PKGBUILD upstream-commit || true
     mkdir -p "$R/reviewed"; cp "$d"/dl/*.patch "$R/reviewed/" 2>/dev/null || true
     put mode="$mode"
-    if [ "$mode" = quick ]; then
+    if [ "$mode" = quick ] || [ "$mode" = saved ]; then
         build_stage 3 "$PROFILES/kiln.afdo" "$PROFILES"
         install_stage 3; restart_now 3
     else
@@ -468,5 +486,5 @@ next)
         say "Next: scripts/measure.sh new, then scripts/measure.sh run, and write the result down." ;;
     *) die "unknown step '$step' in $STATE" ;;
     esac ;;
-*) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 64 ;;
+*) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 64 ;;
 esac
