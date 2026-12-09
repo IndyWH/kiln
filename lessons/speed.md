@@ -29,3 +29,4 @@ Measuring speed on CachyOS, and what made a difference.
   gave 4 objtool "unreachable instruction" warnings on vmlinux, in __schedule among others; the fresh-profile 7.3.6 build gave none.
   It was not booted. A point release is enough drift for Propeller. For a new kernel version, use the three-stage rebuild.
   Details: results/kernel-7.3.8-2026-12-08.
+- 9 Dec 2026, owner: Kiln's own kernel retired; the stock `linux-cachyos` is the default. Its only measured gain was the worst wake-up under full load (above); the cost was a three-restart rebuild for every CachyOS kernel and NVIDIA driver update. The cake scheduler (lessons/audio.md) works on stock.

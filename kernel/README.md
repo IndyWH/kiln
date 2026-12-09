@@ -1,5 +1,7 @@
 # Kiln's own kernel
 
+**Retired 9 Dec 2026 (owner).** Kiln runs CachyOS's stock `linux-cachyos`. This folder is kept in case a later measurement shows a gain worth three restarts per update; see HANDOVER.md and lessons/speed.md.
+
 `linux-cachyos-kiln`: CachyOS's kernel, built here at the strongest settings. BORE scheduler, Clang full LTO, -O3, x86-64-v3, and profiles taken on this machine (AutoFDO, then Propeller). The stock `linux-cachyos` and the rescue `linux-cachyos-lts` stay installed and in the boot menu.
 
 - `PKGBUILD.cachyos`: CachyOS's build script, unchanged, from github.com/CachyOS/linux-cachyos at commit 8c1b372 (13 Nov 2026). `config` is from the same commit.
