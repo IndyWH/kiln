@@ -4,6 +4,8 @@
 #
 #   scripts/sched-bench.sh          the full run, about 40 minutes; keep the machine idle
 #   scripts/sched-bench.sh --short  a quick check that everything works, kept apart
+#   scripts/sched-bench.sh --plan scripts/sched-plans/round1.txt --repeats 3 --sink NODE
+#                                   repeated rounds from a plan file (added 15 Dec 2026), on a fixed audio output
 #
 # Per scheduler: CPU throughput (7-Zip, idle); NVMe speed (fio on a 2 GB file in ~/.cache, idle);
 # then under a compile load on every thread: wake-up delay (cyclictest, the desktop
@@ -18,8 +20,18 @@ export LC_ALL=C
 SELF=$(readlink -f "$0")
 cd "$(dirname "$SELF")/.." || exit 1
 
-SHORT=0
-[ "${1:-}" = --short ] && SHORT=1
+SHORT=0 PLAN= REPEATS=1 SINK_WANT= LIST=0
+while (($#)); do
+  case $1 in
+    --short) SHORT=1 ;;
+    --plan) PLAN=$2; shift ;;        # a file of "label|scheduler|arguments" lines; bore's line is "bore|bore|"
+    --repeats) REPEATS=$2; shift ;;  # rounds; each round rotates the order, and BORE opens, splits and closes it
+    --sink) SINK_WANT=$2; shift ;;   # a PipeWire node name, so every run uses the same output
+    --list) LIST=1 ;;                # print the runs and stop
+    *) echo "Usage: $0 [--short] [--plan FILE] [--repeats N] [--sink NODE] [--list]"; exit 1 ;;
+  esac
+  shift
+done
 if ((SHORT)); then
   T_FIO=3 T_SEQ=2 T_CYC=5 T_AUDIO=5 SETTLE=3 SEVEN_PASSES=1 OUT=results/sched-ext-$(date +%F)-short
   SCHEDS=("bore|" "lavd|--performance")
@@ -28,6 +40,27 @@ else
   SCHEDS=("bore|" "lavd|--performance" "bpfland|-m performance" "flash|-m performance"
           "cosmos|-m performance" "p2dq|--sched-mode performance" "cake|" "bore-again|")
 fi
+# With --plan: the list of runs is built from the file, REPEATS rounds of it. Each entry becomes
+# "label|scheduler|args|round". Round r starts the list r-1 places further on, and BORE runs first,
+# in the middle and last of every round, to show drift.
+RUNS=()
+[ -n "$PLAN" ] && OUT=$OUT-$(basename "$PLAN" .txt)
+if [ -n "$PLAN" ]; then
+  mapfile -t LINES < <(grep -v -e '^#' -e '^[[:space:]]*$' "$PLAN" | grep -v '^bore|')
+  n=${#LINES[@]}
+  ((n)) || { echo "No schedulers in $PLAN"; exit 1; }
+  for ((r = 1; r <= REPEATS; r++)); do
+    RUNS+=("bore|bore||$r")
+    for ((i = 0; i < n; i++)); do
+      RUNS+=("${LINES[(i + r - 1) % n]}|$r")
+      ((i == n / 2 - 1)) && RUNS+=("bore-mid|bore||$r")
+    done
+    RUNS+=("bore-end|bore||$r")
+  done
+else
+  for e in "${SCHEDS[@]}"; do RUNS+=("${e%%|*}|${e%%|*}|${e#*|}|1"); done
+fi
+if ((LIST)); then printf '%s\n' "${RUNS[@]}"; echo "${#RUNS[@]} runs, into $OUT"; exit 0; fi
 BUFFERS="128 64 32"
 CORES=$(nproc)
 FIO_DIR=$HOME/.cache/kiln-bench
@@ -39,7 +72,12 @@ LOAD_PIDS=() PW_PID= OLD_PROFILE=
 for t in fio cyclictest 7z pw-cat pw-top wpctl jq gcc powerprofilesctl; do
   command -v "$t" >/dev/null || { echo "Missing: $t"; exit 1; }
 done
-SINK=$(wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null | sed -n 's/.*node\.name = "\(.*\)".*/\1/p')
+if [ -n "$SINK_WANT" ]; then
+  pw-cli ls Node 2>/dev/null | grep -q "node.name = \"$SINK_WANT\"" || { echo "No audio output $SINK_WANT."; exit 1; }
+  SINK=$SINK_WANT
+else
+  SINK=$(wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null | sed -n 's/.*node\.name = "\(.*\)".*/\1/p')
+fi
 [ -n "$SINK" ] || { echo "No audio output found."; exit 1; }
 [ "$(cat /sys/kernel/sched_ext/state)" = disabled ] || { echo "A sched-ext scheduler is already running."; exit 1; }
 
@@ -178,12 +216,12 @@ say "Writing the 2 GB test file"
 fio --name=prep --filename="$FIO_FILE" --rw=write --bs=1M --size=2G --direct=1 --ioengine=io_uring \
   --refill_buffers >>"$LOG" 2>&1 || { say "Could not write the test file"; exit 1; }
 
-echo "scheduler,running,7zip_mips,qd1_iops,qd1_mean_us,qd1_p99_us,qd1_p999_us,qd32x4_iops,seq_MBps,wake_p50_us,wake_p99_us,wake_p999_us,wake_worst_us,load_qd1_mean_us,load_qd1_p99_us,load_qd1_p999_us,audio_128,audio_64,audio_32,still_running" >"$CSV"
+echo "scheduler,round,running,7zip_mips,qd1_iops,qd1_mean_us,qd1_p99_us,qd1_p999_us,qd32x4_iops,seq_MBps,wake_p50_us,wake_p99_us,wake_p999_us,wake_worst_us,load_qd1_mean_us,load_qd1_p99_us,load_qd1_p999_us,audio_128,audio_64,audio_32,still_running" >"$CSV"
 
-for entry in "${SCHEDS[@]}"; do
-  name=${entry%%|*} args=${entry#*|}
-  CUR=$name
-  say "=== $name ${args:-(default)}"
+for entry in "${RUNS[@]}"; do
+  IFS='|' read -r label name args round <<<"$entry"
+  CUR=$label-r$round
+  say "=== $label (round $round): $name ${args:-(default)}"
   if [[ $name == bore* ]]; then
     running=bore
   elif start_scx "$name" "$args"; then
@@ -191,7 +229,7 @@ for entry in "${SCHEDS[@]}"; do
     running=$(active)
   else
     say "$name did not start; see $OUT/scx-$name.log"
-    echo "$name,failed" >>"$CSV"
+    echo "$label,$round,failed" >>"$CSV"
     stop_scx
     continue
   fi
@@ -221,7 +259,7 @@ for entry in "${SCHEDS[@]}"; do
 
   still=$(active)
   [[ $name == bore* ]] || stop_scx || say "Could not stop $name"
-  echo "$name,$running,$mips,$q1i,$q1m,$q1p,$q1pp,$q32i,$seq,$w50,$w99,$w999,$wmax,$l1m,$l1p,$l1pp,${a[0]},${a[1]},${a[2]},$still" >>"$CSV"
+  echo "$label,$round,$running,$mips,$q1i,$q1m,$q1p,$q1pp,$q32i,$seq,$w50,$w99,$w999,$wmax,$l1m,$l1p,$l1pp,${a[0]},${a[1]},${a[2]},$still" >>"$CSV"
   sleep 5
 done
 

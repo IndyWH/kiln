@@ -1,0 +1,10 @@
+# Round 1, 15 Dec 2026: stock linux-cachyos (BORE) against sched-ext schedulers in their default
+# (mostly latency-leaning) modes, plus lavd in performance mode. label|scheduler|arguments
+cake|cake|
+bpfland|bpfland|
+lavd|lavd|
+lavd-perf|lavd|--performance
+cosmos|cosmos|
+flash|flash|
+p2dq|p2dq|
+beerland|beerland|
