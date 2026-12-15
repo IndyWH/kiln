@@ -1,0 +1,1688 @@
+=== Scheduler benchmark, 2026-12-15 01:53:45
+Kernel: 7.3.8-1-cachyos  Threads: 32  Load: 20.10 8.79 4.22
+Audio output: alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink  scx-scheds: scx-scheds 1.1.5-1
+fio: fio-3.43  file: /home/indy/.cache/kiln-bench/fio.dat (on the Crucial P2, btrfs, copy-on-write as usual)
+Warning: the machine is already busy; results will be noisy.
+01:53:45 Power profile: performance for the run (was balanced)
+01:53:45 Writing the 2 GB test file
+prep: (g=0): rw=write, bs=(R) 1024KiB-1024KiB, (W) 1024KiB-1024KiB, (T) 1024KiB-1024KiB, ioengine=io_uring, iodepth=1
+fio-3.43
+Starting 1 process
+prep: Laying out IO file (1 file / 2048MiB)
+
+prep: (groupid=0, jobs=1): err= 0: pid=43901: Tue Dec 15 01:53:47 2026
+  write: IOPS=1529, BW=1529MiB/s (1604MB/s)(2048MiB/1339msec)
+    slat (nsec): min=433, max=21857, avg=588.59, stdev=533.04
+    clat (usec): min=481, max=9544, avg=627.21, stdev=397.53
+     lat (usec): min=481, max=9544, avg=627.80, stdev=397.55
+    clat percentiles (usec):
+     |  1.00th=[  486],  5.00th=[  490], 10.00th=[  490], 20.00th=[  494],
+     | 30.00th=[  498], 40.00th=[  502], 50.00th=[  506], 60.00th=[  510],
+     | 70.00th=[  529], 80.00th=[  807], 90.00th=[  938], 95.00th=[ 1029],
+     | 99.00th=[ 1336], 99.50th=[ 1467], 99.90th=[ 9372], 99.95th=[ 9503],
+     | 99.99th=[ 9503]
+   bw (  MiB/s): min= 1526, max= 1540, per=100.00%, avg=1533.00, stdev= 9.90, samples=2
+   iops        : min= 1526, max= 1540, avg=1533.00, stdev= 9.90, samples=2
+  lat (usec)   : 500=40.23%, 750=35.94%, 1000=17.92%
+  lat (msec)   : 2=5.76%, 10=0.15%
+  cpu          : usr=4.11%, sys=0.07%, ctx=2053, majf=0, minf=7
+  IO depths    : 1=100.0%, 2=0.0%, 4=0.0%, 8=0.0%, 16=0.0%, 32=0.0%, >=64=0.0%
+     submit    : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     complete  : 0=0.0%, 4=100.0%, 8=0.0%, 16=0.0%, 32=0.0%, 64=0.0%, >=64=0.0%
+     issued rwts: total=0,2048,0,0 short=0,0,0,0 dropped=0,0,0,0
+     latency   : target=0.00ns, window=0.00ns, percentile=100.00%, depth=1
+
+Run status group 0 (all jobs):
+  WRITE: bw=1529MiB/s (1604MB/s), 1529MiB/s-1529MiB/s (1604MB/s-1604MB/s), io=2048MiB (2147MB), run=1339-1339msec
+01:53:47 === bore (round 1): bore (default)
+01:53:47 Running: bore
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5128  5438  5473  5483  5488  5492  5493
+16T CPU Freq (MHz): 1422% 4359   1430% 4409  
+32T CPU Freq (MHz): 2940% 4282   2957% 4285  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     219945  2754   7770 213963  |    2644736  3119   7229 225488
+23:     202036  2840   7248 205850  |    2591790  3131   7161 224226
+24:     189414  2826   7205 203659  |    2539089  3129   7121 222797
+25:     185859  2894   7332 212207  |    2480058  3144   7018 220652
+22:     218761  2755   7724 212811  |    2662274  3155   7195 226984
+23:     203702  2882   7201 207548  |    2586197  3127   7155 223742
+24:     190306  2840   7205 204617  |    2535150  3125   7118 222451
+25:     183164  2859   7314 209130  |    2456788  3110   7029 218581
+22:     218231  2719   7807 212296  |    2652911  3150   7180 226185
+23:     193897  2686   7355 197558  |    2585992  3121   7168 223724
+24:     191146  2881   7135 205520  |    2535077  3139   7087 222445
+25:     186173  2916   7290 212565  |    2476074  3143   7010 220297
+----------------------------------  | ------------------------------
+Avr:    198553  2821   7382 208144  |    2562178  3133   7123 223131
+Tot:            2977   7252 215637
+01:54:35 7-Zip, all threads: 215637 MIPS
+01:54:55 NVMe 4k random read, one at a time: 14604 IOPS, mean 67.1 us, 99% 70 us, 99.9% 78 us
+01:55:16 NVMe 4k random read, 4 x 32 at once: 179459 IOPS
+01:55:26 NVMe sequential read: 2444 MB/s
+01:55:26 Compile load on all 32 threads
+01:56:36 Wake-up delay under load: median 55 us, 99% 60 us, 99.9% 960 us, worst 2234 us
+01:56:57 NVMe one at a time under load: mean 104.9 us, 99% 1105 us, 99.9% 1630 us
+01:57:29 Audio under load, buffer 128: dropouts 0
+01:58:01 Audio under load, buffer 64: dropouts 83
+01:58:33 Audio under load, buffer 32: dropouts 786
+01:58:38 === cake (round 1): cake (default)
+01:58:40 Running: cake_1.4.3_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5458  5475  5488  5494  5494  5487  5495
+16T CPU Freq (MHz): 1391% 4356   1403% 4412  
+32T CPU Freq (MHz): 2940% 4276   2959% 4280  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     213225  2788   7440 207425  |    2713354  3173   7290 231339
+23:     198671  2903   6974 202423  |    2639046  3159   7227 228314
+24:     189965  2974   6868 204251  |    2569723  3154   7149 225485
+25:     183029  2969   7040 208976  |    2516889  3160   7087 223929
+22:     216841  2847   7408 210944  |    2696955  3158   7280 229940
+23:     198167  2910   6938 201908  |    2642582  3161   7233 228620
+24:     187836  2930   6893 201961  |    2588220  3170   7164 227108
+25:     185873  3012   7045 212223  |    2521177  3167   7084 224310
+22:     217636  2853   7420 211717  |    2699033  3167   7266 230118
+23:     202255  2940   7010 206074  |    2648174  3167   7233 229104
+24:     189354  2967   6861 203594  |    2576167  3154   7166 226050
+25:     183556  2967   7063 209578  |    2519448  3162   7090 224156
+----------------------------------  | ------------------------------
+Avr:    197201  2922   7080 206756  |    2610897  3163   7189 227373
+Tot:            3042   7135 217064
+01:59:28 7-Zip, all threads: 217064 MIPS
+01:59:48 NVMe 4k random read, one at a time: 14328 IOPS, mean 68.4 us, 99% 72 us, 99.9% 85 us
+02:00:08 NVMe 4k random read, 4 x 32 at once: 178899 IOPS
+02:00:19 NVMe sequential read: 2369 MB/s
+02:00:19 Compile load on all 32 threads
+02:01:29 Wake-up delay under load: median 55 us, 99% 64 us, 99.9% 724 us, worst 1966 us
+02:01:49 NVMe one at a time under load: mean 99.2 us, 99% 978 us, 99.9% 1056 us
+02:02:21 Audio under load, buffer 128: dropouts 0
+02:02:53 Audio under load, buffer 64: dropouts 0
+02:03:25 Audio under load, buffer 32: dropouts 6
+02:03:31 === bpfland (round 1): bpfland (default)
+02:03:33 Running: bpfland_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5468  5474  5478  5492  5485  5496  5494
+16T CPU Freq (MHz): 1441% 4445   1449% 4477  
+32T CPU Freq (MHz): 2945% 4314   2951% 4301  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     219967  2838   7541 213984  |    2724160  3180   7303 232260
+23:     202894  2943   7025 206726  |    2643104  3162   7231 228665
+24:     194191  3007   6944 208795  |    2584354  3160   7177 226769
+25:     185988  2981   7122 212355  |    2537274  3177   7105 225742
+22:     222966  2900   7480 216902  |    2706489  3162   7297 230753
+23:     202219  2933   7025 206037  |    2651009  3168   7241 229349
+24:     192626  2976   6959 207112  |    2582459  3159   7173 226602
+25:     186090  2985   7119 212471  |    2535724  3180   7095 225604
+22:     221303  2883   7468 215284  |    2706194  3168   7282 230728
+23:     204324  2937   7087 208182  |    2642864  3160   7235 228644
+24:     193967  2998   6957 208554  |    2580386  3164   7156 226421
+25:     187306  3002   7123 213859  |    2526066  3169   7092 224745
+----------------------------------  | ------------------------------
+Avr:    201154  2949   7154 210855  |    2618340  3167   7199 228024
+Tot:            3058   7177 219439
+02:04:21 7-Zip, all threads: 219439 MIPS
+02:04:41 NVMe 4k random read, one at a time: 14377 IOPS, mean 68.1 us, 99% 72 us, 99.9% 81 us
+02:05:01 NVMe 4k random read, 4 x 32 at once: 178603 IOPS
+02:05:12 NVMe sequential read: 2452 MB/s
+02:05:12 Compile load on all 32 threads
+02:06:22 Wake-up delay under load: median 59 us, 99% 63 us, 99.9% 68 us, worst 1240 us
+02:06:42 NVMe one at a time under load: mean 95.4 us, 99% 101 us, 99.9% 602 us
+02:07:14 Audio under load, buffer 128: dropouts 0
+02:07:46 Audio under load, buffer 64: dropouts 0
+02:08:18 Audio under load, buffer 32: dropouts 38
+02:08:24 === lavd (round 1): lavd (default)
+02:08:27 Running: lavd_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4282  4288  4291  4292  4292  4293  4293
+16T CPU Freq (MHz): 1551% 4280   1596% 4288  
+32T CPU Freq (MHz): 2845% 4138   2917% 4240  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     220244  2848   7523 214254  |    2696480  3141   7318 229900
+23:     203364  2942   7043 207204  |    2632987  3143   7248 227790
+24:     191987  2970   6951 206425  |    2573889  3144   7183 225850
+25:     181395  2909   7119 207111  |    2505087  3135   7108 222879
+22:     217378  2832   7468 211466  |    2684371  3137   7296 228868
+23:     199782  2910   6995 203555  |    2646713  3154   7260 228977
+24:     193613  2987   6969 208173  |    2580290  3147   7194 226412
+25:     187694  3000   7143 214302  |    2517494  3153   7103 223982
+22:     216843  2820   7480 210946  |    2687635  3143   7291 229146
+23:     200860  2907   7039 204653  |    2638525  3147   7253 228269
+24:     194020  2995   6966 208611  |    2570738  3140   7184 225574
+25:     172507  2760   7137 196962  |    2524233  3157   7115 224582
+----------------------------------  | ------------------------------
+Avr:    198307  2907   7153 207805  |    2604870  3145   7213 226852
+Tot:            3026   7183 217329
+02:09:15 7-Zip, all threads: 217329 MIPS
+02:09:36 NVMe 4k random read, one at a time: 12617 IOPS, mean 76.6 us, 99% 89 us, 99.9% 91 us
+02:09:56 NVMe 4k random read, 4 x 32 at once: 178847 IOPS
+02:10:06 NVMe sequential read: 2446 MB/s
+02:10:06 Compile load on all 32 threads
+02:11:16 Wake-up delay under load: median 874 us, 99% 1936 us, 99.9% 2932 us, worst 6837 us
+02:11:37 NVMe one at a time under load: mean 670.9 us, 99% 2768 us, 99.9% 4423 us
+02:12:09 Audio under load, buffer 128: dropouts 446
+02:12:41 Audio under load, buffer 64: dropouts 2859
+02:13:13 Audio under load, buffer 32: dropouts 10748
+02:13:18 === lavd-perf (round 1): lavd --performance
+02:13:22 Running: lavd_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4276  4267  4292  4293  4291  4293  4290
+16T CPU Freq (MHz): 1552% 4283   1554% 4287  
+32T CPU Freq (MHz): 2942% 4279   2926% 4243  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     224344  2902   7520 218242  |    2705374  3159   7303 230658
+23:     205851  2973   7054 209738  |    2644647  3161   7238 228798
+24:     193544  2971   7004 208099  |    2578018  3155   7170 226213
+25:     185529  2973   7124 211830  |    2520227  3164   7086 224226
+22:     219730  2883   7414 213754  |    2692338  3148   7292 229547
+23:     199692  2881   7061 203463  |    2647625  3160   7249 229056
+24:     198124  3001   7099 213023  |    2580723  3157   7172 226450
+25:     183899  2942   7138 209969  |    2529120  3170   7098 225017
+22:     221368  2892   7445 215347  |    2685809  3149   7273 228990
+23:     201822  2909   7069 205633  |    2636248  3152   7235 228072
+24:     193539  2967   7014 208094  |    2580134  3157   7171 226398
+25:     185902  2959   7173 212256  |    2514392  3152   7098 223707
+----------------------------------  | ------------------------------
+Avr:    201112  2938   7176 210787  |    2609555  3157   7199 227261
+Tot:            3047   7187 219024
+02:14:09 7-Zip, all threads: 219024 MIPS
+02:14:30 NVMe 4k random read, one at a time: 10854 IOPS, mean 88 us, 99% 99 us, 99.9% 108 us
+02:14:50 NVMe 4k random read, 4 x 32 at once: 178999 IOPS
+02:15:01 NVMe sequential read: 2445 MB/s
+02:15:01 Compile load on all 32 threads
+02:16:11 Wake-up delay under load: median 133 us, 99% 1166 us, 99.9% 2154 us, worst 3164 us
+02:16:31 NVMe one at a time under load: mean 870.1 us, 99% 2023 us, 99.9% 3981 us
+02:17:03 Audio under load, buffer 128: dropouts 364
+02:17:35 Audio under load, buffer 64: dropouts 2890
+02:18:07 Audio under load, buffer 32: dropouts 10368
+02:18:13 === bore-mid (round 1): bore (default)
+02:18:13 Running: bore
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5322  5486  5453  5485  5492  5493  5492
+16T CPU Freq (MHz): 1411% 4287   1434% 4376  
+32T CPU Freq (MHz): 2575% 3772   2731% 3980  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     223480  2828   7687 217402  |    2632212  3099   7241 224420
+23:     204284  2898   7182 208141  |    2603029  3148   7153 225198
+24:     191254  2880   7140 205637  |    2547743  3151   7094 223556
+25:     186667  2910   7325 213129  |    2461795  3113   7036 219027
+22:     222173  2805   7705 216130  |    2664995  3155   7202 227215
+23:     201456  2837   7236 205260  |    2610742  3145   7183 225865
+24:     178087  2647   7233 191480  |    2543352  3134   7120 223171
+25:     181256  2826   7322 206952  |    2489226  3149   7032 221467
+22:     216264  2707   7773 210383  |    2651576  3130   7223 226071
+23:     203058  2844   7275 206892  |    2606746  3152   7156 225519
+24:     192174  2906   7111 206626  |    2535910  3123   7126 222518
+25:     186414  2906   7324 212840  |    2461393  3114   7033 218991
+----------------------------------  | ------------------------------
+Avr:    198881  2833   7360 208406  |    2567393  3134   7133 223585
+Tot:            2984   7246 215996
+02:19:01 7-Zip, all threads: 215996 MIPS
+02:19:21 NVMe 4k random read, one at a time: 14550 IOPS, mean 67.4 us, 99% 70 us, 99.9% 79 us
+02:19:42 NVMe 4k random read, 4 x 32 at once: 178884 IOPS
+02:19:52 NVMe sequential read: 2446 MB/s
+02:19:52 Compile load on all 32 threads
+02:21:02 Wake-up delay under load: median 56 us, 99% 59 us, 99.9% 782 us, worst 2772 us
+02:21:23 NVMe one at a time under load: mean 89.4 us, 99% 741 us, 99.9% 1630 us
+02:21:55 Audio under load, buffer 128: dropouts 0
+02:22:27 Audio under load, buffer 64: dropouts 93
+02:22:59 Audio under load, buffer 32: dropouts 802
+02:23:04 === cosmos (round 1): cosmos (default)
+02:23:06 Running: cosmos_1.1.8_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4212  4207  4643  5494  5490  5435  5478
+16T CPU Freq (MHz): 1502% 4590   1559% 4759  
+32T CPU Freq (MHz): 2932% 4301   2957% 4316  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     203477  2707   7314 197943  |    2715696  3182   7276 231538
+23:     189528  2783   6938 193107  |    2641957  3169   7213 228566
+24:     181299  2822   6908 194933  |    2580857  3173   7138 226462
+25:     174380  2807   7093 199101  |    2521269  3173   7069 224318
+22:     198427  2652   7278 193030  |    2698692  3167   7265 230089
+23:     185348  2726   6927 188848  |    2647382  3168   7229 229035
+24:     181826  2832   6903 195500  |    2587182  3174   7152 227017
+25:     175470  2832   7075 200345  |    2527611  3183   7065 224883
+22:     197470  2642   7270 192099  |    2692827  3160   7266 229588
+23:     186353  2737   6938 189872  |    2642950  3167   7221 228652
+24:     183215  2855   6900 196993  |    2573574  3157   7153 225823
+25:     175312  2823   7090 200165  |    2530728  3183   7074 225160
+----------------------------------  | ------------------------------
+Avr:    186009  2768   7053 195161  |    2613394  3171   7177 227594
+Tot:            2970   7115 211378
+02:23:54 7-Zip, all threads: 211378 MIPS
+02:24:15 NVMe 4k random read, one at a time: 13605 IOPS, mean 71 us, 99% 86 us, 99.9% 88 us
+02:24:35 NVMe 4k random read, 4 x 32 at once: 179143 IOPS
+02:24:46 NVMe sequential read: 2454 MB/s
+02:24:46 Compile load on all 32 threads
+02:25:56 Wake-up delay under load: median 978 us, 99% 1002 us, 99.9% 1989 us, worst 2004 us
+02:26:16 NVMe one at a time under load: mean 1304.4 us, 99% 1990 us, 99.9% 1990 us
+02:26:48 Audio under load, buffer 128: dropouts 0
+02:27:20 Audio under load, buffer 64: dropouts 1212
+02:27:52 Audio under load, buffer 32: dropouts 25426
+02:27:58 === flash (round 1): flash (default)
+02:28:00 Running: flash_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5489  5481  5486  5454  5295  5495  5436
+16T CPU Freq (MHz): 1527% 4653   1532% 4634  
+32T CPU Freq (MHz): 2949% 4320   2966% 4322  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     199831  2655   7322 194396  |    2715864  3178   7285 231553
+23:     188115  2778   6899 191667  |    2637218  3156   7228 228156
+24:     183724  2868   6888 197541  |    2584061  3167   7159 226743
+25:     174153  2814   7066 198841  |    2529730  3178   7082 225071
+22:     200012  2675   7273 194572  |    2699281  3162   7278 230139
+23:     188364  2781   6902 191921  |    2649394  3169   7233 229209
+24:     183433  2858   6900 197228  |    2578504  3159   7161 226255
+25:     172823  2796   7057 197322  |    2533437  3178   7092 225401
+22:     199034  2657   7286 193621  |    2702604  3171   7267 230422
+23:     187281  2753   6930 190817  |    2647064  3171   7223 229008
+24:     183701  2858   6910 197515  |    2580438  3161   7163 226425
+25:     173449  2806   7058 198038  |    2523512  3173   7076 224518
+----------------------------------  | ------------------------------
+Avr:    186160  2775   7041 195290  |    2615092  3169   7187 227742
+Tot:            2972   7114 211516
+02:28:49 7-Zip, all threads: 211516 MIPS
+02:29:09 NVMe 4k random read, one at a time: 14085 IOPS, mean 69.3 us, 99% 85 us, 99.9% 87 us
+02:29:30 NVMe 4k random read, 4 x 32 at once: 178877 IOPS
+02:29:40 NVMe sequential read: 2447 MB/s
+02:29:40 Compile load on all 32 threads
+02:30:50 Wake-up delay under load: median 56 us, 99% 582 us, 99.9% 1580 us, worst 1991585 us
+02:31:11 NVMe one at a time under load: mean 90.3 us, 99% 757 us, 99.9% 1630 us
+02:31:43 Audio under load, buffer 128: dropouts 0
+02:32:15 Audio under load, buffer 64: dropouts 82
+02:32:47 Audio under load, buffer 32: dropouts 764
+02:32:52 === p2dq (round 1): p2dq (default)
+02:32:54 Running: p2dq_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5491  5485  5484  5476  5495  5485  5492
+16T CPU Freq (MHz): 1554% 4288   1471% 4290  
+32T CPU Freq (MHz): 2946% 4285   2946% 4287  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     215015  2806   7454 209167  |    2719684  3172   7311 231878
+23:     199933  2891   7047 203708  |    2641479  3152   7249 228524
+24:     187513  2914   6920 201614  |    2593964  3169   7183 227612
+25:     187220  3005   7113 213761  |    2527842  3166   7103 224903
+22:     217505  2854   7414 211589  |    2695977  3148   7302 229857
+23:     202362  2923   7054 206183  |    2651458  3165   7248 229388
+24:     193174  2982   6964 207701  |    2577836  3151   7178 226197
+25:     185179  2987   7078 211431  |    2530975  3171   7102 225182
+22:     217365  2849   7423 211453  |    2701248  3159   7290 230306
+23:     194326  2838   6977 197995  |    2641221  3150   7254 228502
+24:     191594  2965   6947 206002  |    2576309  3148   7181 226063
+25:     186147  2989   7110 212536  |    2532123  3172   7103 225284
+----------------------------------  | ------------------------------
+Avr:    198111  2917   7125 207762  |    2615843  3160   7209 227808
+Tot:            3039   7167 217785
+02:33:42 7-Zip, all threads: 217785 MIPS
+02:34:02 NVMe 4k random read, one at a time: 14433 IOPS, mean 67.9 us, 99% 70 us, 99.9% 80 us
+02:34:22 NVMe 4k random read, 4 x 32 at once: 179090 IOPS
+02:34:33 NVMe sequential read: 2455 MB/s
+02:34:33 Compile load on all 32 threads
+02:35:43 Wake-up delay under load: median 980 us, 99% 990 us, 99.9% 1013 us, worst 2013 us
+02:36:03 NVMe one at a time under load: mean 1984.1 us, 99% 2998 us, 99.9% 3981 us
+02:36:35 Audio under load, buffer 128: dropouts 86
+02:37:07 Audio under load, buffer 64: dropouts 1298
+02:37:39 Audio under load, buffer 32: dropouts 28674
+02:37:45 === beerland (round 1): beerland (default)
+02:37:47 Running: beerland_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4695  5358  5486  5490  5494  5494  5496
+16T CPU Freq (MHz): 1417% 4344   1475% 4514  
+32T CPU Freq (MHz): 2980% 4358   2987% 4351  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     216735  2872   7341 210840  |    2721426  3180   7297 232027
+23:     201830  2953   6963 205641  |    2651799  3174   7228 229417
+24:     191707  2978   6922 206124  |    2591020  3176   7159 227354
+25:     186384  3004   7085 212806  |    2514072  3162   7075 223678
+22:     217405  2896   7303 211492  |    2692223  3160   7264 229537
+23:     200492  2944   6938 204277  |    2647960  3168   7232 229085
+24:     193325  3010   6905 207864  |    2587905  3172   7159 227080
+25:     187305  3013   7099 213858  |    2521966  3171   7075 224380
+22:     215742  2861   7336 209875  |    2705240  3177   7260 230647
+23:     201473  2948   6963 205277  |    2644574  3169   7219 228792
+24:     193723  3000   6944 208292  |    2590178  3178   7151 227280
+25:     185035  2993   7060 211267  |    2525823  3181   7064 224724
+----------------------------------  | ------------------------------
+Avr:    199263  2956   7071 208968  |    2616182  3172   7182 227833
+Tot:            3064   7127 218401
+02:38:35 7-Zip, all threads: 218401 MIPS
+02:38:55 NVMe 4k random read, one at a time: 13968 IOPS, mean 69.6 us, 99% 83 us, 99.9% 87 us
+02:39:15 NVMe 4k random read, 4 x 32 at once: 178779 IOPS
+02:39:26 NVMe sequential read: 2445 MB/s
+02:39:26 Compile load on all 32 threads
+02:40:36 Wake-up delay under load: median 58 us, 99% 874 us, 99.9% 963 us, worst 5984 us
+02:40:56 NVMe one at a time under load: mean 204.8 us, 99% 995 us, 99.9% 1073 us
+02:41:28 Audio under load, buffer 128: dropouts 0
+02:42:00 Audio under load, buffer 64: dropouts 16
+02:42:32 Audio under load, buffer 32: dropouts 2330
+02:42:38 === bore-end (round 1): bore (default)
+02:42:38 Running: bore
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4289  4422  5473  5487  5493  5494  5490
+16T CPU Freq (MHz): 1415% 4299   1437% 4425  
+32T CPU Freq (MHz): 2937% 4284   2948% 4287  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     215171  2680   7811 209319  |    2636522  3110   7228 224788
+23:     202487  2854   7228 206311  |    2580998  3112   7174 223292
+24:     188679  2844   7133 202868  |    2533919  3128   7107 222343
+25:     185177  2891   7314 211428  |    2462690  3111   7043 219106
+22:     218649  2741   7761 212702  |    2657515  3138   7220 226578
+23:     193084  2706   7271 196730  |    2605575  3144   7170 225418
+24:     194102  2940   7099 208699  |    2543371  3144   7097 223173
+25:     185580  2891   7329 211888  |    2484460  3141   7038 221043
+22:     212637  2673   7739 206854  |    2664759  3152   7207 227195
+23:     200418  2814   7256 204203  |    2597553  3135   7168 224724
+24:     192955  2903   7145 207466  |    2545808  3146   7100 223386
+25:     184591  2879   7322 210759  |    2453960  3101   7041 218330
+----------------------------------  | ------------------------------
+Avr:    197794  2818   7367 207435  |    2563928  3130   7133 223281
+Tot:            2974   7250 215358
+02:43:26 7-Zip, all threads: 215358 MIPS
+02:43:46 NVMe 4k random read, one at a time: 14562 IOPS, mean 67.3 us, 99% 70 us, 99.9% 79 us
+02:44:06 NVMe 4k random read, 4 x 32 at once: 179346 IOPS
+02:44:17 NVMe sequential read: 2455 MB/s
+02:44:17 Compile load on all 32 threads
+02:45:27 Wake-up delay under load: median 55 us, 99% 63 us, 99.9% 929 us, worst 2994 us
+02:45:47 NVMe one at a time under load: mean 89.6 us, 99% 724 us, 99.9% 1630 us
+02:46:19 Audio under load, buffer 128: dropouts 0
+02:46:51 Audio under load, buffer 64: dropouts 98
+02:47:24 Audio under load, buffer 32: dropouts 989
+02:47:29 === bore (round 2): bore (default)
+02:47:29 Running: bore
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4792  5467  5487  5473  5492  5491  5494
+16T CPU Freq (MHz): 1406% 4297   1411% 4325  
+32T CPU Freq (MHz): 2936% 4282   2952% 4287  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     221708  2802   7696 215678  |    2665797  3148   7220 227284
+23:     204247  2868   7256 208104  |    2563494  3092   7172 221778
+24:     188782  2813   7215 202979  |    2543776  3145   7096 223208
+25:     185004  2884   7324 211230  |    2461620  3113   7034 219011
+22:     219669  2795   7645 213695  |    2670612  3159   7208 227694
+23:     201976  2852   7217 205790  |    2604470  3132   7193 225323
+24:     186969  2782   7226 201030  |    2533492  3113   7140 222306
+25:     184188  2874   7317 210299  |    2484542  3146   7027 221051
+22:     219736  2761   7742 213760  |    2667190  3158   7201 227403
+23:     202521  2862   7209 206345  |    2610224  3157   7152 225820
+24:     193083  2900   7158 207603  |    2548905  3150   7099 223658
+25:     186578  2927   7278 213028  |    2443836  3087   7044 217429
+----------------------------------  | ------------------------------
+Avr:    199538  2843   7357 209128  |    2566496  3133   7132 223497
+Tot:            2988   7245 216313
+02:48:17 7-Zip, all threads: 216313 MIPS
+02:48:37 NVMe 4k random read, one at a time: 14542 IOPS, mean 67.4 us, 99% 70 us, 99.9% 79 us
+02:48:57 NVMe 4k random read, 4 x 32 at once: 179247 IOPS
+02:49:08 NVMe sequential read: 2456 MB/s
+02:49:08 Compile load on all 32 threads
+02:50:18 Wake-up delay under load: median 56 us, 99% 63 us, 99.9% 744 us, worst 103905 us
+02:50:38 NVMe one at a time under load: mean 99.5 us, 99% 1036 us, 99.9% 1630 us
+02:51:10 Audio under load, buffer 128: dropouts 0
+02:51:42 Audio under load, buffer 64: dropouts 100
+02:52:14 Audio under load, buffer 32: dropouts 808
+02:52:19 === bpfland (round 2): bpfland (default)
+02:52:22 Running: bpfland_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5445  5480  5460  5492  5490  5492  5495
+16T CPU Freq (MHz): 1442% 4447   1447% 4455  
+32T CPU Freq (MHz): 2931% 4294   2944% 4298  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     222152  2883   7497 216110  |    2713028  3167   7303 231311
+23:     202393  2930   7039 206214  |    2643600  3155   7248 228708
+24:     194116  3009   6937 208714  |    2580884  3158   7171 226464
+25:     187361  3010   7108 213922  |    2529549  3171   7096 225055
+22:     222071  2893   7468 216032  |    2708965  3171   7283 230964
+23:     204098  2953   7043 207952  |    2640760  3152   7249 228462
+24:     193536  2989   6961 208091  |    2593186  3171   7177 227544
+25:     185359  2970   7125 211636  |    2528221  3172   7091 224937
+22:     221149  2866   7506 215135  |    2694336  3151   7291 229717
+23:     202472  2926   7050 206295  |    2646006  3161   7243 228916
+24:     192739  2990   6932 207234  |    2582706  3161   7169 226624
+25:     181298  2901   7135 206999  |    2531410  3171   7102 225221
+----------------------------------  | ------------------------------
+Avr:    200729  2943   7150 210361  |    2616054  3163   7202 227827
+Tot:            3053   7176 219094
+02:53:09 7-Zip, all threads: 219094 MIPS
+02:53:29 NVMe 4k random read, one at a time: 14399 IOPS, mean 68.1 us, 99% 71 us, 99.9% 80 us
+02:53:50 NVMe 4k random read, 4 x 32 at once: 178761 IOPS
+02:54:00 NVMe sequential read: 2455 MB/s
+02:54:00 Compile load on all 32 threads
+02:55:10 Wake-up delay under load: median 59 us, 99% 63 us, 99.9% 67 us, worst 1565 us
+02:55:31 NVMe one at a time under load: mean 94.8 us, 99% 100 us, 99.9% 122 us
+02:56:03 Audio under load, buffer 128: dropouts 0
+02:56:35 Audio under load, buffer 64: dropouts 0
+02:57:07 Audio under load, buffer 32: dropouts 62
+02:57:13 === lavd (round 2): lavd (default)
+02:57:16 Running: lavd_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4259  4291  4289  4293  4293  4293  4294
+16T CPU Freq (MHz): 1551% 4281   1597% 4287  
+32T CPU Freq (MHz): 2709% 3923   2932% 4265  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     219994  2858   7488 214010  |    2714246  3161   7321 231415
+23:     204035  2961   7021 207888  |    2641673  3150   7256 228541
+24:     193542  2984   6973 208096  |    2590550  3163   7188 227312
+25:     187107  2996   7132 213632  |    2524476  3157   7115 224604
+22:     217434  2843   7440 211520  |    2703199  3148   7322 230473
+23:     204080  2942   7069 207934  |    2644320  3149   7266 228770
+24:     193934  2988   6978 208518  |    2580737  3151   7188 226451
+25:     187394  3004   7122 213959  |    2520198  3153   7110 224223
+22:     216623  2827   7454 210731  |    2683810  3130   7310 228820
+23:     204243  2935   7091 208099  |    2644160  3151   7259 228756
+24:     192950  2997   6922 207461  |    2577733  3148   7186 226188
+25:     185147  2953   7158 211394  |    2513423  3145   7109 223620
+----------------------------------  | ------------------------------
+Avr:    200540  2941   7154 210270  |    2611544  3150   7219 227431
+Tot:            3046   7187 218851
+02:58:04 7-Zip, all threads: 218851 MIPS
+02:58:24 NVMe 4k random read, one at a time: 12521 IOPS, mean 77.2 us, 99% 89 us, 99.9% 91 us
+02:58:45 NVMe 4k random read, 4 x 32 at once: 178776 IOPS
+02:58:55 NVMe sequential read: 2452 MB/s
+02:58:55 Compile load on all 32 threads
+03:00:05 Wake-up delay under load: median 202 us, 99% 1228 us, 99.9% 2209 us, worst 5189 us
+03:00:26 NVMe one at a time under load: mean 677.6 us, 99% 2801 us, 99.9% 4358 us
+03:00:58 Audio under load, buffer 128: dropouts 355
+03:01:30 Audio under load, buffer 64: dropouts 2167
+03:02:02 Audio under load, buffer 32: dropouts 9103
+03:02:07 === lavd-perf (round 2): lavd --performance
+03:02:11 Running: lavd_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4290  4292  4292  4288  4286  4290  4290
+16T CPU Freq (MHz): 1574% 4286   1575% 4288  
+32T CPU Freq (MHz): 2946% 4279   2862% 4159  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     222132  2895   7465 216090  |    2712055  3168   7300 231228
+23:     204320  2965   7021 208178  |    2637760  3151   7242 228203
+24:     195983  2991   7044 210721  |    2592436  3168   7181 227478
+25:     186644  2985   7140 213103  |    2531685  3174   7098 225245
+22:     219056  2859   7454 213098  |    2692667  3147   7295 229575
+23:     205179  2964   7054 209053  |    2651145  3162   7253 229361
+24:     196434  3005   7028 211206  |    2585806  3160   7181 226896
+25:     188103  2999   7161 214769  |    2519973  3159   7098 224203
+22:     220537  2877   7457 214538  |    2694506  3158   7274 229732
+23:     206531  2975   7073 210431  |    2620020  3135   7230 226668
+24:     195631  3002   7007 210343  |    2578807  3154   7173 226282
+25:     185755  2974   7133 212088  |    2520532  3162   7093 224253
+----------------------------------  | ------------------------------
+Avr:    202192  2958   7170 211968  |    2611449  3158   7201 227427
+Tot:            3058   7186 219698
+03:02:59 7-Zip, all threads: 219698 MIPS
+03:03:19 NVMe 4k random read, one at a time: 14182 IOPS, mean 69 us, 99% 74 us, 99.9% 85 us
+03:03:39 NVMe 4k random read, 4 x 32 at once: 178544 IOPS
+03:03:50 NVMe sequential read: 2454 MB/s
+03:03:50 Compile load on all 32 threads
+03:05:00 Wake-up delay under load: median 816 us, 99% 1986 us, 99.9% 2930 us, worst 5942 us
+03:05:20 NVMe one at a time under load: mean 859.1 us, 99% 1990 us, 99.9% 3620 us
+03:05:52 Audio under load, buffer 128: dropouts 235
+03:06:24 Audio under load, buffer 64: dropouts 3289
+03:06:56 Audio under load, buffer 32: dropouts 10425
+03:07:02 === cosmos (round 2): cosmos (default)
+03:07:04 Running: cosmos_1.1.8_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5105  5477  5478  5479  5495  5366  5493
+16T CPU Freq (MHz): 1492% 4560   1545% 4707  
+32T CPU Freq (MHz): 2947% 4323   2953% 4307  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     198785  2642   7319 193379  |    2707735  3175   7272 230859
+23:     189158  2785   6920 192730  |    2640529  3166   7216 228442
+24:     183188  2853   6903 196964  |    2581080  3169   7146 226481
+25:     173473  2795   7087 198066  |    2527677  3179   7074 224888
+22:     199013  2662   7273 193600  |    2701426  3170   7265 230322
+23:     188956  2781   6923 192524  |    2648143  3173   7220 229101
+24:     183520  2856   6908 197321  |    2580549  3166   7151 226435
+25:     172617  2786   7075 197087  |    2522322  3171   7077 224412
+22:     200221  2686   7251 194775  |    2701347  3175   7253 230315
+23:     184914  2728   6906 188406  |    2646023  3171   7220 228918
+24:     182397  2849   6883 196114  |    2580184  3169   7145 226403
+25:     173768  2798   7090 198402  |    2525502  3178   7071 224695
+----------------------------------  | ------------------------------
+Avr:    185834  2769   7045 194947  |    2613543  3172   7176 227606
+Tot:            2970   7110 211277
+03:07:53 7-Zip, all threads: 211277 MIPS
+03:08:13 NVMe 4k random read, one at a time: 13749 IOPS, mean 70.4 us, 99% 85 us, 99.9% 87 us
+03:08:34 NVMe 4k random read, 4 x 32 at once: 178206 IOPS
+03:08:44 NVMe sequential read: 2451 MB/s
+03:08:44 Compile load on all 32 threads
+03:09:54 Wake-up delay under load: median 959 us, 99% 2969 us, 99.9% 2995 us, worst 3010 us
+03:10:14 NVMe one at a time under load: mean 1377.4 us, 99% 1990 us, 99.9% 2965 us
+03:10:46 Audio under load, buffer 128: dropouts 0
+03:11:18 Audio under load, buffer 64: dropouts 0
+03:11:50 Audio under load, buffer 32: dropouts 24007
+03:11:56 === bore-mid (round 2): bore (default)
+03:11:56 Running: bore
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4534  5463  5472  5484  5494  5487  5494
+16T CPU Freq (MHz): 1417% 4356   1408% 4343  
+32T CPU Freq (MHz): 2925% 4284   2637% 3839  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     217393  2734   7736 211480  |    2666976  3144   7232 227384
+23:     200144  2826   7217 203923  |    2609680  3153   7160 225773
+24:     193265  2905   7153 207799  |    2549505  3152   7096 223711
+25:     184569  2882   7312 210734  |    2473971  3129   7034 220110
+22:     223051  2802   7745 216985  |    2643839  3117   7232 225412
+23:     199506  2787   7295 203273  |    2604932  3143   7170 225363
+24:     187271  2800   7191 201355  |    2523116  3110   7118 221395
+25:     187238  2930   7297 213781  |    2456728  3103   7043 218576
+22:     217485  2748   7699 211570  |    2657716  3142   7213 226595
+23:     205310  2877   7271 209187  |    2580828  3115   7169 223277
+24:     194555  2929   7142 209186  |    2546287  3145   7103 223429
+25:     185214  2908   7273 211470  |    2482372  3146   7020 220858
+----------------------------------  | ------------------------------
+Avr:    199583  2844   7361 209229  |    2566329  3133   7133 223490
+Tot:            2989   7247 216359
+03:12:44 7-Zip, all threads: 216359 MIPS
+03:13:05 NVMe 4k random read, one at a time: 14557 IOPS, mean 67.4 us, 99% 70 us, 99.9% 78 us
+03:13:25 NVMe 4k random read, 4 x 32 at once: 179103 IOPS
+03:13:36 NVMe sequential read: 2447 MB/s
+03:13:36 Compile load on all 32 threads
+03:14:46 Wake-up delay under load: median 56 us, 99% 61 us, 99.9% 931 us, worst 2438 us
+03:15:06 NVMe one at a time under load: mean 102.3 us, 99% 1105 us, 99.9% 1630 us
+03:15:38 Audio under load, buffer 128: dropouts 0
+03:16:10 Audio under load, buffer 64: dropouts 96
+03:16:42 Audio under load, buffer 32: dropouts 684
+03:16:47 === flash (round 2): flash (default)
+03:16:49 Running: flash_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4372  5469  5475  5461  5495  5446  5496
+16T CPU Freq (MHz): 1523% 4629   1539% 4668  
+32T CPU Freq (MHz): 2952% 4324   2996% 4361  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     199799  2663   7300 194365  |    2720022  3178   7297 231907
+23:     182026  2677   6927 185463  |    2642967  3162   7232 228653
+24:     183446  2862   6891 197242  |    2587274  3171   7160 227025
+25:     174162  2810   7075 198852  |    2532867  3178   7091 225350
+22:     196498  2623   7289 191154  |    2717489  3176   7295 231691
+23:     188844  2782   6916 192410  |    2648448  3164   7242 229127
+24:     177534  2769   6895 190885  |    2596381  3175   7177 227824
+25:     175288  2833   7065 200137  |    2523753  3171   7081 224539
+22:     196886  2632   7278 191532  |    2700738  3168   7268 230263
+23:     186673  2749   6920 190198  |    2647854  3169   7228 229076
+24:     178227  2782   6888 191630  |    2582933  3163   7166 226644
+25:     174943  2825   7071 199744  |    2529532  3176   7086 225053
+----------------------------------  | ------------------------------
+Avr:    184527  2750   7043 193634  |    2619188  3171   7194 228096
+Tot:            2961   7118 210865
+03:17:38 7-Zip, all threads: 210865 MIPS
+03:17:58 NVMe 4k random read, one at a time: 14068 IOPS, mean 69.3 us, 99% 86 us, 99.9% 88 us
+03:18:19 NVMe 4k random read, 4 x 32 at once: 178869 IOPS
+03:18:29 NVMe sequential read: 2455 MB/s
+03:18:29 Compile load on all 32 threads
+03:19:39 Wake-up delay under load: median 570 us, 99% 1570 us, 99.9% 1601 us, worst 1621 us
+03:20:00 NVMe one at a time under load: mean 958.6 us, 99% 995 us, 99.9% 2965 us
+03:20:32 Audio under load, buffer 128: dropouts 0
+03:21:04 Audio under load, buffer 64: dropouts 84
+03:21:36 Audio under load, buffer 32: dropouts 27633
+03:21:42 === p2dq (round 2): p2dq (default)
+03:21:44 Running: p2dq_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5484  5470  5489  5483  5485  5491  5487
+16T CPU Freq (MHz): 1533% 4288   1456% 4290  
+32T CPU Freq (MHz): 2944% 4288   2952% 4290  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     220971  2875   7477 214961  |    2721230  3175   7308 232010
+23:     198267  2888   6995 202011  |    2632681  3141   7250 227763
+24:     190785  2951   6952 205133  |    2579209  3151   7182 226317
+25:     171614  2741   7150 195943  |    2543970  3178   7121 226338
+22:     217993  2872   7383 212064  |    2701332  3158   7294 230314
+23:     201707  2949   6970 205515  |    2637815  3146   7255 228207
+24:     193352  2980   6976 207893  |    2592817  3166   7187 227511
+25:     181725  2927   7088 207486  |    2537285  3174   7113 225743
+22:     221337  2883   7468 215317  |    2691803  3152   7281 229501
+23:     181659  2645   6999 185090  |    2659166  3171   7254 230055
+24:     193919  2998   6954 208503  |    2577401  3149   7183 226159
+25:     186402  2995   7106 212827  |    2526634  3164   7104 224796
+----------------------------------  | ------------------------------
+Avr:    196644  2892   7127 206062  |    2616779  3160   7211 227893
+Tot:            3026   7169 216977
+03:22:32 7-Zip, all threads: 216977 MIPS
+03:22:52 NVMe 4k random read, one at a time: 14266 IOPS, mean 68.6 us, 99% 72 us, 99.9% 83 us
+03:23:13 NVMe 4k random read, 4 x 32 at once: 178794 IOPS
+03:23:23 NVMe sequential read: 2447 MB/s
+03:23:23 Compile load on all 32 threads
+03:24:33 Wake-up delay under load: median 980 us, 99% 989 us, 99.9% 1020 us, worst 2014 us
+03:24:53 NVMe one at a time under load: mean 1976.6 us, 99% 2998 us, 99.9% 3981 us
+03:25:25 Audio under load, buffer 128: dropouts 84
+03:25:57 Audio under load, buffer 64: dropouts 1981
+03:26:29 Audio under load, buffer 32: dropouts 28657
+03:26:35 === beerland (round 2): beerland (default)
+03:26:37 Running: beerland_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5091  5475  5491  5489  5488  5495  5495
+16T CPU Freq (MHz): 1487% 4559   1496% 4594  
+32T CPU Freq (MHz): 2944% 4312   2957% 4310  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     217324  2881   7338 211413  |    2709234  3172   7282 230987
+23:     197837  2920   6902 201573  |    2646622  3172   7219 228969
+24:     185241  2870   6939 199171  |    2588023  3173   7156 227091
+25:     185519  2996   7070 211819  |    2518385  3166   7077 224062
+22:     213547  2847   7297 207739  |    2701517  3173   7258 230329
+23:     201348  2946   6963 205150  |    2649312  3168   7234 229202
+24:     193318  3001   6925 207856  |    2586712  3173   7154 226976
+25:     185222  2991   7070 211480  |    2519718  3169   7075 224180
+22:     215341  2868   7305 209484  |    2693281  3166   7253 229627
+23:     202285  2972   6934 206105  |    2649683  3175   7220 229234
+24:     188141  2930   6905 202289  |    2592890  3181   7152 227518
+25:     185708  3006   7053 212035  |    2521592  3173   7071 224347
+----------------------------------  | ------------------------------
+Avr:    197569  2936   7058 207176  |    2614747  3172   7179 227710
+Tot:            3054   7119 217443
+03:27:25 7-Zip, all threads: 217443 MIPS
+03:27:45 NVMe 4k random read, one at a time: 14150 IOPS, mean 68.9 us, 99% 77 us, 99.9% 87 us
+03:28:05 NVMe 4k random read, 4 x 32 at once: 179196 IOPS
+03:28:16 NVMe sequential read: 2446 MB/s
+03:28:16 Compile load on all 32 threads
+03:29:26 Wake-up delay under load: median 61 us, 99% 886 us, 99.9% 913 us, worst 3917 us
+03:29:46 NVMe one at a time under load: mean 214.6 us, 99% 995 us, 99.9% 1990 us
+03:30:18 Audio under load, buffer 128: dropouts 0
+03:30:50 Audio under load, buffer 64: dropouts 12
+03:31:22 Audio under load, buffer 32: dropouts 1842
+03:31:28 === cake (round 2): cake (default)
+03:31:30 Running: cake_1.4.3_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5468  5469  5482  5491  5494  5491  5495
+16T CPU Freq (MHz): 1501% 4728   1431% 4508  
+32T CPU Freq (MHz): 2943% 4280   2951% 4288  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     220223  2870   7465 214233  |    2699066  3152   7300 230120
+23:     194004  2852   6930 197667  |    2630772  3143   7243 227598
+24:     190208  2982   6858 204512  |    2575947  3153   7169 226031
+25:     185377  2999   7057 211657  |    2523271  3164   7096 224496
+22:     216891  2844   7420 210992  |    2701388  3160   7288 230318
+23:     199433  2921   6956 203199  |    2630768  3138   7253 227598
+24:     188094  2955   6843 202240  |    2576454  3152   7172 226076
+25:     184836  2993   7050 211039  |    2517839  3161   7088 224013
+22:     213536  2792   7440 207729  |    2694944  3153   7286 229769
+23:     197273  2876   6988 200998  |    2645690  3163   7236 228889
+24:     188121  2967   6817 202269  |    2575534  3152   7170 225995
+25:     183742  2992   7013 209790  |    2517533  3158   7093 223986
+----------------------------------  | ------------------------------
+Avr:    196812  2920   7070 206360  |    2607434  3154   7200 227074
+Tot:            3037   7135 216717
+03:32:18 7-Zip, all threads: 216717 MIPS
+03:32:39 NVMe 4k random read, one at a time: 14290 IOPS, mean 68.4 us, 99% 72 us, 99.9% 83 us
+03:33:00 NVMe 4k random read, 4 x 32 at once: 178980 IOPS
+03:33:10 NVMe sequential read: 2336 MB/s
+03:33:10 Compile load on all 32 threads
+03:34:20 Wake-up delay under load: median 55 us, 99% 65 us, 99.9% 725 us, worst 1052 us
+03:34:41 NVMe one at a time under load: mean 99.2 us, 99% 978 us, 99.9% 1056 us
+03:35:13 Audio under load, buffer 128: dropouts 0
+03:35:45 Audio under load, buffer 64: dropouts 0
+03:36:17 Audio under load, buffer 32: dropouts 6
+03:36:22 === bore-end (round 2): bore (default)
+03:36:22 Running: bore
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4289  4498  5481  5490  5492  5493  5488
+16T CPU Freq (MHz): 1397% 4284   1407% 4314  
+32T CPU Freq (MHz): 2676% 3903   2950% 4287  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     220734  2768   7758 214731  |    2662814  3136   7240 227030
+23:     198474  2744   7371 202222  |    2610128  3150   7169 225812
+24:     189841  2851   7160 204118  |    2535442  3131   7106 222477
+25:     185799  2899   7317 212139  |    2485475  3147   7026 221134
+22:     220581  2779   7721 214582  |    2660668  3153   7196 226847
+23:     198736  2767   7319 202489  |    2568739  3101   7167 222231
+24:     192762  2894   7162 207258  |    2543203  3147   7090 223158
+25:     184232  2874   7318 210350  |    2468354  3123   7032 219610
+22:     219217  2752   7748 213255  |    2653104  3134   7219 226202
+23:     204076  2883   7213 207929  |    2611347  3154   7163 225918
+24:     193038  2888   7187 207555  |    2544018  3147   7093 223229
+25:     186634  2920   7297 213091  |    2481450  3146   7019 220776
+----------------------------------  | ------------------------------
+Avr:    199510  2835   7381 209143  |    2568729  3139   7127 223702
+Tot:            2987   7254 216423
+03:37:10 7-Zip, all threads: 216423 MIPS
+03:37:30 NVMe 4k random read, one at a time: 14524 IOPS, mean 67.5 us, 99% 70 us, 99.9% 79 us
+03:37:51 NVMe 4k random read, 4 x 32 at once: 179253 IOPS
+03:38:01 NVMe sequential read: 2455 MB/s
+03:38:01 Compile load on all 32 threads
+03:39:11 Wake-up delay under load: median 56 us, 99% 61 us, 99.9% 931 us, worst 2520 us
+03:39:32 NVMe one at a time under load: mean 90.6 us, 99% 782 us, 99.9% 1630 us
+03:40:04 Audio under load, buffer 128: dropouts 0
+03:40:36 Audio under load, buffer 64: dropouts 97
+03:41:08 Audio under load, buffer 32: dropouts 754
+03:41:13 === bore (round 3): bore (default)
+03:41:13 Running: bore
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4285  4859  5483  5476  5490  5489  5493
+16T CPU Freq (MHz): 1399% 4288   1429% 4389  
+32T CPU Freq (MHz): 2399% 3489   2849% 4146  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     221044  2781   7733 215032  |    2651808  3114   7261 226091
+23:     200751  2827   7236 204542  |    2610390  3153   7162 225835
+24:     192127  2882   7167 206575  |    2507957  3095   7109 220065
+25:     183601  2856   7339 209629  |    2460019  3110   7038 218869
+22:     221651  2792   7724 215623  |    2663504  3151   7206 227088
+23:     200069  2794   7295 203847  |    2601908  3136   7177 225101
+24:     192712  2893   7162 207204  |    2545404  3145   7101 223351
+25:     184112  2868   7330 210212  |    2427008  3065   7044 215932
+22:     216314  2715   7751 210431  |    2634122  3114   7212 224583
+23:     204445  2873   7252 208306  |    2588495  3128   7159 223941
+24:     192071  2884   7160 206515  |    2550881  3153   7098 223832
+25:     186688  2927   7283 213154  |    2476194  3140   7015 220308
+----------------------------------  | ------------------------------
+Avr:    199632  2841   7369 209256  |    2559808  3126   7132 222916
+Tot:            2983   7251 216086
+03:42:01 7-Zip, all threads: 216086 MIPS
+03:42:21 NVMe 4k random read, one at a time: 14559 IOPS, mean 67.3 us, 99% 70 us, 99.9% 79 us
+03:42:42 NVMe 4k random read, 4 x 32 at once: 179114 IOPS
+03:42:52 NVMe sequential read: 2454 MB/s
+03:42:52 Compile load on all 32 threads
+03:44:02 Wake-up delay under load: median 56 us, 99% 61 us, 99.9% 923 us, worst 2485 us
+03:44:23 NVMe one at a time under load: mean 105 us, 99% 1122 us, 99.9% 1630 us
+03:44:55 Audio under load, buffer 128: dropouts 0
+03:45:27 Audio under load, buffer 64: dropouts 103
+03:45:59 Audio under load, buffer 32: dropouts 678
+03:46:04 === lavd (round 3): lavd (default)
+03:46:08 Running: lavd_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4275  4290  4291  4294  4293  4293  4293
+16T CPU Freq (MHz): 1532% 4285   1597% 4287  
+32T CPU Freq (MHz): 2813% 4080   2842% 4125  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     220531  2867   7483 214533  |    2691617  3137   7316 229485
+23:     201365  2909   7054 205168  |    2629507  3129   7270 227489
+24:     192529  2970   6971 207008  |    2580017  3147   7195 226388
+25:     185854  2983   7114 212201  |    2510102  3141   7109 223325
+22:     215337  2791   7506 209480  |    2703336  3152   7313 230484
+23:     202387  2908   7091 206208  |    2632870  3133   7270 227780
+24:     194245  2983   7000 208853  |    2566918  3128   7201 225239
+25:     185014  2955   7148 211242  |    2515799  3147   7112 223832
+22:     219422  2860   7462 213454  |    2688298  3140   7300 229202
+23:     201985  2927   7032 205799  |    2639131  3141   7268 228321
+24:     181206  2785   6995 194834  |    2568035  3131   7196 225337
+25:     184366  2962   7107 210502  |    2507642  3137   7113 223106
+----------------------------------  | ------------------------------
+Avr:    198687  2908   7164 208274  |    2602773  3139   7222 226666
+Tot:            3023   7193 217470
+03:46:56 7-Zip, all threads: 217470 MIPS
+03:47:16 NVMe 4k random read, one at a time: 12690 IOPS, mean 76.1 us, 99% 89 us, 99.9% 90 us
+03:47:36 NVMe 4k random read, 4 x 32 at once: 178514 IOPS
+03:47:47 NVMe sequential read: 2451 MB/s
+03:47:47 Compile load on all 32 threads
+03:48:57 Wake-up delay under load: median 427 us, 99% 1455 us, 99.9% 2446 us, worst 4467 us
+03:49:17 NVMe one at a time under load: mean 689 us, 99% 2932 us, 99.9% 4227 us
+03:49:49 Audio under load, buffer 128: dropouts 305
+03:50:21 Audio under load, buffer 64: dropouts 2295
+03:50:53 Audio under load, buffer 32: dropouts 10041
+03:50:58 === lavd-perf (round 3): lavd --performance
+03:51:02 Running: lavd_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5456  5432  5463  5493  5495  5494  5493
+16T CPU Freq (MHz): 1557% 4936   1399% 4407  
+32T CPU Freq (MHz): 2835% 4129   2933% 4244  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     222352  2874   7526 216305  |    2704168  3159   7298 230555
+23:     206306  2983   7047 210202  |    2636195  3150   7241 228067
+24:     197944  3020   7048 212830  |    2573099  3147   7173 225781
+25:     185682  2976   7123 212005  |    2528812  3169   7099 224989
+22:     215563  2824   7425 209700  |    2678053  3134   7285 228329
+23:     204961  2947   7087 208831  |    2645492  3156   7252 228872
+24:     195204  2989   7023 209884  |    2588832  3168   7171 227162
+25:     186878  2979   7163 213370  |    2520173  3159   7098 224221
+22:     218050  2857   7425 212120  |    2694606  3156   7280 229740
+23:     203468  2928   7080 207310  |    2627220  3141   7237 227291
+24:     196844  3022   7004 211647  |    2578403  3157   7167 226247
+25:     189243  3022   7150 216071  |    2517237  3157   7093 223960
+----------------------------------  | ------------------------------
+Avr:    201875  2952   7175 211690  |    2607691  3154   7200 227101
+Tot:            3053   7187 219395
+03:51:49 7-Zip, all threads: 219395 MIPS
+03:52:10 NVMe 4k random read, one at a time: 14168 IOPS, mean 69.1 us, 99% 73 us, 99.9% 84 us
+03:52:30 NVMe 4k random read, 4 x 32 at once: 179119 IOPS
+03:52:41 NVMe sequential read: 2446 MB/s
+03:52:41 Compile load on all 32 threads
+03:53:51 Wake-up delay under load: median 929 us, 99% 2099 us, 99.9% 2966 us, worst 5972 us
+03:54:11 NVMe one at a time under load: mean 850.2 us, 99% 2007 us, 99.9% 3850 us
+03:54:43 Audio under load, buffer 128: dropouts 430
+03:55:15 Audio under load, buffer 64: dropouts 3659
+03:55:47 Audio under load, buffer 32: dropouts 10809
+03:55:53 === cosmos (round 3): cosmos (default)
+03:55:55 Running: cosmos_1.1.8_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5091  5473  5489  5475  5253  5494  5492
+16T CPU Freq (MHz): 1503% 4595   1535% 4679  
+32T CPU Freq (MHz): 2944% 4312   2973% 4330  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     202306  2689   7319 196804  |    2717363  3183   7278 231680
+23:     188440  2770   6930 191998  |    2631479  3155   7215 227659
+24:     180000  2808   6891 193537  |    2586941  3177   7145 226996
+25:     170787  2748   7096 194999  |    2534522  3182   7086 225497
+22:     196055  2612   7303 190723  |    2696863  3165   7264 229933
+23:     188903  2773   6941 192470  |    2643401  3163   7229 228691
+24:     183509  2855   6910 197309  |    2590207  3179   7150 227282
+25:     175482  2835   7066 200359  |    2524616  3176   7073 224616
+22:     199841  2672   7275 194406  |    2698593  3174   7248 230080
+23:     178177  2613   6948 181542  |    2649030  3176   7215 229178
+24:     181247  2822   6905 194877  |    2591245  3180   7149 227373
+25:     174718  2813   7090 199487  |    2524927  3175   7076 224644
+----------------------------------  | ------------------------------
+Avr:    184956  2751   7056 194043  |    2615766  3174   7177 227802
+Tot:            2962   7117 210923
+03:56:44 7-Zip, all threads: 210923 MIPS
+03:57:04 NVMe 4k random read, one at a time: 13627 IOPS, mean 70.9 us, 99% 87 us, 99.9% 88 us
+03:57:25 NVMe 4k random read, 4 x 32 at once: 178688 IOPS
+03:57:35 NVMe sequential read: 2456 MB/s
+03:57:35 Compile load on all 32 threads
+03:58:45 Wake-up delay under load: median 979 us, 99% 1984 us, 99.9% 1988 us, worst 2001 us
+03:59:06 NVMe one at a time under load: mean 1212.8 us, 99% 1990 us, 99.9% 1990 us
+03:59:38 Audio under load, buffer 128: dropouts 0
+04:00:10 Audio under load, buffer 64: dropouts 50
+04:00:42 Audio under load, buffer 32: dropouts 24997
+04:00:47 === flash (round 3): flash (default)
+04:00:50 Running: flash_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5493  5475  5489  5481  5394  5489  5470
+16T CPU Freq (MHz): 1516% 4605   1511% 4584  
+32T CPU Freq (MHz): 2937% 4296   2962% 4320  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     200262  2663   7316 194815  |    2719468  3180   7292 231860
+23:     189590  2783   6941 193170  |    2638084  3158   7227 228231
+24:     179005  2787   6905 192467  |    2581138  3163   7161 226487
+25:     174820  2825   7066 199603  |    2525899  3171   7087 224730
+22:     197688  2640   7283 192311  |    2708466  3171   7283 230922
+23:     187926  2771   6909 191474  |    2641925  3158   7238 228563
+24:     183713  2868   6888 197529  |    2584043  3164   7165 226741
+25:     174058  2805   7084 198733  |    2527297  3173   7087 224855
+22:     199443  2663   7286 194019  |    2705482  3172   7273 230667
+23:     191039  2807   6934 194646  |    2643550  3167   7221 228704
+24:     181307  2843   6858 194942  |    2585302  3168   7160 226852
+25:     175330  2831   7072 200185  |    2512218  3159   7076 223513
+----------------------------------  | ------------------------------
+Avr:    186182  2774   7045 195324  |    2614406  3167   7189 227677
+Tot:            2970   7117 211501
+04:01:38 7-Zip, all threads: 211501 MIPS
+04:01:59 NVMe 4k random read, one at a time: 13938 IOPS, mean 69.7 us, 99% 86 us, 99.9% 88 us
+04:02:19 NVMe 4k random read, 4 x 32 at once: 178849 IOPS
+04:02:29 NVMe sequential read: 2455 MB/s
+04:02:29 Compile load on all 32 threads
+04:03:39 Wake-up delay under load: median 55 us, 99% 1024 us, 99.9% 1986 us, worst 2013 us
+04:04:00 NVMe one at a time under load: mean 977.3 us, 99% 995 us, 99.9% 10944 us
+04:04:32 Audio under load, buffer 128: dropouts 0
+04:05:04 Audio under load, buffer 64: dropouts 685
+04:05:36 Audio under load, buffer 32: dropouts 25888
+04:05:42 === bore-mid (round 3): bore (default)
+04:05:42 Running: bore
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4680  5474  5477  5489  5480  5489  5491
+16T CPU Freq (MHz): 1415% 4287   1401% 4289  
+32T CPU Freq (MHz): 2942% 4285   2952% 4287  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     216806  2711   7779 210909  |    2651185  3126   7231 226038
+23:     195892  2729   7315 199591  |    2581957  3117   7167 223375
+24:     192285  2903   7122 206745  |    2520032  3115   7098 221125
+25:     183781  2860   7336 209835  |    2469735  3117   7050 219733
+22:     219496  2777   7690 213526  |    2664093  3154   7202 227139
+23:     204336  2883   7220 208195  |    2602038  3142   7164 225112
+24:     191906  2879   7167 206337  |    2527398  3119   7109 221771
+25:     186296  2894   7351 212706  |    2470790  3121   7043 219827
+22:     219604  2788   7663 213631  |    2662341  3155   7196 226989
+23:     204307  2919   7132 208165  |    2609807  3153   7161 225784
+24:     191818  2857   7218 206243  |    2544862  3145   7100 223303
+25:     184795  2880   7327 210992  |    2479005  3138   7029 220558
+----------------------------------  | ------------------------------
+Avr:    199277  2840   7360 208906  |    2565270  3133   7129 223396
+Tot:            2987   7245 216151
+04:06:30 7-Zip, all threads: 216151 MIPS
+04:06:50 NVMe 4k random read, one at a time: 14564 IOPS, mean 67.3 us, 99% 70 us, 99.9% 74 us
+04:07:11 NVMe 4k random read, 4 x 32 at once: 179225 IOPS
+04:07:21 NVMe sequential read: 2447 MB/s
+04:07:21 Compile load on all 32 threads
+04:08:31 Wake-up delay under load: median 56 us, 99% 63 us, 99.9% 671 us, worst 2933 us
+04:08:52 NVMe one at a time under load: mean 95.7 us, 99% 946 us, 99.9% 1630 us
+04:09:24 Audio under load, buffer 128: dropouts 0
+04:09:56 Audio under load, buffer 64: dropouts 95
+04:10:28 Audio under load, buffer 32: dropouts 761
+04:10:33 === p2dq (round 3): p2dq (default)
+04:10:35 Running: p2dq_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5493  5469  5456  5468  5484  5488  5496
+16T CPU Freq (MHz): 1482% 4287   1471% 4291  
+32T CPU Freq (MHz): 2943% 4287   2948% 4281  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     216726  2821   7474 210832  |    2704643  3161   7294 230596
+23:     195201  2839   7006 198887  |    2648996  3166   7238 229175
+24:     191803  2980   6920 206227  |    2564674  3138   7171 225042
+25:     185690  2982   7111 212014  |    2523988  3164   7098 224560
+22:     220455  2885   7434 214459  |    2700783  3160   7287 230267
+23:     199677  2887   7047 203448  |    2632830  3142   7250 227776
+24:     194238  2997   6969 208845  |    2592843  3169   7179 227514
+25:     181688  2912   7125 207445  |    2533279  3174   7102 225387
+22:     216478  2827   7448 210590  |    2698196  3164   7270 230046
+23:     200811  2923   6999 204603  |    2639048  3154   7240 228314
+24:     193559  2979   6987 208115  |    2586909  3164   7173 226993
+25:     186460  3000   7097 212893  |    2527481  3170   7093 224871
+----------------------------------  | ------------------------------
+Avr:    198565  2919   7135 208196  |    2612806  3161   7200 227545
+Tot:            3040   7167 217871
+04:11:23 7-Zip, all threads: 217871 MIPS
+04:11:43 NVMe 4k random read, one at a time: 14214 IOPS, mean 68.8 us, 99% 78 us, 99.9% 87 us
+04:12:03 NVMe 4k random read, 4 x 32 at once: 178791 IOPS
+04:12:14 NVMe sequential read: 2455 MB/s
+04:12:14 Compile load on all 32 threads
+04:13:24 Wake-up delay under load: median 867 us, 99% 907 us, 99.9% 917 us, worst 1921 us
+04:13:44 NVMe one at a time under load: mean 1976.9 us, 99% 2998 us, 99.9% 3981 us
+04:14:16 Audio under load, buffer 128: dropouts 70
+04:14:48 Audio under load, buffer 64: dropouts 1506
+04:15:20 Audio under load, buffer 32: dropouts 28569
+04:15:26 === beerland (round 3): beerland (default)
+04:15:28 Running: beerland_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5467  5473  5490  5492  5494  5495  5496
+16T CPU Freq (MHz): 1456% 4450   1460% 4490  
+32T CPU Freq (MHz): 2931% 4287   2977% 4336  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     218060  2882   7361 212129  |    2707577  3175   7271 230846
+23:     200320  2943   6934 204103  |    2650996  3173   7227 229348
+24:     189165  2938   6923 203391  |    2583615  3172   7147 226704
+25:     186568  3013   7070 213016  |    2526091  3180   7069 224747
+22:     215440  2868   7308 209581  |    2704152  3172   7268 230554
+23:     201922  2955   6963 205734  |    2642668  3166   7222 228627
+24:     193193  3002   6920 207721  |    2589748  3176   7154 227242
+25:     186787  3015   7073 213267  |    2523566  3175   7072 224523
+22:     215805  2870   7314 209936  |    2701929  3172   7263 230364
+23:     201577  2957   6945 205384  |    2637345  3165   7208 228167
+24:     192538  3000   6900 207018  |    2578674  3163   7154 226270
+25:     184656  2968   7104 210833  |    2530332  3181   7077 225125
+----------------------------------  | ------------------------------
+Avr:    198836  2951   7068 208509  |    2614724  3173   7178 227710
+Tot:            3062   7123 218110
+04:16:16 7-Zip, all threads: 218110 MIPS
+04:16:36 NVMe 4k random read, one at a time: 13939 IOPS, mean 69.6 us, 99% 75 us, 99.9% 87 us
+04:16:56 NVMe 4k random read, 4 x 32 at once: 178886 IOPS
+04:17:07 NVMe sequential read: 2449 MB/s
+04:17:07 Compile load on all 32 threads
+04:18:17 Wake-up delay under load: median 58 us, 99% 564 us, 99.9% 1000 us, worst 11777 us
+04:18:37 NVMe one at a time under load: mean 224.4 us, 99% 995 us, 99.9% 1974 us
+04:19:09 Audio under load, buffer 128: dropouts 0
+04:19:41 Audio under load, buffer 64: dropouts 28
+04:20:13 Audio under load, buffer 32: dropouts 2034
+04:20:19 === cake (round 3): cake (default)
+04:20:21 Running: cake_1.4.3_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5484  5479  5486  5490  5496  5491  5495
+16T CPU Freq (MHz): 1369% 4287   1368% 4291  
+32T CPU Freq (MHz): 2938% 4267   2964% 4289  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     213876  2797   7440 208059  |    2701215  3157   7296 230304
+23:     193801  2845   6941 197461  |    2641875  3156   7243 228559
+24:     187929  2925   6908 202062  |    2574889  3151   7171 225938
+25:     184425  2979   7068 210570  |    2527497  3168   7098 224872
+22:     212009  2788   7397 206243  |    2682369  3135   7295 228697
+23:     198123  2907   6945 201864  |    2632009  3140   7251 227705
+24:     189672  2971   6865 203936  |    2573950  3148   7176 225856
+25:     184062  2998   7011 210155  |    2517944  3159   7091 224023
+22:     214428  2815   7411 208596  |    2702456  3167   7275 230409
+23:     196014  2867   6966 199715  |    2644453  3159   7242 228782
+24:     191017  2995   6858 205382  |    2581262  3160   7167 226497
+25:     182840  2963   7045 208760  |    2519937  3158   7099 224200
+----------------------------------  | ------------------------------
+Avr:    195683  2904   7071 205234  |    2608321  3155   7200 227153
+Tot:            3029   7136 216194
+04:21:09 7-Zip, all threads: 216194 MIPS
+04:21:29 NVMe 4k random read, one at a time: 14325 IOPS, mean 68.3 us, 99% 72 us, 99.9% 82 us
+04:21:50 NVMe 4k random read, 4 x 32 at once: 178941 IOPS
+04:22:00 NVMe sequential read: 2379 MB/s
+04:22:00 Compile load on all 32 threads
+04:23:10 Wake-up delay under load: median 56 us, 99% 63 us, 99.9% 627 us, worst 984 us
+04:23:30 NVMe one at a time under load: mean 100.4 us, 99% 978 us, 99.9% 1056 us
+04:24:02 Audio under load, buffer 128: dropouts 0
+04:24:35 Audio under load, buffer 64: dropouts 0
+04:25:07 Audio under load, buffer 32: dropouts 4
+04:25:12 === bpfland (round 3): bpfland (default)
+04:25:14 Running: bpfland_1.1.5_x86_64_unknown_linux_gnu
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5481  5473  5480  5478  5488  5491  5494
+16T CPU Freq (MHz): 1433% 4419   1457% 4493  
+32T CPU Freq (MHz): 2920% 4284   2955% 4310  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     217966  2825   7506 212038  |    2723295  3177   7308 232186
+23:     203678  2948   7039 207524  |    2644715  3160   7241 228804
+24:     192835  2984   6949 207336  |    2586004  3160   7182 226913
+25:     186059  2989   7107 212435  |    2539042  3176   7113 225900
+22:     223350  2896   7503 217276  |    2706732  3162   7298 230774
+23:     200830  2899   7058 204622  |    2643775  3150   7261 228723
+24:     192025  2972   6947 206466  |    2589655  3162   7186 227234
+25:     188670  3024   7123 215416  |    2532193  3176   7093 225290
+22:     219954  2843   7526 213972  |    2695744  3151   7293 229837
+23:     199875  2892   7043 203649  |    2646986  3161   7245 229001
+24:     192971  2979   6966 207483  |    2587912  3166   7172 227081
+25:     186821  2998   7114 213305  |    2526321  3168   7095 224768
+----------------------------------  | ------------------------------
+Avr:    200419  2937   7157 210127  |    2618531  3164   7207 228043
+Tot:            3051   7182 219085
+04:26:01 7-Zip, all threads: 219085 MIPS
+04:26:22 NVMe 4k random read, one at a time: 14420 IOPS, mean 68 us, 99% 71 us, 99.9% 80 us
+04:26:42 NVMe 4k random read, 4 x 32 at once: 178675 IOPS
+04:26:53 NVMe sequential read: 2454 MB/s
+04:26:53 Compile load on all 32 threads
+04:28:03 Wake-up delay under load: median 59 us, 99% 64 us, 99.9% 69 us, worst 1266 us
+04:28:23 NVMe one at a time under load: mean 94.9 us, 99% 101 us, 99.9% 110 us
+04:28:55 Audio under load, buffer 128: dropouts 0
+04:29:27 Audio under load, buffer 64: dropouts 0
+04:29:59 Audio under load, buffer 32: dropouts 44
+04:30:04 === bore-end (round 3): bore (default)
+04:30:04 Running: bore
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:1048576, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4288  4407  5478  5487  5489  5490  5494
+16T CPU Freq (MHz): 1398% 4287   1429% 4374  
+32T CPU Freq (MHz): 2933% 4284   2949% 4287  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     218915  2741   7770 212961  |    2663667  3149   7212 227102
+23:     202382  2836   7271 206203  |    2594350  3138   7153 224447
+24:     189026  2841   7153 203242  |    2522220  3118   7098 221317
+25:     183964  2887   7276 210043  |    2452561  3096   7048 218205
+22:     221629  2796   7711 215601  |    2666223  3159   7196 227320
+23:     203034  2839   7287 206868  |    2602415  3140   7171 225145
+24:     189708  2875   7095 203974  |    2550330  3154   7095 223783
+25:     184087  2885   7284 210184  |    2481469  3139   7032 220777
+22:     217801  2726   7773 211877  |    2643556  3127   7208 225388
+23:     195485  2732   7291 199176  |    2608419  3150   7163 225664
+24:     192437  2880   7185 206909  |    2547270  3150   7096 223515
+25:     183650  2873   7298 209685  |    2471686  3127   7032 219907
+----------------------------------  | ------------------------------
+Avr:    198510  2826   7366 208060  |    2567014  3137   7125 223548
+Tot:            2982   7246 215804
+04:30:53 7-Zip, all threads: 215804 MIPS
+04:31:13 NVMe 4k random read, one at a time: 14582 IOPS, mean 67.2 us, 99% 70 us, 99.9% 77 us
+04:31:33 NVMe 4k random read, 4 x 32 at once: 179211 IOPS
+04:31:44 NVMe sequential read: 2455 MB/s
+04:31:44 Compile load on all 32 threads
+04:32:54 Wake-up delay under load: median 55 us, 99% 60 us, 99.9% 678 us, worst 2518 us
+04:33:14 NVMe one at a time under load: mean 105.4 us, 99% 1171 us, 99.9% 1630 us
+04:33:46 Audio under load, buffer 128: dropouts 0
+04:34:18 Audio under load, buffer 64: dropouts 100
+04:34:50 Audio under load, buffer 32: dropouts 834
+04:34:55 Finished
+scheduler  round  running                                  7zip_mips  qd1_iops  qd1_mean_us  qd1_p99_us  qd1_p999_us  qd32x4_iops  seq_MBps  wake_p50_us  wake_p99_us  wake_p999_us  wake_worst_us  load_qd1_mean_us  load_qd1_p99_us  load_qd1_p999_us  audio_128  audio_64  audio_32  still_running
+bore       1      bore                                     215637     14604     67.1         70          78           179459       2444      55           60           960           2234           104.9             1105             1630              0          83        786       bore
+cake       1      cake_1.4.3_x86_64_unknown_linux_gnu      217064     14328     68.4         72          85           178899       2369      55           64           724           1966           99.2              978              1056              0          0         6         cake_1.4.3_x86_64_unknown_linux_gnu
+bpfland    1      bpfland_1.1.5_x86_64_unknown_linux_gnu   219439     14377     68.1         72          81           178603       2452      59           63           68            1240           95.4              101              602               0          0         38        bpfland_1.1.5_x86_64_unknown_linux_gnu
+lavd       1      lavd_1.1.5_x86_64_unknown_linux_gnu      217329     12617     76.6         89          91           178847       2446      874          1936         2932          6837           670.9             2768             4423              446        2859      10748     lavd_1.1.5_x86_64_unknown_linux_gnu
+lavd-perf  1      lavd_1.1.5_x86_64_unknown_linux_gnu      219024     10854     88           99          108          178999       2445      133          1166         2154          3164           870.1             2023             3981              364        2890      10368     lavd_1.1.5_x86_64_unknown_linux_gnu
+bore-mid   1      bore                                     215996     14550     67.4         70          79           178884       2446      56           59           782           2772           89.4              741              1630              0          93        802       bore
+cosmos     1      cosmos_1.1.8_x86_64_unknown_linux_gnu    211378     13605     71           86          88           179143       2454      978          1002         1989          2004           1304.4            1990             1990              0          1212      25426     cosmos_1.1.8_x86_64_unknown_linux_gnu
+flash      1      flash_1.1.5_x86_64_unknown_linux_gnu     211516     14085     69.3         85          87           178877       2447      56           582          1580          1991585        90.3              757              1630              0          82        764       bore
+p2dq       1      p2dq_1.1.5_x86_64_unknown_linux_gnu      217785     14433     67.9         70          80           179090       2455      980          990          1013          2013           1984.1            2998             3981              86         1298      28674     p2dq_1.1.5_x86_64_unknown_linux_gnu
+beerland   1      beerland_1.1.5_x86_64_unknown_linux_gnu  218401     13968     69.6         83          87           178779       2445      58           874          963           5984           204.8             995              1073              0          16        2330      beerland_1.1.5_x86_64_unknown_linux_gnu
+bore-end   1      bore                                     215358     14562     67.3         70          79           179346       2455      55           63           929           2994           89.6              724              1630              0          98        989       bore
+bore       2      bore                                     216313     14542     67.4         70          79           179247       2456      56           63           744           103905         99.5              1036             1630              0          100       808       bore
+bpfland    2      bpfland_1.1.5_x86_64_unknown_linux_gnu   219094     14399     68.1         71          80           178761       2455      59           63           67            1565           94.8              100              122               0          0         62        bpfland_1.1.5_x86_64_unknown_linux_gnu
+lavd       2      lavd_1.1.5_x86_64_unknown_linux_gnu      218851     12521     77.2         89          91           178776       2452      202          1228         2209          5189           677.6             2801             4358              355        2167      9103      lavd_1.1.5_x86_64_unknown_linux_gnu
+lavd-perf  2      lavd_1.1.5_x86_64_unknown_linux_gnu      219698     14182     69           74          85           178544       2454      816          1986         2930          5942           859.1             1990             3620              235        3289      10425     lavd_1.1.5_x86_64_unknown_linux_gnu
+cosmos     2      cosmos_1.1.8_x86_64_unknown_linux_gnu    211277     13749     70.4         85          87           178206       2451      959          2969         2995          3010           1377.4            1990             2965              0          0         24007     cosmos_1.1.8_x86_64_unknown_linux_gnu
+bore-mid   2      bore                                     216359     14557     67.4         70          78           179103       2447      56           61           931           2438           102.3             1105             1630              0          96        684       bore
+flash      2      flash_1.1.5_x86_64_unknown_linux_gnu     210865     14068     69.3         86          88           178869       2455      570          1570         1601          1621           958.6             995              2965              0          84        27633     flash_1.1.5_x86_64_unknown_linux_gnu
+p2dq       2      p2dq_1.1.5_x86_64_unknown_linux_gnu      216977     14266     68.6         72          83           178794       2447      980          989          1020          2014           1976.6            2998             3981              84         1981      28657     p2dq_1.1.5_x86_64_unknown_linux_gnu
+beerland   2      beerland_1.1.5_x86_64_unknown_linux_gnu  217443     14150     68.9         77          87           179196       2446      61           886          913           3917           214.6             995              1990              0          12        1842      beerland_1.1.5_x86_64_unknown_linux_gnu
+cake       2      cake_1.4.3_x86_64_unknown_linux_gnu      216717     14290     68.4         72          83           178980       2336      55           65           725           1052           99.2              978              1056              0          0         6         cake_1.4.3_x86_64_unknown_linux_gnu
+bore-end   2      bore                                     216423     14524     67.5         70          79           179253       2455      56           61           931           2520           90.6              782              1630              0          97        754       bore
+bore       3      bore                                     216086     14559     67.3         70          79           179114       2454      56           61           923           2485           105               1122             1630              0          103       678       bore
+lavd       3      lavd_1.1.5_x86_64_unknown_linux_gnu      217470     12690     76.1         89          90           178514       2451      427          1455         2446          4467           689               2932             4227              305        2295      10041     lavd_1.1.5_x86_64_unknown_linux_gnu
+lavd-perf  3      lavd_1.1.5_x86_64_unknown_linux_gnu      219395     14168     69.1         73          84           179119       2446      929          2099         2966          5972           850.2             2007             3850              430        3659      10809     lavd_1.1.5_x86_64_unknown_linux_gnu
+cosmos     3      cosmos_1.1.8_x86_64_unknown_linux_gnu    210923     13627     70.9         87          88           178688       2456      979          1984         1988          2001           1212.8            1990             1990              0          50        24997     cosmos_1.1.8_x86_64_unknown_linux_gnu
+flash      3      flash_1.1.5_x86_64_unknown_linux_gnu     211501     13938     69.7         86          88           178849       2455      55           1024         1986          2013           977.3             995              10944             0          685       25888     flash_1.1.5_x86_64_unknown_linux_gnu
+bore-mid   3      bore                                     216151     14564     67.3         70          74           179225       2447      56           63           671           2933           95.7              946              1630              0          95        761       bore
+p2dq       3      p2dq_1.1.5_x86_64_unknown_linux_gnu      217871     14214     68.8         78          87           178791       2455      867          907          917           1921           1976.9            2998             3981              70         1506      28569     p2dq_1.1.5_x86_64_unknown_linux_gnu
+beerland   3      beerland_1.1.5_x86_64_unknown_linux_gnu  218110     13939     69.6         75          87           178886       2449      58           564          1000          11777          224.4             995              1974              0          28        2034      beerland_1.1.5_x86_64_unknown_linux_gnu
+cake       3      cake_1.4.3_x86_64_unknown_linux_gnu      216194     14325     68.3         72          82           178941       2379      56           63           627           984            100.4             978              1056              0          0         4         cake_1.4.3_x86_64_unknown_linux_gnu
+bpfland    3      bpfland_1.1.5_x86_64_unknown_linux_gnu   219085     14420     68           71          80           178675       2454      59           64           69            1266           94.9              101              110               0          0         44        bpfland_1.1.5_x86_64_unknown_linux_gnu
+bore-end   3      bore                                     215804     14582     67.2         70          77           179211       2455      55           60           678           2518           105.4             1171             1630              0          100       834       bore

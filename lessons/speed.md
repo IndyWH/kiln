@@ -22,6 +22,13 @@ Measuring speed on CachyOS, and what made a difference.
 - Kiln's own kernel (14 Nov 2026, results/kernel-kiln-2026-11-13): BORE, full LTO, -O3, AutoFDO and Propeller from this machine gave no CPU gain against stock CachyOS 7.3.4 and 70 ms off a 38 s boot; the worst wake-up under full load fell from 2.43-3.96 ms (stock, 6 runs) to 2.07-2.20 ms (Kiln, 5 runs). Compare against the stock kernel of the same version: the first round's CPU lead was only against the older stock.
 - Boot time here is mostly firmware (21 s) and the Limine menu wait (5 s); the kernel is under 1 s.
 - sched-ext schedulers against BORE, 20 Nov 2026 (`results/sched-ext-2026-11-20/`, `scripts/sched-bench.sh`, one run each): idle NVMe identical for all; under full load BORE gave the best wake-up delay (median 54 us, 99.9% 62 us) and NVMe latency; lavd and p2dq were worst. cake was the one surprise: wake-up near BORE's, and the fewest audio dropouts (clean at 64 samples, 4 dropouts at 32, against BORE's 8-10 and 109-230). flash and cosmos cost 15-20% CPU throughput. Keep BORE; try cake again, with repeats, for low-latency audio work.
+- sched-ext round 1 on stock linux-cachyos 7.3.8, 15 Dec 2026 (`results/sched-ext-2026-12-15-round1/`, plan `scripts/sched-plans/round1.txt`, 3 rounds in rotating order, BORE 9 times, performance profile, S/PDIF output, medians). Under a compile load on all 32 threads:
+  - bpfland: the best tail. Wake-up 99.9% 68 us (BORE 923), NVMe 99% 101 us (BORE 1036), 32-sample audio 44 dropouts (BORE 786). Median and 7-Zip equal to BORE.
+  - cake 1.4.3: the best audio, 0 at 64 samples and 6 at 32 (BORE 97 and 786); wake-up and NVMe tails like BORE's.
+  - beerland, flash, p2dq, cosmos, lavd (with or without `--performance`): worse than BORE, by 10-30 times on 32-sample audio. flash stalled once (the kernel's sched-ext watchdog dropped it after 5 s; the machine fell back to BORE by itself; a 2 s worst wake-up).
+  - BORE's runs barely drifted (99% 59-63 us). One BORE run had a 104 ms worst wake-up.
+  - Stock BORE's 99.9% (923 us) is far worse than the 62 us of 20 Nov, which was on Kiln's own kernel.
+  - Nothing changed at boot. Round 2 (`round2.txt`) tunes bpfland and cake.
 
 ## Old profiles on a new kernel (8 Dec 2026)
 

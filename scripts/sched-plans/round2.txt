@@ -1,0 +1,12 @@
+# Round 2 (15 Dec 2026): tuning the two round 1 winners, bpfland (tail latency) and cake (audio).
+# P-cores are CPUs 0-15 on the i9-13900K (8 cores, 2 threads each); 16-31 are E-cores.
+bpfland|bpfland|
+bpfland-s800|bpfland|-s 800
+bpfland-s400|bpfland|-s 400
+bpfland-s3200|bpfland|-s 3200
+bpfland-g50|bpfland|-g 50
+bpfland-nopreempt|bpfland|--no-preempt
+bpfland-turbo|bpfland|-m turbo
+bpfland-pcores|bpfland|-m 0-15
+cake|cake|
+cake-signals|cake|--kernel-signals on

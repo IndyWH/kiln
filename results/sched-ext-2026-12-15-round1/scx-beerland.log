@@ -1,0 +1,30 @@
+02:37:45 [0m[34m[INFO] [0mNUMA nodes: 1
+02:37:45 [0m[34m[INFO] [0mDisabling NUMA optimizations
+02:37:45 [0m[34m[INFO] [0mscx_beerland 1.1.5 x86_64-unknown-linux-gnu SMT on
+02:37:45 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_beerland
+02:37:45 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+02:37:45 [0m[34m[INFO] [0mBPF accounted-time CPU steal filter disabled
+02:37:45 [0m[34m[INFO] [0mscheduler flags: 0xb6
+02:37:45 [0m[34m[INFO] [0mSMT sibling CPUs: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+EXIT: unregistered from user space
+02:42:33 [0m[34m[INFO] [0mUnregister scx_beerland scheduler
+03:26:35 [0m[34m[INFO] [0mNUMA nodes: 1
+03:26:35 [0m[34m[INFO] [0mDisabling NUMA optimizations
+03:26:35 [0m[34m[INFO] [0mscx_beerland 1.1.5 x86_64-unknown-linux-gnu SMT on
+03:26:35 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_beerland
+03:26:35 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:26:35 [0m[34m[INFO] [0mBPF accounted-time CPU steal filter disabled
+03:26:35 [0m[34m[INFO] [0mscheduler flags: 0xb6
+03:26:35 [0m[34m[INFO] [0mSMT sibling CPUs: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+EXIT: unregistered from user space
+03:31:22 [0m[34m[INFO] [0mUnregister scx_beerland scheduler
+04:15:26 [0m[34m[INFO] [0mNUMA nodes: 1
+04:15:26 [0m[34m[INFO] [0mDisabling NUMA optimizations
+04:15:26 [0m[34m[INFO] [0mscx_beerland 1.1.5 x86_64-unknown-linux-gnu SMT on
+04:15:26 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_beerland
+04:15:26 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+04:15:26 [0m[34m[INFO] [0mBPF accounted-time CPU steal filter disabled
+04:15:26 [0m[34m[INFO] [0mscheduler flags: 0xb6
+04:15:26 [0m[34m[INFO] [0mSMT sibling CPUs: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+EXIT: unregistered from user space
+04:20:13 [0m[34m[INFO] [0mUnregister scx_beerland scheduler

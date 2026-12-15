@@ -1,0 +1,33 @@
+02:23:04 [0m[34m[INFO] [0mNUMA nodes: 1
+02:23:04 [0m[34m[INFO] [0mDisabling NUMA optimizations
+02:23:04 [0m[34m[INFO] [0mscx_cosmos 1.1.8 x86_64-unknown-linux-gnu SMT on
+02:23:04 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_cosmos
+02:23:04 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+02:23:04 [0m[34m[INFO] [0mscheduler flags: 0x36
+02:23:04 [0m[34m[INFO] [0mSetting up performance counters for 32 CPUs...
+02:23:04 [0m[34m[INFO] [0mPerformance counters configured successfully for all CPUs
+02:23:04 [0m[34m[INFO] [0mSMT sibling CPUs: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+EXIT: unregistered from user space
+02:27:53 [0m[34m[INFO] [0mUnregister scx_cosmos scheduler
+03:07:02 [0m[34m[INFO] [0mNUMA nodes: 1
+03:07:02 [0m[34m[INFO] [0mDisabling NUMA optimizations
+03:07:02 [0m[34m[INFO] [0mscx_cosmos 1.1.8 x86_64-unknown-linux-gnu SMT on
+03:07:02 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_cosmos
+03:07:02 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:07:02 [0m[34m[INFO] [0mscheduler flags: 0x36
+03:07:02 [0m[34m[INFO] [0mSetting up performance counters for 32 CPUs...
+03:07:02 [0m[34m[INFO] [0mPerformance counters configured successfully for all CPUs
+03:07:02 [0m[34m[INFO] [0mSMT sibling CPUs: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+EXIT: unregistered from user space
+03:11:51 [0m[34m[INFO] [0mUnregister scx_cosmos scheduler
+03:55:53 [0m[34m[INFO] [0mNUMA nodes: 1
+03:55:53 [0m[34m[INFO] [0mDisabling NUMA optimizations
+03:55:53 [0m[34m[INFO] [0mscx_cosmos 1.1.8 x86_64-unknown-linux-gnu SMT on
+03:55:53 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_cosmos
+03:55:53 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:55:53 [0m[34m[INFO] [0mscheduler flags: 0x36
+03:55:53 [0m[34m[INFO] [0mSetting up performance counters for 32 CPUs...
+03:55:53 [0m[34m[INFO] [0mPerformance counters configured successfully for all CPUs
+03:55:53 [0m[34m[INFO] [0mSMT sibling CPUs: [1, 0, 3, 2, 5, 4, 7, 6, 9, 8, 11, 10, 13, 12, 15, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+EXIT: unregistered from user space
+04:00:42 [0m[34m[INFO] [0mUnregister scx_cosmos scheduler

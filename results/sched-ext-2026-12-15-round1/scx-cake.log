@@ -1,0 +1,27 @@
+01:58:38 [0m[34m[INFO] [0mscx_cake 1.4.3 x86_64-unknown-linux-gnu
+01:58:38 [0m[34m[INFO] [0mBuild SHA256 a2bcb6e95de338468d0a63f2d7a3c47e165970fc1ae3e08858846d431bb592cd
+01:58:38 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+01:58:38 [0m[34m[INFO] [0mCPU          24 cores / 32 hardware threads
+01:58:38 [0m[34m[INFO] [0mHybrid CPU   16 high-capacity logical CPUs preferred
+01:58:38 [0m[34m[INFO] [0mPlacement    No additional core ranking applied
+01:58:38 [0m[34m[INFO] [0m🍰 Running
+02:03:26 [0m[34m[INFO] [0mStopped
+EXIT: unregistered from user space
+03:31:28 [0m[34m[INFO] [0mscx_cake 1.4.3 x86_64-unknown-linux-gnu
+03:31:28 [0m[34m[INFO] [0mBuild SHA256 a2bcb6e95de338468d0a63f2d7a3c47e165970fc1ae3e08858846d431bb592cd
+03:31:28 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:31:28 [0m[34m[INFO] [0mCPU          24 cores / 32 hardware threads
+03:31:28 [0m[34m[INFO] [0mHybrid CPU   16 high-capacity logical CPUs preferred
+03:31:28 [0m[34m[INFO] [0mPlacement    No additional core ranking applied
+03:31:28 [0m[34m[INFO] [0m🍰 Running
+03:36:17 [0m[34m[INFO] [0mStopped
+EXIT: unregistered from user space
+04:20:19 [0m[34m[INFO] [0mscx_cake 1.4.3 x86_64-unknown-linux-gnu
+04:20:19 [0m[34m[INFO] [0mBuild SHA256 a2bcb6e95de338468d0a63f2d7a3c47e165970fc1ae3e08858846d431bb592cd
+04:20:19 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+04:20:19 [0m[34m[INFO] [0mCPU          24 cores / 32 hardware threads
+04:20:19 [0m[34m[INFO] [0mHybrid CPU   16 high-capacity logical CPUs preferred
+04:20:19 [0m[34m[INFO] [0mPlacement    No additional core ranking applied
+04:20:19 [0m[34m[INFO] [0m🍰 Running
+04:25:07 [0m[34m[INFO] [0mStopped
+EXIT: unregistered from user space
