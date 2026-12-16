@@ -37,6 +37,7 @@ Measuring speed on CachyOS, and what made a difference.
   - No stall this round. 7-Zip within 2% for all but P-cores.
   - The disk changed under the test: after the first run, idle 4k reads fell from about 14,500 to 8,100 a second (67 to 121 us) and sequential from 2,450 to 1,700 MB/s, for every scheduler, BORE included; the same for the whole of round 1 stayed at 14,500. The P2 read 52-57 C afterwards. Cause not found; a fresh 2 GB file read at 10,800 a second right after. Comparisons inside round 2 stand (all runs but BORE's first were in the slower state); NVMe figures across rounds do not.
   - Recommendation: if a sched-ext is wanted day to day, bpfland as it comes (or `-g 50`) through scx_loader; cake only for audio work. Nothing changed at boot; the owner decides.
+- bpfland trial, from 16 Dec 2026 (owner's word): scx_loader enabled with scx_bpfland, no flags (config/scx/; the rescue LTS kernel left out by a drop-in). measure.sh before and after (results/bpfland-trial-2026-12-16/): CPU the same, audio at 64 samples 2 dropouts against BORE's 372, worst wake-up 2.23 against 2.86 ms. Keep `auto_mode = []`: without it scx_loader adds `-m auto`. After an scx-tools update check `ps -o args= -C scx_bpfland` shows plain scx_bpfland. For sched-bench.sh runs, stop the loader first (`sudo systemctl stop scx_loader; sudo systemctl mask --runtime scx_loader`), or a D-Bus call can bring bpfland back mid-run; unmask after. Off for good: disable scx_loader and remove /etc/scx_loader/config.toml.
 
 ## Old profiles on a new kernel (8 Dec 2026)
 

@@ -1,0 +1,1802 @@
+=== System, 2026-12-16 09:16:47
+OS: cachyos  Kernel: 7.3.8-1-cachyos
+Scheduler: BORE (no sched-ext)
+model name	: 13th Gen Intel(R) Core(TM) i9-13900K
+Threads: 32  Load average: 0.18 0.97 1.31
+microcode	: 0x137
+Power mode: balanced
+Governor: powersave
+Boot options: quiet nowatchdog splash rw rootflags=subvol=/@ root=UUID=cfa7c9cb-c87b-4f18-8d19-fbfb942c456a
+Screen: 
+gcc (GCC) 16.2.1 20261122
+sysbench 1.0.20
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+cyclictest V 2.11
+Compiled with libpipewire 1.6.12
+
+Audio output: alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+CPU speed: sysbench, 1 threads, run 1 of 3
+sysbench 1.0.20 (using system LuaJIT 2.1.1795877850)
+
+Running the test with following options:
+Number of threads: 1
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second:  1736.78
+
+General statistics:
+    total time:                          30.0001s
+    total number of events:              52105
+
+Latency (ms):
+         min:                                    0.57
+         avg:                                    0.58
+         max:                                    2.48
+         95th percentile:                        0.58
+         sum:                                29997.19
+
+Threads fairness:
+    events (avg/stddev):           52105.0000/0.00
+    execution time (avg/stddev):   29.9972/0.00
+CPU speed: 7-Zip, 1 threads, run 1 of 3
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:4096, ASM
+
+ mt=1 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5408  5484  5485  5491  5493  5494  5494
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:    437 MB (LP),  # Benchmark threads:      1
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:      13842   100  13489  13466  |     121557   100  10396  10379
+23:      11304   100  11523  11517  |     121197   100  10458  10491
+24:       9269    99  10048   9966  |     120683   100  10589  10595
+25:       8138   100   9302   9292  |     120069    99  10744  10687
+22:      14127   100  13796  13743  |     121605   100  10396  10383
+23:      11541   101  11683  11759  |     121317   100  10522  10501
+24:       9290    99  10048   9989  |     120520   100  10589  10580
+25:       8097   100   9256   9245  |     119906   100  10665  10672
+22:      13964   100  13641  13585  |     121581   100  10396  10381
+23:      11512   100  11683  11730  |     121339   100  10522  10503
+24:       9305   100  10048  10006  |     120782   100  10589  10604
+25:       8139   100   9302   9294  |     119996   100  10665  10680
+22:      13420    99  13196  13055  |     121512   100  10333  10375
+23:      11185   100  11367  11397  |     121210   100  10522  10492
+24:       9167   100   9880   9857  |     120856   100  10589  10610
+25:       8116   100   9302   9268  |     120060   100  10665  10686
+22:      14252   100  13796  13864  |     121693   100  10396  10390
+23:      11149    99  11523  11360  |     121258   100  10522  10496
+24:       9277   100   9935   9975  |     120896   100  10660  10613
+25:       8141   100   9325   9296  |     120033    99  10744  10684
+22:      14180   101  13641  13795  |     121595   100  10396  10382
+23:      11291    98  11683  11504  |     121322   100  10522  10502
+24:       9276   100   9991   9975  |     120843   100  10589  10609
+25:       8110   100   9302   9260  |     119935   101  10588  10675
+22:      13888    99  13641  13511  |     121572   100  10396  10380
+23:      11507    99  11848  11724  |     121230   100  10458  10494
+24:       9143   100   9825   9831  |     120700   100  10589  10596
+25:       8109   100   9279   9259  |     119933    99  10744  10675
+22:      14123   100  13796  13739  |     121572   100  10396  10380
+23:      11448   101  11523  11665  |     121364   100  10522  10505
+24:       9259   100   9935   9955  |     120851   100  10660  10610
+25:       8137   100   9325   9291  |     120007   100  10665  10681
+22:      13774   100  13341  13400  |     121621   100  10396  10384
+23:      11540    99  11848  11758  |     121361   100  10522  10505
+24:       9300   100  10048  10000  |     120914   100  10589  10615
+25:       8123   100   9279   9275  |     120041    99  10744  10684
+22:      14164   100  13796  13779  |     121590   100  10396  10381
+23:      11398   101  11523  11614  |     121335   100  10522  10503
+24:       9272    99  10048   9969  |     120582   100  10589  10586
+25:       8099   100   9256   9247  |     120007    99  10744  10681
+----------------------------------  | ------------------------------
+Avr:     10684   100  11127  11105  |     120911   100  10550  10541
+Tot:             100  10838  10823
+CPU speed: sysbench, 32 threads, run 1 of 3
+sysbench 1.0.20 (using system LuaJIT 2.1.1795877850)
+
+Running the test with following options:
+Number of threads: 32
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second: 40429.88
+
+General statistics:
+    total time:                          30.0011s
+    total number of events:              1212970
+
+Latency (ms):
+         min:                                    0.59
+         avg:                                    0.79
+         max:                                    4.35
+         95th percentile:                        1.14
+         sum:                               959891.79
+
+Threads fairness:
+    events (avg/stddev):           37905.3125/11535.97
+    execution time (avg/stddev):   29.9966/0.00
+CPU speed: 7-Zip, 32 threads, run 1 of 3
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:4096, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4465  5446  5475  5489  5490  5491  5494
+16T CPU Freq (MHz): 1419% 4324   1413% 4333  
+32T CPU Freq (MHz): 2904% 4248   2946% 4288  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     223336  2781   7814 217262  |    2668168  3140   7244 227486
+23:     199307  2794   7267 203070  |    2610197  3134   7204 225818
+24:     191263  2876   7151 205646  |    2534995  3127   7114 222438
+25:     185692  2896   7322 212016  |    2445304  3089   7042 217560
+22:     221259  2812   7654 215241  |    2670136  3146   7237 227654
+23:     205949  2887   7267 209838  |    2584275  3113   7183 223575
+24:     190459  2858   7165 204782  |    2545925  3135   7125 223397
+25:     184474  2881   7311 210626  |    2458882  3106   7044 218768
+22:     222214  2807   7702 216170  |    2665867  3157   7199 227290
+23:     204266  2881   7224 208123  |    2599323  3131   7182 224877
+24:     194165  2905   7187 208766  |    2546897  3147   7100 223482
+25:     186209  2927   7264 212607  |    2471474  3133   7019 219888
+22:     215944  2726   7705 210071  |    2649222  3139   7196 225871
+23:     203190  2858   7244 207027  |    2596146  3149   7132 224602
+24:     192406  2895   7145 206876  |    2541903  3151   7080 223044
+25:     187077  2917   7323 213597  |    2445705  3089   7044 217595
+22:     220687  2783   7714 214685  |    2634276  3125   7188 224596
+23:     202182  2818   7311 206000  |    2586824  3137   7134 223796
+24:     192983  2894   7169 207496  |    2542538  3157   7067 223100
+25:     184828  2895   7290 211030  |    2462386  3127   7006 219079
+22:     220660  2790   7693 214658  |    2651300  3155   7164 226048
+23:     201243  2821   7267 205043  |    2561742  3114   7118 221626
+24:     193907  2921   7136 208489  |    2540344  3154   7067 222907
+25:     186743  2942   7248 213216  |    2477098  3150   6997 220388
+22:     220106  2780   7702 214119  |    2653096  3156   7166 226201
+23:     203761  2874   7224 207609  |    2601645  3159   7126 225078
+24:     189493  2866   7110 203744  |    2536385  3150   7065 222560
+25:     184893  2899   7282 211104  |    2475649  3143   7007 220259
+22:     221896  2798   7714 215860  |    2635098  3134   7168 224666
+23:     201230  2820   7271 205030  |    2596918  3154   7123 224669
+24:     194790  2936   7135 209439  |    2537554  3147   7076 222662
+25:     183966  2886   7278 210045  |    2469913  3142   6994 219749
+22:     219159  2746   7764 213199  |    2649413  3151   7169 225887
+23:     204858  2874   7263 208726  |    2604184  3161   7128 225298
+24:     191626  2880   7154 206037  |    2531293  3140   7073 222113
+25:     184724  2893   7290 210911  |    2457234  3120   7007 218621
+22:     221353  2800   7690 215333  |    2652042  3154   7170 226111
+23:     201869  2832   7263 205681  |    2585117  3131   7143 223648
+24:     192576  2889   7167 207058  |    2541842  3152   7076 223038
+25:     180314  2810   7327 205876  |    2472314  3134   7020 219963
+----------------------------------  | ------------------------------
+Avr:    200176  2854   7355 209803  |    2562266  3138   7110 223135
+Tot:            2996   7233 216469
+CPU speed: sysbench, 1 threads, run 2 of 3
+sysbench 1.0.20 (using system LuaJIT 2.1.1795877850)
+
+Running the test with following options:
+Number of threads: 1
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second:  1736.87
+
+General statistics:
+    total time:                          30.0002s
+    total number of events:              52108
+
+Latency (ms):
+         min:                                    0.57
+         avg:                                    0.58
+         max:                                    1.28
+         95th percentile:                        0.58
+         sum:                                29997.14
+
+Threads fairness:
+    events (avg/stddev):           52108.0000/0.00
+    execution time (avg/stddev):   29.9971/0.00
+CPU speed: 7-Zip, 1 threads, run 2 of 3
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:4096, ASM
+
+ mt=1 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4797  5475  5486  5492  5487  5492  5494
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:    437 MB (LP),  # Benchmark threads:      1
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:      13386   100  13054  13022  |     121518   100  10396  10375
+23:      11392   101  11523  11608  |     121132   100  10522  10485
+24:       9241   100   9935   9937  |     120708    99  10660  10597
+25:       8126   100   9302   9278  |     119945   100  10665  10676
+22:      13666   100  13341  13295  |     121518   100  10396  10375
+23:      11238    99  11523  11451  |     121283   100  10458  10498
+24:       9285   100   9991   9984  |     120637   100  10589  10591
+25:       8122   100   9302   9273  |     119912   100  10665  10673
+22:      14066    99  13796  13684  |     121544   100  10396  10377
+23:      11511   102  11523  11728  |     121347   100  10522  10504
+24:       9311   100  10048  10012  |     120761   100  10589  10602
+25:       8132   100   9302   9286  |     119986    99  10744  10680
+22:      14221   100  13796  13835  |     121555   100  10396  10378
+23:      11331   100  11523  11546  |     121353   100  10522  10504
+24:       9295   100   9991   9994  |     120747    99  10660  10600
+25:       8137   100   9325   9292  |     120046   100  10665  10685
+22:      14048   100  13641  13666  |     121553   100  10396  10378
+23:      11538    99  11848  11756  |     120715   100  10458  10449
+24:       9237   100   9935   9933  |     120711   100  10589  10597
+25:       8140   100   9302   9295  |     119968    99  10744  10678
+22:      14252   100  13796  13865  |     121591   100  10396  10381
+23:      11433   100  11683  11649  |     121295   100  10522  10499
+24:       9286   100   9991   9985  |     120713   100  10589  10597
+25:       8122   100   9302   9274  |     119975   100  10665  10679
+22:      14075    99  13796  13692  |     121527   100  10396  10376
+23:      11465   100  11683  11682  |     121310   100  10522  10501
+24:       9302   101   9935  10002  |     120757    99  10660  10601
+25:       8140   100   9302   9294  |     119998    99  10744  10681
+22:      14262    99  13955  13874  |     121543   100  10333  10377
+23:      11323   100  11523  11537  |     121305   100  10522  10500
+24:       9277    99  10048   9976  |     120657   100  10589  10592
+25:       8130   100   9279   9283  |     119925   100  10665  10674
+22:      13988   100  13641  13608  |     121555   100  10396  10378
+23:      11356    99  11683  11571  |     121270   100  10522  10497
+24:       9256   100   9935   9952  |     120710   100  10589  10597
+25:       8134   100   9325   9287  |     119883   101  10588  10670
+22:      14000   100  13641  13620  |     121585   100  10396  10381
+23:      11074    99  11367  11284  |     121254   100  10522  10496
+24:       9273   100   9991   9971  |     120598   100  10589  10587
+25:       8086   100   9256   9233  |     119874   100  10665  10670
+----------------------------------  | ------------------------------
+Avr:     10691   100  11128  11113  |     120857   100  10548  10536
+Tot:             100  10838  10824
+CPU speed: sysbench, 32 threads, run 2 of 3
+sysbench 1.0.20 (using system LuaJIT 2.1.1795877850)
+
+Running the test with following options:
+Number of threads: 32
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second: 40416.79
+
+General statistics:
+    total time:                          30.0009s
+    total number of events:              1212571
+
+Latency (ms):
+         min:                                    0.57
+         avg:                                    0.79
+         max:                                  250.30
+         95th percentile:                        1.14
+         sum:                               959885.21
+
+Threads fairness:
+    events (avg/stddev):           37892.8438/11275.48
+    execution time (avg/stddev):   29.9964/0.00
+CPU speed: 7-Zip, 32 threads, run 2 of 3
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:4096, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4290  5453  5457  5489  5486  5493  5494
+16T CPU Freq (MHz): 1426% 4359   1430% 4402  
+32T CPU Freq (MHz): 2941% 4283   2931% 4284  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     218271  2740   7748 212335  |    2672797  3144   7248 227881
+23:     198653  2793   7248 202404  |    2616826  3146   7195 226392
+24:     192660  2898   7147 207148  |    2555127  3151   7116 224204
+25:     184227  2869   7330 210344  |    2485900  3138   7047 221172
+22:     221222  2784   7730 215205  |    2662525  3144   7220 227005
+23:     197967  2788   7236 201705  |    2580975  3100   7203 223290
+24:     192226  2871   7200 206682  |    2546083  3141   7113 223411
+25:     184713  2879   7326 210899  |    2484737  3142   7037 221068
+22:     224022  2826   7711 217929  |    2654645  3135   7220 226333
+23:     204935  2889   7228 208804  |    2618088  3151   7188 226501
+24:     194002  2920   7144 208591  |    2533619  3122   7121 222317
+25:     184650  2885   7308 210826  |    2484091  3145   7028 221011
+22:     222695  2785   7779 216638  |    2648373  3130   7214 225798
+23:     204843  2870   7271 208711  |    2565089  3094   7172 221916
+24:     191134  2856   7194 205508  |    2543376  3145   7095 223173
+25:     186163  2895   7343 212554  |    2473179  3128   7036 220040
+22:     223718  2816   7730 217633  |    2653861  3149   7184 226266
+23:     202315  2830   7283 206135  |    2588169  3127   7160 223912
+24:     192609  2887   7174 207094  |    2525184  3107   7132 221577
+25:     186165  2927   7261 212556  |    2456919  3106   7038 218593
+22:     220903  2779   7733 214895  |    2619595  3120   7158 223345
+23:     200905  2811   7283 204699  |    2599484  3150   7140 224891
+24:     190504  2889   7090 204830  |    2511540  3107   7093 220380
+25:     184209  2875   7316 210324  |    2441222  3095   7017 217196
+22:     222899  2794   7761 216837  |    2631606  3124   7182 224369
+23:     204978  2877   7259 208848  |    2594409  3142   7144 224452
+24:     190289  2845   7191 204600  |    2542802  3152   7079 223123
+25:     185972  2899   7323 212336  |    2476121  3147   7001 220302
+22:     220850  2781   7727 214843  |    2631495  3127   7176 224359
+23:     203376  2847   7279 207216  |    2587977  3142   7126 223896
+24:     192928  2891   7174 207437  |    2541443  3152   7075 223003
+25:     184972  2902   7278 211195  |    2481882  3150   7010 220814
+22:     219388  2761   7730 213421  |    2654935  3157   7170 226358
+23:     201995  2821   7295 205810  |    2589408  3140   7135 224020
+24:     188097  2818   7176 202242  |    2546181  3154   7083 223419
+25:     185646  2908   7289 211963  |    2466059  3130   7009 219406
+22:     217118  2725   7751 211212  |    2650757  3155   7164 226002
+23:     203273  2841   7291 207112  |    2607558  3164   7131 225590
+24:     189543  2849   7153 203797  |    2527700  3129   7087 221798
+25:     180540  2838   7262 206133  |    2482202  3150   7011 220843
+----------------------------------  | ------------------------------
+Avr:    199889  2844   7369 209486  |    2563348  3136   7119 223236
+Tot:            2990   7244 216361
+CPU speed: sysbench, 1 threads, run 3 of 3
+sysbench 1.0.20 (using system LuaJIT 2.1.1795877850)
+
+Running the test with following options:
+Number of threads: 1
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second:  1737.16
+
+General statistics:
+    total time:                          30.0004s
+    total number of events:              52117
+
+Latency (ms):
+         min:                                    0.57
+         avg:                                    0.58
+         max:                                    0.73
+         95th percentile:                        0.58
+         sum:                                29997.45
+
+Threads fairness:
+    events (avg/stddev):           52117.0000/0.00
+    execution time (avg/stddev):   29.9974/0.00
+CPU speed: 7-Zip, 1 threads, run 3 of 3
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:4096, ASM
+
+ mt=1 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  5421  5456  5475  5489  5493  5493  5494
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:    437 MB (LP),  # Benchmark threads:      1
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:      14218   100  13796  13832  |     121549   100  10396  10378
+23:      11390    99  11683  11606  |     121212   100  10458  10492
+24:       9279    99  10048   9977  |     120594   100  10589  10587
+25:       8117   100   9279   9269  |     119922   100  10665  10674
+22:      14194   100  13796  13808  |     121607   100  10396  10383
+23:      11466    99  11848  11683  |     121266   100  10522  10497
+24:       9294    99  10048   9994  |     120728   100  10589  10599
+25:       8113   100   9279   9264  |     119886   101  10588  10671
+22:      14050    99  13796  13668  |     121593   100  10396  10382
+23:      11362    99  11683  11577  |     121280   100  10522  10498
+24:       9236    99   9991   9931  |     120779   100  10589  10603
+25:       8105   100   9279   9254  |     119945   101  10588  10676
+22:      14127   100  13796  13743  |     121629   100  10396  10385
+23:      11457    99  11848  11673  |     121358   100  10522  10505
+24:       9270   100   9991   9968  |     120514   100  10589  10580
+25:       8061   100   9233   9204  |     119618   101  10588  10647
+22:      12734   100  12388  12388  |     121581   100  10396  10381
+23:      11261   100  11523  11474  |     120805    99  10522  10457
+24:       9203   100   9880   9895  |     120688   100  10589  10595
+25:       8086   100   9256   9233  |     119923   100  10665  10674
+22:      14054   100  13641  13672  |     121570   100  10396  10380
+23:      11317    99  11683  11531  |     120999   100  10458  10474
+24:       9267   100   9991   9965  |     120787   100  10589  10604
+25:       8121   100   9302   9273  |     120004   100  10665  10681
+22:      14003   100  13641  13623  |     121461   100  10396  10370
+23:      11364   100  11523  11579  |     121380   100  10522  10507
+24:       8728    99   9457   9385  |     120745    99  10660  10600
+25:       8140   100   9325   9294  |     119982   101  10588  10679
+22:      14145    99  13955  13760  |     121574   100  10333  10380
+23:      11488   100  11683  11706  |     121355   100  10522  10505
+24:       9315    99  10106  10016  |     120847   100  10589  10609
+25:       8146   100   9302   9301  |     120094    99  10744  10689
+22:      14080    99  13796  13698  |     121567   100  10396  10379
+23:      11587   100  11848  11807  |     121328   100  10522  10502
+24:       9293   100   9991   9992  |     120819    99  10660  10607
+25:       8131   100   9302   9284  |     120082   100  10665  10688
+22:      13687   100  13341  13315  |     121571   100  10396  10380
+23:      11371    99  11683  11586  |     121371   100  10522  10506
+24:       9339   100  10048  10042  |     120829   100  10660  10608
+25:       8151   100   9302   9307  |     119998   100  10665  10681
+----------------------------------  | ------------------------------
+Avr:     10669   100  11134  11089  |     120871   100  10538  10537
+Tot:             100  10836  10813
+CPU speed: sysbench, 32 threads, run 3 of 3
+sysbench 1.0.20 (using system LuaJIT 2.1.1795877850)
+
+Running the test with following options:
+Number of threads: 32
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second: 40440.03
+
+General statistics:
+    total time:                          30.0006s
+    total number of events:              1213259
+
+Latency (ms):
+         min:                                    0.59
+         avg:                                    0.79
+         max:                                    4.72
+         95th percentile:                        1.14
+         sum:                               959886.15
+
+Threads fairness:
+    events (avg/stddev):           37914.3438/11532.99
+    execution time (avg/stddev):   29.9964/0.00
+CPU speed: 7-Zip, 32 threads, run 3 of 3
+
+7-Zip 26.06 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-11-06
+ 64-bit locale=C.UTF-8 Threads:32 OPEN_MAX:4096, ASM
+
+ mt=32 d25
+Compiler:  ver:16.2.1 20260810 GCC 16.2.1 : AVX2
+Linux : 7.3.8-1-cachyos : #1 SMP PREEMPT_DYNAMIC Mon, 07 Dec 2026 10:17:12 +0000 : x86_64
+PageSize:4KB HPS:2MB THPS:2MB THP:always hwcap:2 hwcap2:2
+13th Gen Intel(R) Core(TM) i9-13900K
+(B0671)  (LP)
+
+1T CPU Freq (MHz):  4288  4486  5476  5489  5491  5488  5487
+16T CPU Freq (MHz): 1408% 4330   1414% 4334  
+32T CPU Freq (MHz): 2935% 4281   2937% 4287  
+
+RAM size:   96328 MB (LP),  # CPU hardware threads:  32
+RAM usage:   7119 MB (LP),  # Benchmark threads:     32
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:     221312  2787   7724 215293  |    2672740  3147   7242 227876
+23:     204559  2905   7174 208422  |    2594835  3114   7210 224489
+24:     192054  2864   7209 206497  |    2536282  3120   7133 222551
+25:     183321  2853   7336 209310  |    2480698  3129   7053 220709
+22:     222447  2804   7717 216397  |    2672602  3148   7239 227864
+23:     202357  2851   7232 206178  |    2612229  3144   7188 225994
+24:     189654  2835   7193 203917  |    2545731  3139   7116 223380
+25:     184942  2878   7337 211160  |    2479256  3130   7047 220580
+22:     221182  2754   7814 215166  |    2668362  3154   7214 227503
+23:     201826  2849   7217 205637  |    2617129  3160   7164 226418
+24:     192287  2886   7163 206747  |    2547945  3144   7112 223574
+25:     184883  2891   7302 211092  |    2459130  3107   7041 218790
+22:     220955  2781   7730 214945  |    2651606  3160   7155 226074
+23:     203908  2891   7186 207759  |    2596055  3131   7173 224595
+24:     191712  2867   7191 206129  |    2536284  3125   7122 222551
+25:     184234  2878   7309 210352  |    2473448  3132   7027 220064
+22:     218293  2752   7717 212356  |    2642407  3152   7148 225290
+23:     202282  2838   7263 206102  |    2603332  3154   7140 225224
+24:     192004  2894   7135 206443  |    2543420  3149   7086 223177
+25:     184341  2881   7305 210473  |    2448920  3100   7028 217881
+22:     222926  2823   7681 216863  |    2654080  3154   7175 226285
+23:     202506  2850   7240 206330  |    2582674  3127   7146 223437
+24:     192779  2900   7147 207276  |    2541152  3154   7070 222978
+25:     187693  2925   7326 214300  |    2459833  3118   7020 218852
+22:     221838  2776   7773 215804  |    2644134  3136   7189 225437
+23:     203188  2853   7256 207025  |    2599612  3156   7126 224902
+24:     192705  2884   7184 207197  |    2543510  3155   7075 223185
+25:     185645  2896   7320 211963  |    2478778  3151   7000 220538
+22:     213317  2680   7742 207516  |    2650306  3152   7169 225963
+23:     201115  2811   7291 204912  |    2576351  3124   7135 222890
+24:     191537  2873   7167 205941  |    2542428  3150   7082 223090
+25:     186655  2923   7290 213115  |    2463280  3123   7017 219159
+22:     219150  2744   7770 213189  |    2651611  3153   7170 226074
+23:     205145  2898   7213 209019  |    2593716  3141   7144 224392
+24:     191960  2872   7185 206396  |    2541337  3149   7082 222994
+25:     186088  2909   7305 212469  |    2449123  3107   7012 217899
+22:     220510  2785   7702 214513  |    2651680  3156   7163 226080
+23:     200507  2784   7339 204293  |    2568833  3117   7131 222240
+24:     188828  2831   7173 203028  |    2541318  3154   7070 222992
+25:     186610  2905   7334 213065  |    2475210  3144   7005 220220
+----------------------------------  | ------------------------------
+Avr:    199981  2847   7367 209615  |    2564784  3139   7115 223355
+Tot:            2993   7241 216485
+Starting the compile load on all 32 threads
+R   56   1024  48000   9.3us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  23.4us   8.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.1us  12.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  72.7us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.5us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.3us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.2us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.2us   8.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.0us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.1us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.1us  10.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.3us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.1us  12.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.8us   8.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.8us  12.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.6us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.1us  12.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.1us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.3us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  61.9us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.6us  11.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.3us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.6us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.1us  12.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.5us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.5us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.9us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.0us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.9us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.5us  12.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.1us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.9us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  68.7us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.7us  15.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.3us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.3us  11.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.1us  10.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.8us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  69.3us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.0us  15.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.2us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.2us  11.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.1us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.7us  13.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  43.9us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  14.3us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.6us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.4us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.4us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.5us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.5us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.6us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  68.9us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.6us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.6us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.6us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.2us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.2us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  61.0us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.4us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  78.1us   8.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.2us  11.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  61.9us   8.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.1us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.2us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.3us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.7us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  12.0us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.5us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.9us  12.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.3us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.6us  11.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.5us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.1us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.8us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.2us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.5us   8.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.8us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.7us  12.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.8us  10.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  13.1us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  17.9us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.4us  11.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.6us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  12.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.1us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.9us  12.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.0us   8.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.9us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  62.6us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.9us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.7us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.3us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.8us  10.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.4us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.8us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.4us  12.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.0us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.8us  13.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.3us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.1us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  62.1us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.6us  12.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.5us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.8us  11.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.0us  10.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.4us  11.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.6us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.8us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.7us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.2us  11.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.9us  10.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.3us  11.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.7us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.4us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.7us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.1us  12.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.0us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.3us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.7us   8.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.2us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  12.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.5us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.2us  13.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  69.0us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.3us  12.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.4us  12.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.7us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.7us   8.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.1us  12.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.0us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   8.7us  10.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.7us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  13.1us  12.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.4us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.3us  12.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  68.3us  10.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.8us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  62.0us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.5us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.8us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.7us  12.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.9us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.6us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.2us  10.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  11.8us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  68.9us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.0us  10.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.5us  10.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.8us  11.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.8us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.8us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.9us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.7us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.7us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.7us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.7us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.4us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.5us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   8.6us  12.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.5us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.3us  13.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.7us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.6us  12.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.8us   8.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.2us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.9us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.8us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.3us   8.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.8us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.6us   8.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.1us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  62.1us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.5us  12.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.1us  10.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.8us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  72.4us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  13.9us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.6us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.5us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  62.5us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  12.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.2us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.1us  13.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.7us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.4us  11.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.4us   8.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.8us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.9us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.4us   9.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.4us  12.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000   1.6ms  10.0us  0.07  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.2us  11.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.3us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.8us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.6us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.6us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  72.1us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.1us  11.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.6us   8.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.3us  12.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.6us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  11.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.8us   8.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.9us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.1us  10.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   9.2us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.8us  10.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.9us  12.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  68.1us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  14.5us  12.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  65.9us   8.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.3us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.1us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.3us  11.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.8us   8.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  12.2us  12.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  68.1us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.7us  12.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  68.8us   9.6us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  12.1us  12.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  18.3us  10.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.7us  11.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.6us   9.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.6us  12.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  64.1us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  59.2us   9.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.0us  11.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  66.0us   9.7us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.9us  11.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  67.2us   9.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000   8.4us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  63.6us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56   1024  48000  10.7us  11.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81   1024  48000  61.5us   9.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+Audio: buffer 1024, used 1024, dropouts 0, every core 99.9% busy: clean
+R   56    512  48000  10.4us  10.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  26.7us   9.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  10.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.1us   9.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  10.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.7us   9.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us   9.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  60.3us  10.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.6us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us   9.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.4us   6.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us   9.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.2us   8.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us  10.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.0us   7.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.7us  10.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.4us  10.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  13.0us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.3us   9.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  10.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.3us   9.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.9us  10.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.4us  10.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us   9.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.6us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.8us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.0us   8.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.6us  10.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.1us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.6us   9.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000 988.3us   7.8us  0.09  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   8.8us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  59.5us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.3us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  70.4us  11.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.9us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.2us   9.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.8us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.9us  10.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  40.6us   9.0us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.6us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  42.2us   8.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  10.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  41.8us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  41.4us   8.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  40.0us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  40.8us   9.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  10.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  40.8us  10.1us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.6us  10.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.7us   8.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.7us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  85.2us   8.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.9us   9.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  58.8us   7.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.8us  10.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.7us   8.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  67.2us   6.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.8us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  82.6us   9.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.7us   9.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.1us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.8us   9.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.1us   9.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  10.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  77.7us   9.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.0us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.0us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.2us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  67.1us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  10.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.5us   8.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.2us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.0us  10.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.1us   8.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.6us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.5us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.7us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.1us   9.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us   9.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.8us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us   9.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.8us   8.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.1us  11.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.5us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.9us  10.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.5us   8.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  10.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.5us  10.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.3us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.4us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.5us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.1us  10.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.1us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  60.6us  10.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  10.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.4us   8.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.6us  10.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.4us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.8us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  17.3us   7.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  12.3us   9.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  17.5us   8.5us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  10.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.8us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.5us   9.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.0us  10.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000   1.1ms  10.9us  0.10  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.3us  10.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.8us  11.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.2us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.9us   9.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.8us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  72.0us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.3us   8.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.2us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  60.6us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  70.9us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.6us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.6us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.6us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.7us   9.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.6us   9.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.0us  10.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  10.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.9us   6.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.3us  10.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  72.3us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  10.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  67.3us   8.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.7us  10.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.2us   8.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us  10.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  60.3us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us   9.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.0us   9.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.4us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.8us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  58.8us   9.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.6us  11.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.1us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.7us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  10.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.9us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.9us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.9us   8.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.2us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.9us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.8us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.6us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.6us  10.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.9us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.7us   8.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  59.8us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.4us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.8us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  10.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.4us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.9us   9.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.5us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.5us   9.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.5us  10.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.2us  10.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us  11.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.8us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.6us   9.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  60.8us   8.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.8us  10.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.6us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  13.2us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000 346.6us   6.8us  0.03  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.4us   9.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.7us  10.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.0us   9.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   8.2us   9.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  55.6us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   8.2us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.9us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.3us   9.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.4us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  11.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.7us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.4us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   8.6us  11.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.3us   9.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.4us  10.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  63.7us  10.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.6us  10.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.4us   8.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.7us  10.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  67.1us  11.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   8.6us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.8us   8.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.6us  10.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  71.4us   8.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.8us  11.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  62.6us   7.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.9us   9.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.7us   8.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.0us  10.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  67.4us   8.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.3us  10.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.0us   9.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.2us  11.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  66.5us  10.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000   9.7us  12.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.3us   9.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.0us  11.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  61.1us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  11.0us  10.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.4us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.1us  11.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  64.0us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    512  48000  10.6us  11.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    512  48000  65.4us   8.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+Audio: buffer 512, used 512, dropouts 0, every core 99.9% busy: clean
+R   56    256  48000   8.4us   8.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  25.1us   7.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.9us   9.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.1us   6.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.5us   9.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.5us   8.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  11.0us   8.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.0us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  11.7us   9.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000 856.5us   6.8us  0.16  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   9.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  61.7us   9.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us  10.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  63.5us  12.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.3us   8.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  53.5us   7.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.5us   8.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.1us   6.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.0us   8.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.0us   6.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.9us   8.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.6us   7.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.0us   9.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  62.3us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.0us   8.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.4us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.1us   9.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  58.1us   8.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   7.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.2us   8.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.5us   9.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  56.4us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.1us   9.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.6us   6.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.8us   8.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.2us   7.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.1us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.0us   6.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.3us   8.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  63.6us   6.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.7us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  58.6us   6.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.7us   9.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.5us   9.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  12.5us   8.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  16.9us   7.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  11.9us   8.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  18.0us   8.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.4us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  15.9us   7.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   8.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  58.8us   7.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   8.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  54.9us   6.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   9.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  37.2us   6.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.0us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  36.2us   7.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   8.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.1us   8.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.9us   9.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.6us  10.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.0us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  61.4us   6.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.8us  10.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.7us   7.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.0us   9.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  63.9us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  13.7us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  61.8us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   9.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  65.3us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.3us  10.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.9us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  11.0us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.3us   8.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.5us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  36.6us   9.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   8.8us   8.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  34.1us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.2us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  35.8us   7.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.2us   8.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  39.3us   7.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  37.1us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  11.2us   9.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  38.2us   8.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.7us   9.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  37.8us   6.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   9.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  37.0us   9.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.8us   9.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  38.6us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.5us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  34.6us   6.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.5us   8.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  36.5us   7.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   8.6us   8.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  36.4us   7.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.5us   9.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  33.5us   6.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   8.8us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  35.7us   7.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  35.5us   8.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.7us   9.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  38.9us  10.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  11.6us   8.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  41.1us   8.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.0us   8.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.8us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.6us   9.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  58.2us   7.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  11.4us   9.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  64.2us   8.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   8.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  66.2us   8.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.7us   9.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.7us   6.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   8.8us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.5us   8.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  58.6us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.4us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.7us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.7us   9.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.5us   7.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.4us   8.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  56.1us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.8us   9.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.1us   6.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.4us   8.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.9us   6.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.9us   7.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.8us   9.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.4us   9.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.9us   8.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.4us   8.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.4us   8.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.8us   7.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.3us   8.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  56.1us   6.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  55.5us   6.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.6us   8.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.5us   7.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   8.5us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.5us   7.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   8.8us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  54.9us   6.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.4us   8.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.7us   7.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.6us   9.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   8.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000   1.7ms   9.2us  0.32  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.1us   9.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.6us   6.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.4us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  76.9us   7.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.6us   9.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  54.0us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.0us   8.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  56.7us   7.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.0us   8.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  58.0us   6.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.6us   8.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  82.9us   9.6us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.9us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.1us   9.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.5us   8.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  55.1us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.0us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.5us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.1us   9.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.6us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.7us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  79.5us   6.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   9.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  80.9us   8.2us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.6us   9.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.8us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   8.7us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.3us   8.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   9.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  55.6us   8.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  11.2us   9.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  18.1us   7.8us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   8.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  17.2us   7.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.3us   9.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  64.1us   7.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.0us   8.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  60.5us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.0us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000 389.1us   7.4us  0.07  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.5us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.2us   6.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   8.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  71.4us   9.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.3us   8.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  58.9us   8.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.8us   9.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  62.4us   7.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.4us   8.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.6us   7.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.2us   9.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  35.7us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.2us   8.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  35.3us   6.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   8.5us   9.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  38.6us   7.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   7.8us   9.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  11.5us   7.9us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.1us   8.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.7us   9.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.7us   9.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  59.4us   9.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.1us   9.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  69.1us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.4us  10.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  64.4us   8.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.8us   9.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  58.9us   7.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.7us   9.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  65.0us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.1us   9.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.1us   7.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  11.8us  10.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  15.2us   8.4us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.9us   9.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.7us   9.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000  10.8us   9.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  58.1us  10.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.4us   8.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  57.3us   7.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    256  48000   9.2us   9.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    256  48000  36.4us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+Audio: buffer 256, used 256, dropouts 0, every core 100.0% busy: clean
+R   56    128  48000   5.9us   5.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  22.2us   7.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.9us   4.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  53.9us   3.9us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.3us   6.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.2us   4.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.7us   6.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.4us   4.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.8us   6.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  53.1us   6.2us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.2us   8.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  13.6us   5.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000  10.0us   5.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  12.5us   4.2us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.3us   5.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  40.7us   7.1us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.0us   5.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  33.3us   5.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.9us   6.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  44.2us   4.0us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   6.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  49.5us   5.3us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.9us   6.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  46.2us   4.5us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.0us   6.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  50.4us   5.7us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.9us   6.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  41.8us   4.5us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.0us   7.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  57.0us   5.7us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.5us   5.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  44.1us   6.1us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.2us   5.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  42.7us   4.8us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.4us   5.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  40.1us   4.9us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.2us   5.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  39.8us   4.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.7us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  44.9us   4.2us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   6.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  43.4us   3.9us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.6us   5.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  43.2us   3.7us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   6.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  41.0us   3.3us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.4us   7.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  49.6us   7.3us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.6us   6.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  46.0us   4.7us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.7us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  45.7us   4.4us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.9us   5.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  46.3us   4.4us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.9us   6.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  27.8us   4.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.3us   6.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  27.6us   4.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.1us   6.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  29.7us   5.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.9us   5.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  25.9us   4.9us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.5us   6.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.6us   6.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.8us   5.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  33.0us   6.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.9us   5.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  31.5us   5.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.1us   6.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  29.8us   4.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   5.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  29.3us   4.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.2us   5.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  27.7us   4.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.5us   4.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  25.8us   4.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.0us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  24.2us   4.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  25.0us   6.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.2us   6.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  24.3us   3.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   6.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  42.1us   4.5us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   6.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  40.9us   3.6us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.3us   5.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  25.1us   4.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.9us   6.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  43.0us   3.8us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   5.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  43.2us   3.7us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.3us   6.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  44.7us   4.5us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.4us   6.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  43.2us   6.0us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.3us   6.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  44.8us   5.5us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   5.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.5us   4.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.3us   6.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  30.7us   5.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.5us   6.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  29.2us   4.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.4us   6.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  28.0us   4.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.8us   6.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  28.3us   5.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.6us   5.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.8us   4.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.1us   6.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  28.7us   7.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000  10.8us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  37.8us   7.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.1us   6.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  30.2us   5.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.0us   5.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  28.1us   4.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.3us   7.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  28.9us   5.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.9us   5.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  27.5us   4.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.2us   6.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  28.3us   4.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.6us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.9us   4.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.2us   5.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  27.5us   5.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.1us   6.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  28.8us   5.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.4us   7.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  31.6us   5.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.6us   5.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000   1.6ms   6.0us  0.61  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.0us   5.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.1us   4.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.5us   5.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  30.3us   4.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.3us   6.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  31.3us   5.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.1us   4.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  25.8us   4.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.7us   5.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  27.8us   7.0us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.5us   7.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  29.7us   4.8us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.3us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.8us   4.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.7us   6.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  31.1us   4.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.6us   8.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  55.5us   5.4us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000  10.4us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  61.8us   7.2us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.1us   7.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  58.9us   6.1us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.1us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  42.0us   6.4us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.4us   7.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  43.2us   4.9us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.7us   5.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  42.5us   4.2us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.8us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  42.2us   4.4us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.2us   5.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  45.6us   4.7us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.9us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  40.9us   4.1us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.1us   6.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  51.4us   5.2us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.2us   7.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  56.2us   6.0us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.4us   6.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  29.7us   7.5us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.4us   5.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  30.5us   5.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.3us   8.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  38.5us   6.1us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.7us   6.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.7us   4.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.7us   4.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  25.6us   4.6us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.6us   5.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  25.0us   5.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.5us   6.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  26.8us   4.3us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.5us   5.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  27.3us   4.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.5us   7.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  50.2us   8.7us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.2us   6.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  12.9us   5.3us  0.00  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.6us   6.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  40.8us   4.0us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.3us   7.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  42.3us   4.3us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.2us   5.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  43.1us   4.0us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.9us   6.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  41.6us   4.3us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.0us   6.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  46.6us   5.1us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.8us   6.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  45.2us   4.9us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.1us   6.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  41.6us   7.0us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.1us   6.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  48.6us   5.4us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.6us   5.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  44.5us   4.1us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.1us   5.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  45.1us   4.7us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.4us   5.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  38.4us   3.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.5us   6.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  49.6us   5.9us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.4us   5.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  14.8us   5.7us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.0us   5.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  40.7us   4.8us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000  10.4us   8.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  60.4us   8.2us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.7us   6.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  47.4us   5.2us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000  10.6us   8.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  65.2us   6.6us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.0us   6.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  47.7us   4.8us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.5us   5.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  13.9us   5.2us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.6us   7.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  48.3us   4.5us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   8.8us   7.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  34.7us   5.4us  0.01  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   7.3us   5.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  42.7us   4.4us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   9.4us   7.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  55.7us   8.2us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+R   56    128  48000   6.9us   4.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81    128  48000  41.8us   4.3us  0.02  0.00    0    S16LE 2 48000  = kiln-measure
+Audio: buffer 128, used 128, dropouts 0, every core 100.0% busy: clean
+R   56     64  48000   5.3us   3.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  15.7us   3.6us  0.01  0.00   10    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.4us   3.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.2us   3.2us  0.02  0.00   14    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.6us   3.4us  0.02  0.00   14    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.0us   4.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.6us   2.8us  0.02  0.00   16    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   3.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.5us   3.1us  0.02  0.00   18    S16LE 2 48000  = kiln-measure
+R   56     64  48000   4.9us   3.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.3us   3.1us  0.02  0.00   22    S16LE 2 48000  = kiln-measure
+R   56     64  48000   4.9us   3.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  21.2us   2.9us  0.02  0.00   22    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   3.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.6us   3.3us  0.02  0.00   30    S16LE 2 48000  = kiln-measure
+R   56     64  48000   7.6us   6.1us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  24.8us   4.1us  0.02  0.00   30    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   3.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.9us   2.9us  0.02  0.00   30    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.4us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.6us   2.9us  0.02  0.00   32    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.4us   4.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.6us   2.8us  0.02  0.00   36    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   4.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  21.3us   3.0us  0.02  0.00   36    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.8us   4.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.7us   3.0us  0.01  0.00   40    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.6us   5.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  25.1us   6.0us  0.02  0.00   44    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.9us   5.1us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  21.0us   3.1us  0.02  0.00   46    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   3.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  18.9us   2.8us  0.01  0.00   54    S16LE 2 48000  = kiln-measure
+R   56     64  48000   4.3us   2.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  16.0us   3.0us  0.01  0.00   62    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.8us   4.8us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  26.0us   4.0us  0.02  0.00   68    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.4us   4.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.1us   2.9us  0.01  0.00   68    S16LE 2 48000  = kiln-measure
+R   56     64  48000   7.0us   4.2us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  10.6us   6.6us  0.01  0.00   70    S16LE 2 48000  = kiln-measure
+R   56     64  48000   7.0us   4.2us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  10.2us   3.2us  0.01  0.00   70    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.2us   4.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.3us   2.9us  0.02  0.00   70    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.5us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.5us   5.4us  0.02  0.00   72    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.4us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.9us   3.2us  0.02  0.00   74    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.8us   3.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.2us   3.5us  0.02  0.00   76    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.0us   4.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  30.3us   3.0us  0.02  0.00   78    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.2us   3.1us  0.02  0.00   78    S16LE 2 48000  = kiln-measure
+R   56     64  48000   7.2us   5.4us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  41.6us   3.7us  0.03  0.00   78    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.2us   4.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.1us   3.0us  0.02  0.00   82    S16LE 2 48000  = kiln-measure
+R   56     64  48000   7.5us   4.2us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  49.2us   3.5us  0.04  0.00   88    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   3.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  30.4us   2.9us  0.02  0.00   90    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.4us   3.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  43.7us   3.2us  0.03  0.00   94    S16LE 2 48000  = kiln-measure
+R   56     64  48000   3.5us   2.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  30.4us   2.4us  0.02  0.00  102    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  37.6us   2.8us  0.03  0.00  112    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   4.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.7us   3.1us  0.02  0.00  114    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.0us   4.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.0us   3.8us  0.02  0.00  118    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.5us   4.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.8us   3.3us  0.02  0.00  122    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  43.7us   3.4us  0.03  0.00  124    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   4.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  37.2us   2.7us  0.03  0.00  128    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.1us   3.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.0us   3.4us  0.02  0.00  128    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.6us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  10.0us   3.3us  0.01  0.00  135    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.1us   3.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  41.0us   3.2us  0.03  0.00  149    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.8us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  43.3us   3.4us  0.03  0.00  155    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.5us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000 297.4us   3.3us  0.22  0.00  159    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.0us   4.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  48.8us   3.9us  0.04  0.00  161    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.9us   4.8us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  35.1us   3.8us  0.03  0.00  161    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.5us   4.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  28.4us   2.6us  0.02  0.00  165    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.3us   4.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  45.7us   3.6us  0.03  0.00  179    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.5us   4.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.3us   3.6us  0.02  0.00  179    S16LE 2 48000  = kiln-measure
+R   56     64  48000   7.0us   4.0us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  10.9us   3.6us  0.01  0.00  181    S16LE 2 48000  = kiln-measure
+R   56     64  48000   7.5us   4.2us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000   9.6us   5.0us  0.01  0.00  185    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  41.0us   3.0us  0.03  0.00  185    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.8us   4.0us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  10.0us   3.5us  0.01  0.00  187    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.8us   3.9us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000   9.6us   3.4us  0.01  0.00  187    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.8us   4.1us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000   9.5us   3.2us  0.01  0.00  187    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.2us   4.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.4us   2.9us  0.02  0.00  187    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.3us   4.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.5us   2.9us  0.01  0.00  187    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.5us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  21.4us   3.2us  0.02  0.00  189    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   3.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.1us   3.0us  0.02  0.00  193    S16LE 2 48000  = kiln-measure
+R   56     64  48000   7.0us   5.1us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  24.3us   4.5us  0.02  0.00  197    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.7us   3.9us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.9us   3.0us  0.01  0.00  201    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.2us   4.5us  0.01  0.00  203    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.2us   3.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.4us   3.1us  0.02  0.00  207    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.3us   4.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.0us   3.1us  0.02  0.00  213    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.5us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.9us   3.3us  0.02  0.00  219    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.4us   4.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.8us   3.6us  0.02  0.00  225    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.0us   4.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  23.2us   4.1us  0.02  0.00  229    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.8us   4.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  21.4us   3.2us  0.02  0.00  233    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.7us   3.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.8us   3.1us  0.01  0.00  235    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.7us   4.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.3us   3.0us  0.02  0.00  243    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   3.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  21.1us   3.1us  0.02  0.00  249    S16LE 2 48000  = kiln-measure
+R   56     64  48000  10.1us   4.9us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000   9.8us   3.2us  0.01  0.00  251    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.3us   2.8us  0.02  0.00  253    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.4us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  21.6us   2.9us  0.02  0.00  259    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   4.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.5us   3.0us  0.02  0.00  265    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.2us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.5us   3.0us  0.01  0.00  265    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.5us   4.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.0us   3.0us  0.01  0.00  267    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   4.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  22.0us   3.4us  0.02  0.00  269    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.5us   4.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.1us   3.0us  0.02  0.00  269    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.5us  13.4us  0.00  0.01    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000    ---    4.5us  ---   0.00  272    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.2us   3.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.5us   3.0us  0.01  0.00  277    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.0us   4.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.8us   3.1us  0.01  0.00  281    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.2us   3.0us  0.02  0.00  283    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   4.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.8us   2.9us  0.01  0.00  293    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   3.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  20.5us   3.2us  0.02  0.00  295    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.0us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  19.9us   2.7us  0.01  0.00  297    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.7us   4.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  21.3us   3.1us  0.02  0.00  303    S16LE 2 48000  = kiln-measure
+R   56     64  48000   7.2us   6.2us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  29.0us   4.2us  0.02  0.00  309    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.1us   3.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  35.9us   2.9us  0.03  0.00  311    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.5us   4.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000   9.1us   5.6us  0.01  0.00  315    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.4us   4.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.5us   3.6us  0.02  0.00  319    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   4.5us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  33.0us   3.0us  0.02  0.00  323    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.0us   4.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.6us   3.1us  0.02  0.00  323    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.8us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.6us   3.8us  0.02  0.00  325    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.6us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.3us   4.8us  0.02  0.00  327    S16LE 2 48000  = kiln-measure
+R   56     64  48000   8.6us   6.5us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  47.1us   4.6us  0.04  0.00  327    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.4us   3.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.2us   3.5us  0.02  0.00  329    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.7us   4.2us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.6us   3.0us  0.02  0.00  329    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   4.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.3us   3.7us  0.02  0.00  337    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.3us   3.1us  0.02  0.00  341    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.7us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.9us   3.1us  0.02  0.00  343    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.1us   3.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  29.1us   2.9us  0.02  0.00  349    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.7us   3.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  30.9us   3.3us  0.02  0.00  349    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.7us   4.1us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.9us   5.5us  0.02  0.00  355    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.4us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.8us   3.4us  0.02  0.00  357    S16LE 2 48000  = kiln-measure
+R   56     64  48000   8.4us   4.6us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000   9.1us   3.0us  0.01  0.00  357    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   3.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.9us   3.2us  0.02  0.00  357    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   3.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.5us   3.0us  0.02  0.00  358    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.9us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  33.1us   3.8us  0.02  0.00  362    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.7us   3.7us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  30.0us   3.1us  0.02  0.00  364    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.3us   3.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.1us   3.0us  0.02  0.00  366    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.7us   4.6us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  39.0us   3.8us  0.03  0.00  368    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.6us   4.0us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.2us   2.9us  0.02  0.00  370    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.1us   4.6us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  30.3us   2.9us  0.02  0.00  374    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.4us   4.3us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.3us   3.1us  0.02  0.00  376    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.8us   3.9us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  31.6us   2.8us  0.02  0.00  376    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.9us   4.2us  0.01  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  35.0us   4.5us  0.03  0.00  380    S16LE 2 48000  = kiln-measure
+R   56     64  48000   5.8us   3.8us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  32.4us   2.9us  0.02  0.00  382    S16LE 2 48000  = kiln-measure
+R   56     64  48000   6.2us   4.4us  0.00  0.00    1    S24LE 2 48000 alsa_output.usb-Generic_USB_Audio-00.HiFi__SPDIF__sink
+R   81     64  48000  30.8us   3.0us  0.02  0.00  382    S16LE 2 48000  = kiln-measure
+Audio: buffer 64, used 64, dropouts 372, every core 99.8% busy: dropouts
+Responsiveness: 8 waiting tasks for 120 seconds
+
+Finished, 2026-12-16 09:46:52
