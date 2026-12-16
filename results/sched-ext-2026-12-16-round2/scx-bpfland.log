@@ -1,0 +1,195 @@
+01:17:15 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+01:17:15 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland
+01:17:15 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+01:17:15 [0m[34m[INFO] [0mscheduler flags: 0x137
+01:17:15 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+01:17:15 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+01:22:03 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+01:22:08 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+01:22:08 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -s 800
+01:22:08 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+01:22:08 [0m[34m[INFO] [0mscheduler flags: 0x137
+01:22:09 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+01:22:09 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+01:26:56 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+01:27:01 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+01:27:01 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -s 400
+01:27:01 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+01:27:01 [0m[34m[INFO] [0mscheduler flags: 0x137
+01:27:01 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+01:27:01 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+01:31:49 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+01:31:54 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+01:31:54 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -s 3200
+01:31:54 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+01:31:54 [0m[34m[INFO] [0mscheduler flags: 0x137
+01:31:54 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+01:31:54 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+01:36:43 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+01:36:48 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+01:36:48 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -g 50
+01:36:48 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+01:36:48 [0m[34m[INFO] [0mscheduler flags: 0x137
+01:36:48 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+01:36:48 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+01:41:35 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+01:46:31 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+01:46:31 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland --no-preempt
+01:46:31 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+01:46:31 [0m[34m[INFO] [0mscheduler flags: 0x137
+01:46:31 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+01:46:31 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+01:51:19 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+01:51:24 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+01:51:24 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -m turbo
+01:51:24 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+01:51:24 [0m[34m[INFO] [0mscheduler flags: 0x137
+01:51:24 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, turbo order
+01:51:24 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+01:56:12 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+01:56:17 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+01:56:17 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -m 0-15
+01:56:17 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+01:56:17 [0m[34m[INFO] [0mPrimary CPUs: 0-15 (no spillover)
+01:56:17 [0m[34m[INFO] [0mscheduler flags: 0x137
+01:56:17 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+01:56:17 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+02:01:46 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+02:21:19 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+02:21:19 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -s 800
+02:21:19 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+02:21:19 [0m[34m[INFO] [0mscheduler flags: 0x137
+02:21:19 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+02:21:19 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+02:26:08 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+02:26:13 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+02:26:13 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -s 400
+02:26:13 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+02:26:13 [0m[34m[INFO] [0mscheduler flags: 0x137
+02:26:13 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+02:26:13 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+02:31:01 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+02:31:06 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+02:31:06 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -s 3200
+02:31:06 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+02:31:06 [0m[34m[INFO] [0mscheduler flags: 0x137
+02:31:06 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+02:31:06 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+02:35:54 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+02:35:59 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+02:35:59 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -g 50
+02:35:59 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+02:35:59 [0m[34m[INFO] [0mscheduler flags: 0x137
+02:35:59 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+02:35:59 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+02:40:47 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+02:40:52 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+02:40:52 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland --no-preempt
+02:40:52 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+02:40:52 [0m[34m[INFO] [0mscheduler flags: 0x137
+02:40:52 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+02:40:52 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+02:45:39 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+02:50:35 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+02:50:35 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -m turbo
+02:50:35 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+02:50:35 [0m[34m[INFO] [0mscheduler flags: 0x137
+02:50:35 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, turbo order
+02:50:35 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+02:55:23 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+02:55:28 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+02:55:28 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -m 0-15
+02:55:28 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+02:55:28 [0m[34m[INFO] [0mPrimary CPUs: 0-15 (no spillover)
+02:55:28 [0m[34m[INFO] [0mscheduler flags: 0x137
+02:55:29 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+02:55:29 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+03:00:56 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+03:10:50 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+03:10:50 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland
+03:10:50 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:10:50 [0m[34m[INFO] [0mscheduler flags: 0x137
+03:10:50 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+03:10:50 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+03:15:38 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+03:25:25 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+03:25:25 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -s 400
+03:25:25 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:25:25 [0m[34m[INFO] [0mscheduler flags: 0x137
+03:25:25 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+03:25:25 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+03:30:13 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+03:30:18 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+03:30:18 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -s 3200
+03:30:18 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:30:18 [0m[34m[INFO] [0mscheduler flags: 0x137
+03:30:18 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+03:30:18 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+03:35:06 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+03:35:12 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+03:35:12 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -g 50
+03:35:12 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:35:12 [0m[34m[INFO] [0mscheduler flags: 0x137
+03:35:12 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+03:35:12 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+03:39:59 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+03:40:04 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+03:40:04 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland --no-preempt
+03:40:04 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:40:04 [0m[34m[INFO] [0mscheduler flags: 0x137
+03:40:04 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+03:40:04 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+03:44:51 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+03:44:56 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+03:44:56 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -m turbo
+03:44:56 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:44:56 [0m[34m[INFO] [0mscheduler flags: 0x137
+03:44:57 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, turbo order
+03:44:57 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+03:49:45 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+03:54:41 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+03:54:41 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -m 0-15
+03:54:41 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+03:54:41 [0m[34m[INFO] [0mPrimary CPUs: 0-15 (no spillover)
+03:54:41 [0m[34m[INFO] [0mscheduler flags: 0x137
+03:54:41 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+03:54:41 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+04:00:08 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+04:10:05 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+04:10:05 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland
+04:10:05 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+04:10:05 [0m[34m[INFO] [0mscheduler flags: 0x137
+04:10:06 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+04:10:06 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+04:14:54 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler
+04:14:59 [0m[34m[INFO] [0mscx_bpfland 1.1.5 x86_64-unknown-linux-gnu SMT on
+04:14:59 [0m[34m[INFO] [0mscheduler options: /usr/bin/scx_bpfland -s 800
+04:14:59 [0m[34m[INFO] [0mkernel features: arena_fetch_bitops=no prog_stream_fds=no
+04:14:59 [0m[34m[INFO] [0mscheduler flags: 0x137
+04:14:59 [0m[34m[INFO] [0mCPU ranking: by packing priority, 3 tiers, performance order
+04:14:59 [0m[34m[INFO] [0mscx_bpfland attached
+EXIT: unregistered from user space
+04:19:47 [0m[34m[INFO] [0mUnregister scx_bpfland scheduler

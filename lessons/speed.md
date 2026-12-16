@@ -29,6 +29,14 @@ Measuring speed on CachyOS, and what made a difference.
   - BORE's runs barely drifted (99% 59-63 us). One BORE run had a 104 ms worst wake-up.
   - Stock BORE's 99.9% (923 us) is far worse than the 62 us of 20 Nov, which was on Kiln's own kernel.
   - Nothing changed at boot. Round 2 (`round2.txt`) tunes bpfland and cake.
+- sched-ext round 2, 16 Dec 2026 (`results/sched-ext-2026-12-16-round2/`, plan `scripts/sched-plans/round2.txt`, 3 rounds, BORE 9 times, as round 1). Predicted: shorter slices help audio, `--no-preempt` hurts, P-cores only costs throughput. Medians under a compile load on all 32 threads (wake-up 99.9%, NVMe 99%, dropouts at 64 and 32 samples):
+  - BORE 945 us, 1056 us, 86 and 804. bpfland as it comes: 69 us, 246 us, 0 and 46. bpfland is still the best all-round; round 1's result holds.
+  - `-g 50`: 65 us, 244 us, 0 and 19 (12-50): a little better on audio, within the spread of 3 runs. `-m turbo`: same as default. `-s 800`, `-s 3200`: no better; `-s 400`: worse (731 us, 513 dropouts at 32). So the prediction on slices was wrong.
+  - `--no-preempt`: far worse everywhere (1.5 ms wake-ups, 29,000 dropouts at 32). `-m 0-15` (P-cores only): 7-Zip halved, no gain.
+  - cake and cake `--kernel-signals on`: still the best audio (0 and 4-6), but wake-up and NVMe tails like BORE's (582-721 us, 987 us).
+  - No stall this round. 7-Zip within 2% for all but P-cores.
+  - The disk changed under the test: after the first run, idle 4k reads fell from about 14,500 to 8,100 a second (67 to 121 us) and sequential from 2,450 to 1,700 MB/s, for every scheduler, BORE included; the same for the whole of round 1 stayed at 14,500. The P2 read 52-57 C afterwards. Cause not found; a fresh 2 GB file read at 10,800 a second right after. Comparisons inside round 2 stand (all runs but BORE's first were in the slower state); NVMe figures across rounds do not.
+  - Recommendation: if a sched-ext is wanted day to day, bpfland as it comes (or `-g 50`) through scx_loader; cake only for audio work. Nothing changed at boot; the owner decides.
 
 ## Old profiles on a new kernel (8 Dec 2026)
 
