@@ -1,0 +1,14 @@
+# Kiln: scx_loader's config, installed as /etc/scx_loader/config.toml.
+# The bpfland trial, from 16 Dec 2026 (owner's word; lessons/speed.md, rounds 1 and 2).
+# bpfland as it comes: no flags. `auto_mode = []` must stay: without it scx_loader adds `-m auto`, which was not
+# what was measured. Check with: ps -o args= -C scx_bpfland   (should show plain scx_bpfland)
+# The rescue LTS kernel does not start it (scx_loader.service.d/kiln-not-on-rescue.conf).
+# Off for now (BORE until the next boot): sudo scxctl stop
+# Off for good: sudo systemctl disable --now scx_loader, and sudo rm /etc/scx_loader/config.toml
+#   (the loader starts again whenever anything calls it, and then starts default_sched).
+# Emergency: Alt+SysRq+S ejects any sched-ext scheduler; the kernel goes back to BORE.
+default_sched = "scx_bpfland"
+default_mode = "Auto"
+
+[scheds.scx_bpfland]
+auto_mode = []

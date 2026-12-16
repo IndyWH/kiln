@@ -142,6 +142,12 @@ log_system() {
   {
     echo "=== System, $(date '+%F %T')"
     echo "OS: $OS  Kernel: $(uname -r)"
+    # Which scheduler runs (16 Dec 2026, the bpfland trial): a sched-ext one, or the kernel's own (BORE).
+    if [ "$(cat /sys/kernel/sched_ext/state 2>/dev/null)" = enabled ]; then
+      echo "Scheduler: sched-ext $(cat /sys/kernel/sched_ext/root/ops 2>/dev/null) ($(ps -o args= -C scx_bpfland,scx_cake,scx_lavd 2>/dev/null | head -1))"
+    else
+      echo "Scheduler: BORE (no sched-ext)"
+    fi
     grep -m1 'model name' /proc/cpuinfo
     echo "Threads: $CORES  Load average: $(cut -d' ' -f1-3 /proc/loadavg)"
     grep -m1 microcode /proc/cpuinfo
