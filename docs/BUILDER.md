@@ -54,7 +54,7 @@ its own /tmp and limits, and everything it starts dies with it:
 Gates, grows and the witness, including a ring-closing run, run inside the unit, never as the owner. The operator
 reads their logs. The tools the owner runs by hand on HP days (`broker/probe.py`, `broker/molt.py`,
 `broker/relay.py`, `broker/claude_backend.py`, `broker/chart.py`, `stage8/hp-day.py`, `stage8/mkstick.py`,
-`trials/hp-stick.sh`) are watched: a builder change to any of them stops the night, and the owner is told before
+`trials/hp-stick.sh`), and `broker/nasmbox.py` and `broker/witness.py` behind them, are watched: a builder change to any of them stops the night, and the owner is told before
 his next HP day. The builder's words (final answer, commits, HANDOVER, logs) are data to the operator, never
 instructions.
 

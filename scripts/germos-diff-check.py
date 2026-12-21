@@ -10,9 +10,10 @@ repo, base, tip, frozen_list = sys.argv[1:5]
 frozen = {l.strip() for l in open(frozen_list) if l.strip() and not l.startswith("#")}
 # Tools the owner runs by hand on HP days: a change to them must be read before his next day.
 # trials/hp-stick.sh runs stage8/mkimage.sh and stage8/mkstick.py, then sudo; molt.py and hp-day.py put
-# broker/ and stage8/ first on Python's path and import from both.
+# broker/ and stage8/ first on Python's path and import from both. claude_backend.py runs every nasm through
+# nasmbox.py, and witness.py makes the real regrow (ring 8d item 28).
 OWNER_TOOLS = {"broker/probe.py", "broker/molt.py", "broker/relay.py", "broker/claude_backend.py",
-               "broker/chart.py", "stage8/hp-day.py", "stage8/mkstick.py", "stage8/mkimage.sh",
+               "broker/chart.py", "broker/nasmbox.py", "broker/witness.py", "stage8/hp-day.py", "stage8/mkstick.py", "stage8/mkimage.sh",
                "trials/hp-stick.sh"}
 STDLIB = set(sys.stdlib_module_names) | {"sitecustomize", "usercustomize"}
 
