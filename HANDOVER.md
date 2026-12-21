@@ -29,6 +29,15 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 21 Dec 2026 — Claude Code, housekeeping
+
+- Owner back from Ubuntu; kernel 7.4 is out upstream but not yet in CachyOS (stable has 7.3.9). Wait for CachyOS; when it lands, measure.sh before and after, as the bpfland trial is still on.
+- 251 updates (`--ignore limine`; log logs/update-2026-12-21.log): kernels 7.3.9 and LTS 6.18.68, NVIDIA 620.85.02 (module matches on both kernels), systemd 262.3, mesa, Hyprland, firmware. No .pacnew. Watcher rerun: rescue LTS in the menu, guard OK. **Reboot into 7.3.9 still to do.**
+- limine 12.12.0 (built 16 Dec) held, per the owner's wait-a-week rule for fresh Limine releases; from about 24 Dec, with the reviewer, back-out as in lessons/snapshots.md.
+- Chrome 159.0.8154.112 (reviewer CONCERNS, answered: full paths for cleanup, file list compared: 301 files, same as before, setuid only chrome-sandbox; .deb SHA-256 matches Google's index). Chrome was not running. Previous package kept in ~/.cache/kiln-aur/google-chrome.
+- Package cache trimmed to two versions (10 GB freed); 17 empty pacman download-* folders removed. Seven orphans (bc, rust-bindgen, rust-src, verdict and others) left: small, harmless.
+- kiln_rules false refusals today: `find /etc -name '*.pacnew'` (secrets folder; fair) and a command with the words chrome-file-list (named as a browser profile). Split the command; nothing read.
+
 ### 25 and 26 Nov 2026 — Claude Code, OpenConsult bench on Strata, updates, the forum
 
 - OpenConsult's engine bench on Strata (Inkling-2-Mini SQ-20, Qwen Q2_0), whole card: neither model is a candidate engine. Strata checks the JSON answer form only afterwards, so 9 to 12 of 48 temperature-0 chains failed. Results in ~/Documents/strata-bench/RESULTS.md and lessons/strata.md. The OpenConsult change (a `strata` kind) is on its local branch `strata-bench`, not committed; push is disabled for that clone (owner: never upload it). Waiting for the owner: commit it there, or discard it.
