@@ -11,7 +11,7 @@ Source of truth: docs/DECISION-cachyos.md and docs/PHILOSOPHY.md. The machine's 
 ## The team
 
 - Wajira, the owner, decides what Kiln is for and what to run, and reports problems.
-- Claude Code runs the machine, on Opus 5.5 at high effort.
+- Claude Code runs the machine, on Opus 5.6 at high effort.
 - Cowork writes specs and reviews.
 
 ## Standing rules
