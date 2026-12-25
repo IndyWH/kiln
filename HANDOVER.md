@@ -32,6 +32,14 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 25 Dec 2026, 23:10 — Claude Code: item 21f merged, item 20c running (night)
+
+- The owner went to bed ("You can carry on overnight"); all other Claude windows closed. Both repos were pushed at 18:01 on the owner's word (germos 46cb5e2, kiln 2740d1f).
+- **GermOS item 21f MERGED as c396400** (hp-day.py f79ac55d...47cd; 50 evidence sums OK, every gate's own PASS line read). Review: CONCERNS, nothing blocks (drafts/8d-item21f-review.md): wrong words after a finding, "the stick is out" said from silence. Its points 1 to 6 are item 21g (prompts/8d-item-21g.md, ready); point 7 is for HP-8d.md.
+- **Running: item 20c** (started 23:06). Then item 22 (its freeze is the owner's word; not merged before the reviewer), then 21g. Both 21g and 22 come before item 25.
+- The pull-down's click filter: the owner says light presses work; the ignored list was still empty at 22:01, so not yet proved on the real mouse.
+- The owner's new project, Dexide (~/Projects/dexide, github.com/IndyWH/dexide): 0.2.0 on 25 Dec.
+
 ### 25 Dec 2026, 17:45 — Claude Code: the restart fix green, item 21f running, three small jobs
 
 - **GermOS ring 8d: the restart fix's final gates are GREEN** (fourth run, merged by the launcher as 6d281ae; the run touched HANDOVER only). Build 718f54c9...fcee; probes a and b FIXED on main under a stricter judge; 8a and 8b test 1, 8d tests 1 and 3 on the draft, 8c whole (119 min) all PASS. Evidence in ~/.local/state/kiln-builder/restartorder4-8d (538 sums OK). The two "rehearsal: FAIL r-live1" lines in t8c-applied.out are the test's own bad parts, the same as in earlier passing runs. 8d test 4 has never run whole (item 25).
