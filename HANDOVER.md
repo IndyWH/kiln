@@ -32,6 +32,15 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 25 Dec 2026, 17:45 — Claude Code: the restart fix green, item 21f running, three small jobs
+
+- **GermOS ring 8d: the restart fix's final gates are GREEN** (fourth run, merged by the launcher as 6d281ae; the run touched HANDOVER only). Build 718f54c9...fcee; probes a and b FIXED on main under a stricter judge; 8a and 8b test 1, 8d tests 1 and 3 on the draft, 8c whole (119 min) all PASS. Evidence in ~/.local/state/kiln-builder/restartorder4-8d (538 sums OK). The two "rehearsal: FAIL r-live1" lines in t8c-applied.out are the test's own bad parts, the same as in earlier passing runs. 8d test 4 has never run whole (item 25).
+- plan-8d.md deviation 28 (the owner's new ending: stick out, one more `germos restart`) committed as 46cb5e2; **item 21f (hp-day.py follows it, plus the two small fixes of 21e's review) started 17:43**, 6 h at most; it stops for review. Do not commit to GermOS main meanwhile. Not pushed: germos 5 commits, Kiln's since c342f76.
+- **FilmCraft 0.21.1 installed (owner asked)**: package `ai.storyteller.filmcraft`, the makers' own signed Arch package from github.com/storytold/filmcraft, not from a repo or the AUR, so CachyOS updates do not touch it; the sentry will list it as from outside. No install script; SHA-256 matches GitHub's digest and SHA256SUMS.txt; signature good (key 2B76 741B ... C3ED, published only beside the download). Alpha; open reports of a slow window on Linux with NVIDIA (#7052, #4474). Not started or tried by Claude. mpv stays the default player. The app has its own update check: update it here with `pacman -U`, not from inside. Remove: `sudo pacman -R ai.storyteller.filmcraft`.
+- **The pull-down ignores a second click within 0.4 s** (lessons/desktop.md). Tested on a stand-in; the owner's word on real use to come.
+- **To try after HP day (owner agreed): NVIDIA's NOCA** (github.com/NVIDIA/NOCA, v0.0.1), an AI agent that works a separate Ubuntu desktop in a VM. Only in its own sealed VM, never on the real desktop, never with patient data; first real job, testing OpenConsult with made-up patients. Needs Docker, Multipass and an install script: read it first, check the firewall and snapshots; the owner enters the API key; check whether Strata can serve it.
+- Seen today: with another Claude window active, the rules hook refuses even a read-only `curl` or a timer to that window's quiet time. As designed; the owner was asked to pause the other window.
+
 ### 21 Dec 2026 — Claude Code, housekeeping
 
 - Owner back from Ubuntu; kernel 7.4 is out upstream but not yet in CachyOS (stable has 7.3.9). Wait for CachyOS; when it lands, measure.sh before and after, as the bpfland trial is still on.

@@ -3,6 +3,22 @@
 # The first press opens Claude Code in ~/Projects/kiln, carrying on the last conversation.
 # Later presses hide and show it. A hidden window keeps running, so work carries on.
 # The window rules in ~/.config/hypr/config/kiln.lua put it on the hidden "sidekick" workspace.
+#
+# One press can arrive as two clicks (25 Dec 2026: a wheel button pressed lightly), which showed
+# the window and hid it again. A click within 0.4 s of the last accepted one is ignored, and
+# noted in kiln-sidekick.ignored. Times are since boot, in hundredths of a second.
+now=$(cut -d' ' -f1 /proc/uptime | tr -d .)
+run="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/kiln-sidekick"
+exec 9>"$run.lock"
+flock 9
+last=$(cat "$run.last" 2>/dev/null)
+if [ -n "$last" ] && [ $((now - last)) -lt 40 ]; then
+    echo "$(date '+%F %T') ignored a click $((now - last))0 ms after the last" >>"$run.ignored"
+    exit 0
+fi
+echo "$now" >"$run.last"
+exec 9>&-  # let go of the lock, or the window opened below would hold it
+
 if hyprctl -j clients | grep -q '"class": "kiln-sidekick"'; then
     # If the window was moved off its workspace (14 Nov 2026: a key sent it to the
     # scratchpad, and the button only flashed an empty pull-down), bring it back first.
