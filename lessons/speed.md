@@ -46,3 +46,4 @@ Measuring speed on CachyOS, and what made a difference.
   It was not booted. A point release is enough drift for Propeller. For a new kernel version, use the three-stage rebuild.
   Details: results/kernel-7.3.8-2026-12-08.
 - 9 Dec 2026, owner: Kiln's own kernel retired; the stock `linux-cachyos` is the default. Its only measured gain was the worst wake-up under full load (above); the cost was a three-restart rebuild for every CachyOS kernel and NVIDIA driver update. The cake scheduler (lessons/audio.md) works on stock.
+- Kernel 7.4.0-3 against 7.3.8, both with bpfland, 25 Dec 2026 (`results/kernel-7.4-2026-12-24/`): no difference that matters. CPU within 0.6%, audio clean at 128 in both, worst wake-up 1.62 against 2.23 ms (one run each). Set the sound output to S/PDIF for measure.sh and back afterwards; `systemd-inhibit --what=idle:sleep` keeps Noctalia's screen on for the whole 30 minutes.
