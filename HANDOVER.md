@@ -32,6 +32,13 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 26 Dec 2026, 08:00 — Claude Code: item 21g merged, item 22b running
+
+- **GermOS item 21g MERGED as 5088f75** (hp-day.py d92fb3ed...c23c; review drafts/8d-item21g-review.md, nothing blocks), then 38cb044 (HANDOVER). Its leftover points are item 21h (prompt not written yet), before item 25.
+- **Running: item 22b**, started about 08:00. It will stop at the launcher for a review: the HP's copy and flash scripts are on the watch list since 3912053 (scripts/germos-diff-check.py).
+- Asked of the owner this morning, no answer yet: the push (both repos), the Ubuntu version on the HP's live USB, a short rehearsal on the HP after 22b.
+- arch-audit still fails at 07:31 (Arch's server, 500).
+
 ### 26 Dec 2026, 03:10 — Claude Code: item 22 built and reviewed, not ready to freeze; item 21g running (night)
 
 - **GermOS item 22 (copy8d.py, hp-copy.sh) is e3f9869, gates green on fake roots.** The launcher merged it into local main by itself, before the review, because the files are on no watched list yet. Not pushed; serve nothing from it.
