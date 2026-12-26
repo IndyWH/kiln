@@ -39,7 +39,8 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 - The firewall rule and the file server were open 17:16 to about 17:34, closed and checked. The HP was 192.168.1.115.
 - **Two snags, for HP-8d.md:** (1) the one-line fetch with curly brackets brought two of the three files (the HP never asked for copy8d.py): give three separate lines. (2) `--closing` with a star stopped with "is not the opening copy's file"; with the card's window open and the full name it worked. The likely cause is that the card was not mounted yet: open the card in the file manager first, list its folder, then type the full name.
 - The HP's serial port is now cabled to mlrig through a USB adaptor, for HP day.
-- Next: the owner's word on freezing the two copy tools, then item 21h.
+- **hp-copy.sh and copy8d.py FROZEN by the owner's word** (evening): reviewer GO; the owner ran the table: 3531 payloads, 0 wrong. Both are in scripts/germos-frozen.txt. The 8d tests now run on draft `item22` (the old draft `item21t` holds its own older copies). Pushed both repos on the owner's word.
+- Next: item 21h (prompt 8d-item-21h.md), then item 23, started from the draft's hp-flash8d.sh.
 
 ### 26 Dec 2026, 11:46 — Claude Code: item 22c merged, item 22d running; Claude Desktop rebuilt
 

@@ -163,3 +163,5 @@ stage8/fixtures/disk-zapnb.asm
 stage8/fixtures/disk-zapnb.bin
 stage8/fixtures/disk-zapnote.asm
 stage8/fixtures/disk-zapnote.bin
+stage8/copy8d.py
+stage8/hp-copy.sh
