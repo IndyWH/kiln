@@ -32,6 +32,13 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 26 Dec 2026, 03:10 — Claude Code: item 22 built and reviewed, not ready to freeze; item 21g running (night)
+
+- **GermOS item 22 (copy8d.py, hp-copy.sh) is e3f9869, gates green on fake roots.** The launcher merged it into local main by itself, before the review, because the files are on no watched list yet. Not pushed; serve nothing from it.
+- **Review: CONCERNS** (drafts/8d-item22-review.md). No path to a write on the HP's disk found, but `--closing` can say PASSED for the wrong file, a failed copy keeps its good name, and Ubuntu 26.04's Rust `dd` is reported to fail direct reads. **Item 22b answers it (prompts/8d-item-22b.md), then a review of the diff, then the freeze goes to the owner.**
+- Running: item 21g (started about 02:35). Next: 22b. **Ask the owner: which Ubuntu version is on the HP's live USB?** Proposed to them: a short rehearsal of `--prepare` and `--opening` on the HP before the freeze.
+- arch-audit still fails at 02:32 (Arch's server, 500).
+
 ### 26 Dec 2026, 00:10 — Claude Code: item 20c merged, item 22 running (night)
 
 - **GermOS item 20c MERGED as 64b2604** (witness.py 19b70e0d...a361; review drafts/8d-item20c-review.md, nothing blocks), then 7bd7d71 (HANDOVER: item 28's steps by hand). Not pushed: germos 3 commits, kiln 2.
