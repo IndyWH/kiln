@@ -32,6 +32,12 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 26 Dec 2026, 12:00 — Claude Code: item 22c merged, item 22d running; Claude Desktop rebuilt
+
+- **GermOS item 22c MERGED as 983fee4** (hp-copy.sh 7fedd8bd...d228, copy8d.py 7e4f977b...5a6a), then b642aff (HANDOVER with the owner's decision). I read its diff; the reviewer reads it with 22d. **Running: item 22d**, the locked-card check, the last run on hp-copy.sh before the freeze; started about 11:55.
+- The practice's sheet and serving commands: drafts/hp-practice.md, a draft; the reviewer reads it with 22d's diff. The real card answers blkid as the script expects (exFAT "Spare", type Microsoft basic data).
+- claude-desktop 19.56994.1-1 to -2 (CachyOS's rebuild of the same version; the package alone, by its signed URL, so no partial database refresh). Chrome and Claude Code were already the newest. 14 updates wait, among them kernel 7.4.0-5 and Limine.
+
 ### 26 Dec 2026, 10:20 — Claude Code: item 22b merged, item 22c running
 
 - **GermOS item 22b MERGED as 2f8d5a1** (hp-copy.sh ca17398f...5994, copy8d.py 0cb80c4a...0330), then fe58fcf (HANDOVER). **Still not frozen.** Review: CONCERNS (drafts/8d-item22b-review.md): no way to a write on the HP's disk; five fixes. The main one: the opening copy must stop when older notes lie behind a damaged one, because GermOS would write over them.
