@@ -14,7 +14,9 @@ frozen = {l.strip() for l in open(frozen_list) if l.strip() and not l.startswith
 # nasmbox.py, and witness.py makes the real regrow (ring 8d item 28).
 OWNER_TOOLS = {"broker/probe.py", "broker/molt.py", "broker/relay.py", "broker/claude_backend.py",
                "broker/chart.py", "broker/nasmbox.py", "broker/witness.py", "stage8/hp-day.py", "stage8/mkstick.py", "stage8/mkimage.sh",
-               "trials/hp-stick.sh"}
+               "trials/hp-stick.sh",
+               # Ring 8d: run by the owner as root on the HP, or judging its copy (items 22 to 24).
+               "stage8/copy8d.py", "stage8/hp-copy.sh", "stage8/hp-flash8d.sh", "stage8/dup8d.py"}
 STDLIB = set(sys.stdlib_module_names) | {"sitecustomize", "usercustomize"}
 
 def git(*args):
