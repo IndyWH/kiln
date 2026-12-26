@@ -40,7 +40,13 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 - **Two snags, for HP-8d.md:** (1) the one-line fetch with curly brackets brought two of the three files (the HP never asked for copy8d.py): give three separate lines. (2) `--closing` with a star stopped with "is not the opening copy's file"; with the card's window open and the full name it worked. The likely cause is that the card was not mounted yet: open the card in the file manager first, list its folder, then type the full name.
 - The HP's serial port is now cabled to mlrig through a USB adaptor, for HP day.
 - **hp-copy.sh and copy8d.py FROZEN by the owner's word** (evening): reviewer GO; the owner ran the table: 3531 payloads, 0 wrong. Both are in scripts/germos-frozen.txt. The 8d tests now run on draft `item22` (the old draft `item21t` holds its own older copies). Pushed both repos on the owner's word.
-- Next: item 21h (prompt 8d-item-21h.md), then item 23, started from the draft's hp-flash8d.sh.
+- Item 21h STARTED about 18:25 (prompt 8d-item-21h.md, tests on draft item22). Next: item 23, started from the draft's hp-flash8d.sh.
+- **OWNER'S WISH, evening: the bare minimum on HP day: no long commands, file names or codes to type or compare.** The design, for items 23 and 25 (not built yet; not in GermOS's HANDOVER because a run is on, add it at the next merge):
+  1. A small starter script, served from mlrig under a one- or two-letter name: on the live Ubuntu the owner types two short lines (fetch it, run it). It fetches the rest, checks the sums, finds the card and the opening copy by itself, waits for the card to be mounted, says one step at a time, and runs the frozen hp-copy.sh and the flash script unchanged. It adds no wall and removes none, never answers the y before an erase, and stops at any stop.
+  2. The same starter does both live sessions (opening and flash; closing), and knows which by asking one plain question or by what is on the card.
+  3. No code compared by eye: the owner sends a photo, I read it. HP-8d.md must say how the served files are then trusted (the starter's own sum shown in the photo).
+  4. On mlrig: one paste block for each step. hp-day.py's words (`pulled`, `next`, `finish`, `take`) stay, since each guards a step. The 20 notes can be any letters.
+  5. HP-8d.md starts with one page of steps in large, plain words; everything else goes behind it. Reviewed, and practised once on the HP before the day.
 
 ### 26 Dec 2026, 11:46 — Claude Code: item 22c merged, item 22d running; Claude Desktop rebuilt
 
