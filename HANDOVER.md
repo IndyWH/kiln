@@ -32,6 +32,14 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 26 Dec 2026, 23:50 — Claude Code: the night's plan
+
+- **Item 21h MERGED as d69e85c** (hp-day.py a12b3e4f...4d40; I read the whole diff; 781 sums OK, every gate's PASS line). Its real find: a molt word typed on the HP in the last 3 s could make a false "done"; now a stop. The owner's two ideas are in GermOS's HANDOVER.
+- **Item 23 (hp-flash8d.sh) STARTED 23:50**, prompt 8d-item-23.md. After it: the reviewer, a fix run if needed, then the owner's word for the freeze.
+- **The owner boots to Ubuntu in the morning: everything finished and saved by 09:00**, no long job started that would cross it; the owner asks before the restart.
+- **The serial login trial in a VM waits for the owner's yes to a download:** no Ubuntu image is on Kiln's own disk (the Ventoy drive is unplugged). ubuntu-26.04.1-desktop-amd64.iso from releases.ubuntu.com, 6.5 GB, SHA-256 601e30fb...da1f.
+- Not pushed: GermOS 2 commits, Kiln 4.
+
 ### 26 Dec 2026, 17:56 — Claude Code: the practice on the HP PASSED
 
 - **Item 22d MERGED as fa1ec38** (hp-copy.sh 565732e8...01a9, copy8d.py unchanged 7e4f977b...5a6a): 356 checks, every gate's PASS line seen; I read the lines changed since the review. The reviewer's three points are answered.
