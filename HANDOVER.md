@@ -37,7 +37,8 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 - **GermOS item 22b MERGED as 2f8d5a1** (hp-copy.sh ca17398f...5994, copy8d.py 0cb80c4a...0330), then fe58fcf (HANDOVER). **Still not frozen.** Review: CONCERNS (drafts/8d-item22b-review.md): no way to a write on the HP's disk; five fixes. The main one: the opening copy must stop when older notes lie behind a damaged one, because GermOS would write over them.
 - **Running: item 22c** (prompts/8d-item-22c.md), started about 10:20. Then a review of its diff, then the freeze goes to the owner. After it: item 21h (prompts/8d-item-21h.md, ready).
 - The live USB's Ubuntu version matters less now: by Ubuntu's own lists, 25.10, 26.04 and 26.10 all carry GNU's copy tool as `gnudd`. Still worth knowing for HP-8d.md.
-- The rehearsal on the HP, six steps: in drafts/8d-item22b-review.md.
+- The rehearsal on the HP, six steps: in drafts/8d-item22b-review.md. **Owner, 26 Dec morning: "I am happy to do a short practice on the HP once the fixes are in."** Do it after 22c's review and before the freeze. Still to prepare: how the files reach the HP (plan-8d.md, "Files for the live session").
+- **Pushed 26 Dec, owner's word "Yes push."**: kiln 740d9a5, germos fe58fcf, scanned first, nothing private.
 
 ### 26 Dec 2026, 08:00 — Claude Code: item 21g merged, item 22b running
 
