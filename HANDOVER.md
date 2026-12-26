@@ -32,6 +32,13 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 26 Dec 2026, 00:10 — Claude Code: item 20c merged, item 22 running (night)
+
+- **GermOS item 20c MERGED as 64b2604** (witness.py 19b70e0d...a361; review drafts/8d-item20c-review.md, nothing blocks), then 7bd7d71 (HANDOVER: item 28's steps by hand). Not pushed: germos 3 commits, kiln 2.
+- Its builder stopped at a refusal of Kiln's rules (`cd` followed by `..`). **A stopped builder's uncommitted work is wiped by the next start** (builder-run.sh:60, `git reset --hard`): save `git diff HEAD` first, put it in the item's folder under stage8/out/ (ignored, so it survives), and resume the session with the SESSION argument.
+- **Running: item 22** (copy8d.py, hp-copy.sh; started 00:06). It is not merged before the reviewer; its freeze is the owner's word. Then item 21g.
+- Sentry 25 Dec 23:51: arch-audit could not run, security.archlinux.org answered 500 (their server). The new outgoing qemu is Claude Desktop's Cowork VM; gh is the owner's Dexide. FilmCraft, Dexide and kiln-sidekick explained.
+
 ### 25 Dec 2026, 23:10 — Claude Code: item 21f merged, item 20c running (night)
 
 - The owner went to bed ("You can carry on overnight"); all other Claude windows closed. Both repos were pushed at 18:01 on the owner's word (germos 46cb5e2, kiln 2740d1f).
