@@ -38,6 +38,8 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 - **Running: item 22c** (prompts/8d-item-22c.md), started about 10:20. Then a review of its diff, then the freeze goes to the owner. After it: item 21h (prompts/8d-item-21h.md, ready).
 - The live USB's Ubuntu version matters less now: by Ubuntu's own lists, 25.10, 26.04 and 26.10 all carry GNU's copy tool as `gnudd`. Still worth knowing for HP-8d.md.
 - The rehearsal on the HP, six steps: in drafts/8d-item22b-review.md. **Owner, 26 Dec morning: "I am happy to do a short practice on the HP once the fixes are in."** Do it after 22c's review and before the freeze. Still to prepare: how the files reach the HP (plan-8d.md, "Files for the live session").
+- **HP day needs three sticks: live USB, GermOS, copy.** The owner has all three (found a spare, 26 Dec) and says "All three can be erased if you wish." In the practice only the spare is erased (by `--prepare`, after the owner's y); the live USB is never erased; the old GermOS stick is shown to `--prepare` to be refused, and is rewritten on HP day. HP-8d.md must list the three. The spare's size and layout are not seen yet (asked the owner to plug it in here, alone; the guard keeps it read-only).
+- The practice's network: the HP is on the home switch, not on a cable to mlrig. The plan serves from 10.0.2.4 (stage8/HP-8b.md:36-44 has the last day's commands); eno2 has only 192.168.1.107 now. The sheet, the serving commands and the firewall lines go to the reviewer before use.
 - **Pushed 26 Dec, owner's word "Yes push."**: kiln 740d9a5, germos fe58fcf, scanned first, nothing private.
 
 ### 26 Dec 2026, 08:00 — Claude Code: item 21g merged, item 22b running
