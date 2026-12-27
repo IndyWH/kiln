@@ -32,6 +32,14 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 27 Dec 2026, 03:30 — Claude Code: the stick-writing tool merged, the duplicate check running
+
+- **Item 23 MERGED (cde61c2, then 23b as 28bd140): stage8/hp-flash8d.sh 03650db7...8561.** One fault, found by both readers: with no disc in it, the HP's DVD drive shows a size of 2097151 sectors, not 0, and the look for the copy card stopped on it, every run, with advice that could not help. One line fixes it; probe 150 checks, checkhp8d 134, 8d 1 and 3, 8c 1, 8b 1, 8a PASS; I read the diff, no second review (the reviewer said so). NOT frozen: the owner's word, best in one table run together with dup8d.py.
+- The reviewer's notes for HP-8d.md: wait about 10 seconds after plugging the stick in; if only the power-off fails after "it matches the image", the stick is good; an unreadable GermOS stick gets the "unplug every USB disk" words, the answer is another stick. hp-flash8d.sh has never run on a real Ubuntu 26.04.
+- **Item 24 (dup8d.py) STARTED 03:18**, prompt 8d-item-24.md, told to finish by 08:00. The draft passed when both seeds failed alike; the prompt forbids it, and asks for the notes to be compared after each boot.
+- **The helper's first design:** drafts/hp-helper-design.md. A VM with a file as the HP's disk would run both real scripts whole on the real Ubuntu, worth doing in any case. Needs the owner's yes to the download.
+- The sentry's note on ~/.local/bin/sixide: the owner's own new project (~/Projects/sixide).
+
 ### 26 Dec 2026, 23:50 — Claude Code: the night's plan
 
 - **Item 21h MERGED as d69e85c** (hp-day.py a12b3e4f...4d40; I read the whole diff; 781 sums OK, every gate's PASS line). Its real find: a molt word typed on the HP in the last 3 s could make a false "done"; now a stop. The owner's two ideas are in GermOS's HANDOVER.
