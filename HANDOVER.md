@@ -32,6 +32,13 @@ Copied from `stage1-guards` on 13 Nov 2026, to be checked on CachyOS before use:
 
 ## Log
 
+### 27 Dec 2026, 05:30 — Claude Code: the duplicate check merged; every HP-day tool is written
+
+- **Item 24 MERGED (e8ecf98): stage8/dup8d.py f7d39a0b...acc8a.** Reviewer GO, nothing to fix; I read it whole; probe 412 checks, 8d 1 and 3 with no draft, checkhp8d, 8c 1, 8b 1, 8a PASS. About 17 s for a copy of the HP's real size. It stays watched, not frozen (frozen test 4 needs it writable).
+- **Item 24b STARTED 05:28**, told to finish by 08:00: proves a one-line opening of the frozen checkmolt8d.py (after item 26 its "seed 3" stick would hold seed 4) in a throwaway copy, looks for anything else seed 4's line turns red, and corrects the paperwork.
+- **For the owner in the morning:** (1) push both repos; (2) freeze hp-flash8d.sh (one table run); (3) the opening of checkmolt8d.py, if 24b proves it; (4) the Ubuntu download, 6.5 GB, for the VM trial of the serial line and of both real scripts.
+- **Still not known:** whether the HP's own backup partition header is valid. The 26 December copy on the card can answer it. dup8d.py can be tried on that copy too, before the day.
+
 ### 27 Dec 2026, 03:30 — Claude Code: the stick-writing tool merged, the duplicate check running
 
 - **Item 23 MERGED (cde61c2, then 23b as 28bd140): stage8/hp-flash8d.sh 03650db7...8561.** One fault, found by both readers: with no disc in it, the HP's DVD drive shows a size of 2097151 sectors, not 0, and the look for the copy card stopped on it, every run, with advice that could not help. One line fixes it; probe 150 checks, checkhp8d 134, 8d 1 and 3, 8c 1, 8b 1, 8a PASS; I read the diff, no second review (the reviewer said so). NOT frozen: the owner's word, best in one table run together with dup8d.py.
