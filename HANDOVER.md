@@ -9,7 +9,8 @@ reviewer read stage8/HP-8d.md: CONCERNS, all points checked and corrected by the
 page's first form: ~/.local/state/kiln-builder/item25-8d/). **Next: the owner's short practice of the helper on the HP** (it needs
 the login in the group `uucp` and a restart; it also tries opening the COPY card on mlrig from the file manager under the disk
 guard, which is not proven), **then item 26.** The trial's virtual machines stay in the builder's stage8/out/vmtrial25a until the
-practice is done, then they can go. Waiting for the owner: the push of both repos, the group, a day for the practice, bpfland.
+practice is done, then they can go. **The owner's answers, 28 Dec morning:** push both; the login is in `uucp` since then (it counts from the next login or restart);
+the practice is on 28 Dec in the evening; **bpfland stays on for good** (the trial since 16 Dec gave no trouble).
 
 000000. 28 Dec 2026, night. **Next for GermOS: item 25 (stage8/HP-8d.md and the whole gate, about 3 hours; STARTED 28 Dec 05:28, label 8d-item-25, told to stop at 08:40), then the practice of the helper on the HP, then item 26 (seed 4's line and the release folder).** The draft of HP-8d.md is ~/.local/state/kiln-builder/drafts/HP-8d.md, the prompt prompts/8d-item-25.md. The owner's four questions are in the log entry of 28 Dec. Kernel 7.4.0-6 checked after the restart and measured: all well. Limine 12.12.0 still HELD (`--ignore limine`).
 
