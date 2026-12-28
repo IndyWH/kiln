@@ -4,6 +4,15 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+00000000. 28 Dec 2026, 23:00. **The practice of the helper on the real HP PASSED** (opening copy, write of the GERMOS stick, closing check:
+1217 notes, 2 entries, compare SAME). Also shown: the HP's GermOS area is byte for byte as on 26 Dec; its backup disk table is valid; dup8d.py
+PASS on tonight's copy with seed 3 and the coming seed 4's build; the COPY card opens on mlrig from the file manager, read-only under the disk
+guard. Found: on the real 9600-baud line the last words are lost at the log-out and at the shut-down (two false stops, and `passed` not
+written); two long pastes that differ in one word were mixed up; the card's slider slipped to LOCK twice, tape over it holds. **Item 25b
+(prompts/8d-item-25b.md) fixes these, STARTED 28 Dec 22:55, told to end by 02:00; then the new pastes go into HP-8d.md (Part 1 also to be
+given one step per message), then item 26.** Practice record: germos stage8/out/hp8d-day-practice-1228/ (owner's copy, not in git); the served
+folder: ~/.local/state/kiln-builder/practice-1228/serve. Firewall rule and server closed and read back.
+
 0000000. 28 Dec 2026, 09:00. **GermOS item 25 DONE and merged (germos bc1578f, 0833cef): ring 8d's whole gate green, 08:36.** The
 reviewer read stage8/HP-8d.md: CONCERNS, all points checked and corrected by the orchestrator in the page itself (evidence and the
 page's first form: ~/.local/state/kiln-builder/item25-8d/). **Next: the owner's short practice of the helper on the HP** (it needs
