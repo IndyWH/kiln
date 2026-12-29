@@ -4,6 +4,14 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+00000000000. 29 Dec 2026, 20:25. **Project windows are in (docs/PROJECTS.md): `project NAME` opens Claude Code walled in to one project, any
+number side by side, helpers may write there (owner's yes).** The owner installed it; `project tenorite --check` says OK; Tenorite works in its
+own window since 20:20. Two reviews; what they found and is still open: git run by the Kiln window in a project's folder is refused in words
+only (docs/PROJECTS.md, Pushing); whether the processor shares and Nice=10 count under bpfland is not measured; a settings file in a project can
+switch the claude.ai connectors back on. A push hidden in a longer command is now refused. **HP day, sitting 1, started 20:22:** file server on
+192.168.1.107:8088 and the screen kept on, both from the Kiln window; firewall rules and 10.0.2.4 on eno2 still to come, all to be taken back.
+Not pushed: 1 commit and this one.
+
 0000000000. 29 Dec 2026, 04:20. **GermOS item 26 DONE and merged (germos 0b656de): the whole gate green on d04df6b with seed 4 on record,
 04:10.** The first start at 01:06 was refused by the rules hook over a relative output path; full paths passed. Every FAIL word in the logs is a
 planted fault. Evidence: ~/.local/state/kiln-builder/item26-final and item25a-final. The owner's copy holds the release folder and seed 4's
