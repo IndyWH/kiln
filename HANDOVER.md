@@ -4,6 +4,15 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+000000000. 29 Dec 2026, 01:10. **Items 25b, 25c (the helper after the practice and its review) and 26a (seed 4's line, release folder complete)
+MERGED; the whole gate with seed 4 on record (item 26b, prompts/8d-item-26b.md) STARTED 01:07, about 3 h 10 min.** The helper (ebe56b9f)
+held in 18 rounds on the real Ubuntu (vmtrial/FINDINGS.md, sets 6 and 7). The day's four pastes: `bash ~/Projects/germos/stage8/day/copy`,
+`first`, `seven`, `check`. Next after the gate: the owner's copy filled by HP-8d.md Part 2, then sitting 1, on the owner's day. Then items 27
+and 28 (real model calls, owner's word). **For the owner's hand, some day:** the disk guard's status says NOT SAFE while a card reader with
+empty slots is plugged in: a slot of size 0 cannot be set read-only (seen 28 Dec 22:30; the card itself was locked, all disks locked). Not a
+danger; the status could call such a slot empty. To look at with it: that a card put later into a slot of a reader already plugged in gets
+its lock (the udev rule acts on `change`, not tried). 24 updates wait for the end of the gate (limine stays held).
+
 00000000. 28 Dec 2026, 23:00. **The practice of the helper on the real HP PASSED** (opening copy, write of the GERMOS stick, closing check:
 1217 notes, 2 entries, compare SAME). Also shown: the HP's GermOS area is byte for byte as on 26 Dec; its backup disk table is valid; dup8d.py
 PASS on tonight's copy with seed 3 and the coming seed 4's build; the COPY card opens on mlrig from the file manager, read-only under the disk
