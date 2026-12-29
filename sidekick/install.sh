@@ -23,6 +23,10 @@ echo "2. Hook, undo and restore commands"
 install -m 755 "$HERE/kiln_rules.py" "$GUARD/kiln_rules.py"
 install -m 755 "$HERE/undo" /usr/local/bin/undo
 install -m 755 "$HERE/restore" /usr/local/bin/restore
+install -m 755 "$HERE/project" /usr/local/bin/project  # walled project windows: docs/PROJECTS.md
+install -m 644 "$REPO/config/kilnprojects.slice" /etc/systemd/system/kilnprojects.slice
+install -m 644 "$REPO/config/kilnprojects.nft" "$GUARD/kilnprojects.nft"
+systemctl daemon-reload
 
 echo "3. Change log, in /var/log/kiln/changes.log"
 install -d -m 2775 -g "$OWNER" /var/log/kiln /var/log/kiln/pending

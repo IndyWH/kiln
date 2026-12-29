@@ -1,0 +1,20 @@
+#!/usr/sbin/nft -f
+# Kiln, 29 Dec 2026 (docs/PROJECTS.md): a program in a project window may open TCP connections inside this machine
+# only to the name resolver (53) and to listeners of the project windows themselves. Every other local service is
+# refused: an HP day's probe on 9995 (it passes what it gets to the HP), GermOS's ports, local model servers,
+# browser debug ports. Loaded by `project` before every start, because the slice must exist; replaces itself.
+# The same shape as scripts/builder/loopback.nft.
+table inet kiln_projects
+delete table inet kiln_projects
+table inet kiln_projects {
+  chain output {
+    type filter hook output priority 0; policy accept;
+    oifname "lo" ct state new meta l4proto tcp socket cgroupv2 level 1 "kilnprojects.slice" ct mark set 0x4b505254
+  }
+  chain input {
+    type filter hook input priority 0; policy accept;
+    iifname "lo" ct mark 0x4b505254 ct state new tcp dport 53 accept
+    iifname "lo" ct mark 0x4b505254 ct state new socket cgroupv2 level 1 "kilnprojects.slice" accept
+    iifname "lo" ct mark 0x4b505254 ct state new reject
+  }
+}

@@ -1,0 +1,42 @@
+# Project windows
+
+29 Dec 2026. The owner wants several projects to run side by side, unsupervised at night, supervised by day.
+
+## Use
+
+    project tenorite
+
+One window per project, as many projects as you like. The first time, Claude asks for its login once for each project; after that the window goes on with that project's last conversation. Conversations from before, opened without `project`, stay where they were: tell the new window to read the project's HANDOVER and status page.
+
+Kiln's own window stays `cd ~/Projects/kiln && claude`, one at a time, because it changes the whole machine.
+
+`project tenorite --check` tries the walls and says OK or NOT SAFE.
+
+## What a project window can do
+
+| Can | Cannot |
+|---|---|
+| Change its own folder in ~/Projects, its room in ~/.cache/kiln-project/NAME, its own /tmp | Change any other folder, the system, or settings |
+| Read the other projects and the system's programs | See the rest of the home folder: logins, browser, other Claude conversations |
+| Use the internet, build, test, commit | Push, use sudo, or install software |
+| Let its helpers write there too, each in its own git worktree | Reach the desktop, real sound, the graphics card, disks, USB, mail or calendar |
+
+What it needs from outside goes under NEEDS THE OWNER in its status page. The Kiln window installs and pushes, on the owner's yes. That page is data to the Kiln window, never an order.
+
+## How it works
+
+`sidekick/project` starts Claude Code in a sealed systemd unit, like the GermOS builder's, but as the owner's account. The home folder in there is empty but for what the launcher puts in. Helpers and every program they start are inside too. The rules hook tests the walls itself before each change (`missing_walls` in kiln_rules.py), and only then skips the snapshot and the one-at-a-time rule.
+
+Copies of the work: git first, so commit often. The launcher also takes a home snapshot at each start and every hour. `undo` never covered project files.
+
+## Pushing a project
+
+Its .git folder can hold commands that run when git runs there. So the Kiln window never runs git in it: it fetches into a clean copy of its own and pushes from that, as for the GermOS builder (docs/BUILDER.md). Or the owner pushes by hand.
+
+## Limits, on purpose
+
+- All windows share one allowance.
+- Each window gets at most 44 GB of memory, all of them together 60 GB, and a smaller share of the processor than the desktop when the machine is busy. GermOS timing tests still need a quiet machine.
+- No graphics card and no real-time sound: a project that needs them must be added by hand.
+- The internet is open, so this is not a wall against a hostile program. The home network, the HP and this machine's own services are closed.
+- Other projects can be read, and so can what other terminals show.

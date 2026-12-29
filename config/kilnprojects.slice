@@ -1,0 +1,8 @@
+[Unit]
+Description=Kiln: the walled project windows together (docs/PROJECTS.md)
+
+[Slice]
+MemoryHigh=52G
+MemoryMax=60G
+CPUWeight=40
+IOWeight=40

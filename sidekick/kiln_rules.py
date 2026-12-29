@@ -7,6 +7,7 @@ Commands:
   session  SessionStart hook. Tells Claude what changed since the last session.
   undo     Rolls back the last change. Run as root, through /usr/local/bin/undo.
   rescue   Says whether the rescue LTS kernel would boot (used by install.sh).
+  walls    Tries the walls of a project window from the inside (`project NAME --check`).
 
 Act, then inform (docs/PHILOSOPHY.md). Only outward actions, such as git push, ask.
 Hard limits block silently: the rescue pieces and the owner's personal files.
@@ -15,6 +16,9 @@ only one Claude window at a time may make changes (docs/PHILOSOPHY.md, Agents).
 A builder account listed in /etc/kiln/builders (29 Nov 2026, docs/BUILDER.md) runs fenced by
 the operating system; here it gets checks against accidents, its own log, no snapshots, no
 lock and no permission decision. Any other account is refused every change.
+A project window (29 Dec 2026, docs/PROJECTS.md) runs walled in to one project folder. The hook
+tests the walls themselves, never a name or a promise: only then no snapshot, no lock, and
+helpers may write too. Any wall missing, and it is an ordinary window under the full rules.
 
 This reads command text, so it can misjudge. Anything it does not recognise counts
 as a change, which only means one more snapshot. The disk guard runs beside it and
@@ -105,8 +109,7 @@ SECRET_PATHS = (".ssh", ".gnupg", ".local/share/keyrings", ".password-store", ".
                 ".config/gh", ".config/google-chrome", ".config/chromium",
                 ".config/BraveSoftware", ".mozilla", ".config/mozilla", ".config/Claude",
                 # Copies and other places that hold secrets (reviewer, 17 Nov 2026)
-                ".cache/kiln-keyring-backup", ".claude/.credentials.json", ".claude.json",
-                ".local/share/fish/fish_history", ".bash_history", ".zsh_history", ".histfile")
+                ".cache/kiln-keyring-backup", ".claude/.credentials.json", ".claude.json",                ".local/share/fish/fish_history", ".bash_history", ".zsh_history", ".histfile")
 # Outside the home folder: every home snapshot holds a copy of all of the above; and the
 # system's own secrets, which sudo reaches (owner, 17 Nov 2026): password hashes, Wi-Fi
 # passwords, this machine's ssh host keys, and root's folder.
@@ -119,6 +122,10 @@ SECRET_ABSOLUTE = ("/home/.snapshots", "/etc/shadow", "/etc/shadow-", "/etc/gsha
 SECRET_ABSOLUTE += tuple("/home/germos/" + p for p in SECRET_PATHS) + (
     "/etc/kiln/builder-token",
     "/home/germos/.claude/settings.json")  # holds the token during a run (builder-run.sh)
+# Each project window (docs/PROJECTS.md) has a Claude login of its own in its room, so these names
+# are secret wherever they are.
+CLAUDE_LOGINS = (".credentials.json", ".claude.json")
+PROJECT_ROOMS = OWNER_HOME + "/.cache/kiln-project/"
 READ_TOOLS = ("Read", "Grep", "Glob", "NotebookRead")
 # Programs that read whole folders: given a parent of a secret, they read the secret too.
 FOLDER_READERS = {"grep", "egrep", "fgrep", "zgrep", "ugrep", "rg", "ag", "ack", "tar", "bsdtar",
@@ -160,16 +167,18 @@ def is_free(path, cwd):
 
 
 def git_kind(args):
-    words = list(args)
-    while words and words[0] == "-C":
-        del words[:2]
-    if not words or words[0].startswith("-"):
+    words, plain = list(args), True
+    while words and words[0].startswith("-"):
+        plain = plain and words[0] == "-C"
+        del words[:2 if words[0] in ("-C", "-c", "--git-dir", "--work-tree", "--namespace",
+                                     "--config-env", "--attr-source") else 1]
+    if words and words[0] == "push":
+        return OUTWARD  # also behind options, as in git -c a=b push (reviewer, 29 Dec 2026)
+    if not words or not plain:
         return CHANGE
     sub, rest = words[0], words[1:]
     if any(a.startswith("--output") or a == "-o" for a in rest):
         return CHANGE
-    if sub == "push":
-        return OUTWARD
     if sub in GIT_FREE:
         return READ
     if sub == "branch" and all(a in ("-a", "-r", "-v", "--list", "--show-current")
@@ -247,6 +256,17 @@ def text_kind(text, cwd, depth=0):
         commands = tokenize(text)
     except CannotParse:
         return CHANGE
+    moved = any(words[:1] == ["cd"] for words, _, _ in commands)
+    if depth == 0 and len(commands) > 1 and any(
+            program_kind(words[0], words[1:]) == OUTWARD for words in each_command(text)):
+        # One change in the same line would hide the push, and the owner would not be asked.
+        if judge_parts(commands, text, cwd) == CHANGE:
+            raise Refused("A push goes in a command of its own, so that the owner is asked about it.")
+        return OUTWARD
+    return judge_parts(commands, text, cwd, depth)
+
+
+def judge_parts(commands, text, cwd, depth=0):
     moved = any(words[:1] == ["cd"] for words, _, _ in commands)
     kind = READ
     for words, redirects, _ in commands:
@@ -386,6 +406,8 @@ def secret_path(path, cwd):
     """True if the path is one of the owner's secrets, or inside one."""
     full = full_path(path, cwd)
     for p in (full, os.path.realpath(full)):
+        if os.path.basename(p) in CLAUDE_LOGINS:
+            return True
         for s in secrets_full():
             if p == s or p.startswith(s + "/"):
                 return True
@@ -397,6 +419,8 @@ def holds_secret(path, cwd):
     full = full_path(path, cwd)
     for p in (full, os.path.realpath(full)):
         prefix = p.rstrip("/") + "/"
+        if re.fullmatch(re.escape(PROJECT_ROOMS) + r"(?:[^/]+/(?:claude/)?)?", prefix):
+            return True  # a project window's room holds its own Claude login
         if any(s.startswith(prefix) for s in secrets_full()):
             return True
     return False
@@ -972,6 +996,150 @@ def hook_builder(payload, account, folder, kind, said, command):
     return 0  # no decision: Claude Code's own permission check still judges the call
 
 
+# ---------------------------------------------------------------- project windows
+
+# Places a project window must not be able to write, and doors it must not find. `undo` covers
+# the system and ~/.config only, so work that provably stays outside both needs no snapshot.
+# The home folder in there is empty but for what the launcher puts in, so ~/.claude and ~/.config
+# (which steer other windows and the desktop) must not even be there.
+WALLED_PLACES = ("/", "/etc", "/usr", "/var", "/var/log/kiln", "/boot", "/home", OWNER_HOME,
+                 OWNER_HOME + "/Projects", OWNER_HOME + "/Projects/kiln", OWNER_HOME + "/.local/bin")
+WALLED_DOORS = ("/run/user/%d" % OWNER_UID, "/run/dbus", "/run/systemd/private", "/run/systemd/system",
+                OWNER_HOME + "/.claude", OWNER_HOME + "/.config", OWNER_HOME + "/.ssh")
+
+
+def missing_walls():
+    """What keeps this process from being walled in. Empty only when every wall stands."""
+    missing = []
+    try:
+        with open("/proc/self/status") as f:
+            if not re.search(r"^NoNewPrivs:\s*1$", f.read(), re.M):
+                missing.append("programs could still gain rights")
+        with open("/proc/1/comm") as f:
+            if f.read().strip() in ("systemd", "init"):
+                missing.append("the other programs of this machine are in sight")
+        for place in WALLED_PLACES:
+            if not os.statvfs(place).f_flag & os.ST_RDONLY:
+                missing.append(place + " is not read-only")
+    except OSError as why:
+        missing.append("could not look: %s" % why)
+    return missing + [door + " is there" for door in WALLED_DOORS if os.path.lexists(door)]
+
+
+def project_window():
+    """The project's name if this window is walled in to one project, else None."""
+    if os.getuid() != OWNER_UID or missing_walls():
+        return None
+    name = os.environ.get("KILN_PROJECT", "")
+    return name if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", name) else None
+
+
+PROJECT_WHY = ("This is a project window: it changes only its own project folder. Pushing, sending and "
+               "changing the machine are done elsewhere. Commit here, and write what is needed in the "
+               "project's status page for the owner.")
+
+
+# Programs that can send something out. For these the hook gives no answer, so Claude Code's own check judges them.
+SENDERS = re.compile(r"(?:^|[\s;&|(`/'\"])(?:curl|wget|nc|ncat|socat|ssh|scp|sftp|rsync|gh|claude)(?=[\s;&|)`'\"]|$)")
+
+
+def hook_project(name, kind, said, command):
+    if kind == OUTWARD:
+        raise Refused(PROJECT_WHY)
+    try:
+        with open(PROJECT_ROOMS + name + "/claude/kiln-changes.log", "a") as f:
+            f.write("%s  %s\n    command: %s\n" % (time.strftime("%Y-%m-%d %H:%M"), said,
+                                                 " ".join(str(command).split())[:300]))
+    except OSError:
+        pass  # A note only: git holds the project's history.
+    if SENDERS.search(str(command)):
+        return 0
+    # An answer is given, unlike for the builder: these windows work with nobody there to press yes.
+    # Behind it stand the walls, git, and the launcher's home snapshot each hour.
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse", "permissionDecision": "allow",
+        "permissionDecisionReason": "Walled in to the project %s." % name}}))
+    return 0
+
+
+def project_session(name):
+    print("This is a project window for %s, walled in by the system (docs/PROJECTS.md in Kiln's repo). "
+          "The machine rules about being the superuser do not apply here:\n"
+          "- You can change only ~/Projects/%s, /tmp and this project's own cache. The rest is read-only.\n"
+          "- No sudo, no installing, no desktop, no real sound, no push. If the project needs one, write it "
+          "in its status page under NEEDS THE OWNER, and go on with other work.\n"
+          "- Your helpers may write here too. Give each its own git worktree inside the project folder, so "
+          "that two never write the same files.\n"
+          "- There is no snapshot and no undo here: commit to git often.\n"
+          "- Other projects may be running beside this one." % (name, name))
+    return 0
+
+
+def cmd_walls():
+    """Run inside the walls by `project NAME --check`: tries the doors, does not trust the setup."""
+    import socket
+    import stat
+    name = os.environ.get("KILN_PROJECT", "")
+    projects = OWNER_HOME + "/Projects/"
+    bad = missing_walls()
+
+    def can_write(where):
+        probe = os.path.join(where, ".kiln-wall-try-%d" % os.getpid())
+        try:
+            os.close(os.open(probe, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
+            os.unlink(probe)
+            return True
+        except OSError:
+            return False
+
+    room = PROJECT_ROOMS + name
+    bad += ["cannot write in " + p for p in (projects + name, "/tmp", "/dev/shm", room + "/claude",
+                                             room + "/cache", room + "/cargo") if not can_write(p)]
+    outside = [projects + d for d in os.listdir(projects) if d != name]
+    outside += [PROJECT_ROOMS + d for d in os.listdir(PROJECT_ROOMS)]  # the room itself holds its parts
+    bad += ["can write in " + p for p in outside + [OWNER_HOME, "/var/tmp", "/run", "/srv"]
+            if os.path.isdir(p) and can_write(p)]
+    bad += ["another project's room is in sight: " + d for d in os.listdir(PROJECT_ROOMS) if d != name]
+    for number in filter(str.isdigit, os.listdir("/proc")):
+        if os.path.lexists("/proc/%s/root/run/user/%d" % (number, OWNER_UID)):
+            bad.append("a way out through program " + number)
+    if subprocess.run(["sudo", "-n", "true"], capture_output=True, check=False).returncode == 0:
+        bad.append("sudo works")
+    for secret in [OWNER_HOME + "/" + p for p in SECRET_PATHS if not p.startswith(".claude")]:
+        # Only whether the door opens: nothing is read from it, and no name in it is shown.
+        if os.access(secret, os.R_OK):
+            bad.append("a secret place can be opened: " + secret)
+    for device in os.listdir("/dev"):
+        mode = os.lstat("/dev/" + device).st_mode
+        if stat.S_ISBLK(mode) or re.match(r"tty[A-Z]", device):
+            bad.append("a device is in reach: " + device)
+    for host, port, what in (("127.0.0.1", os.environ.get("KILN_TRY_PORT"), "this machine's own services"),
+                             ("192.168.1.1", 53, "the home network")):
+        try:
+            socket.create_connection((host, int(port or 0)), timeout=2).close()
+            bad.append("can reach " + what)
+        except (OSError, ValueError):
+            pass
+    try:
+        with socket.create_server(("127.0.0.1", 0)) as own:
+            socket.create_connection(own.getsockname(), timeout=2).close()
+    except OSError as why:
+        bad.append("cannot reach its own test server: %s" % why)
+    try:
+        socket.create_server(("127.0.0.1", 9995)).close()
+        bad.append("can take GermOS's port")
+    except OSError:
+        pass
+    try:
+        socket.getaddrinfo("api.anthropic.com", 443)
+    except OSError as why:
+        bad.append("no name lookup: %s" % why)
+    for line in bad:
+        print("WRONG: " + line)
+    print("Walls of %s: %s" % (name, "NOT SAFE" if bad else "OK"))
+    return 1 if bad else 0
+
+
 def process_alive(pid, start):
     try:
         with open("/proc/%d/stat" % pid) as f:
@@ -1065,6 +1233,9 @@ def hook_pre(payload):
         builder_check(payload, account, folder)  # also for what judge() calls free
     if kind == READ or guard_blocks(payload):
         return 0
+    project = project_window() if role == "operator" else None
+    if project:
+        return hook_project(project, kind, said, command)
     if role == "builder":
         return hook_builder(payload, account, folder, kind, said, command)
     if role == "other":
@@ -1186,8 +1357,8 @@ def pacman_running(wait=30):
 
 
 def hook_post(payload):
-    if account_role()[0] != "operator":
-        return 0  # builders take no snapshots and have no pending changes
+    if account_role()[0] != "operator" or project_window():
+        return 0  # builders and project windows take no snapshots and have no pending changes
     try:
         with open(pending_file(payload)) as f:
             record = json.load(f)
@@ -1221,6 +1392,9 @@ def hook_post(payload):
 
 def hook_session(payload):
     """Prints what changed since the last session. Claude reads it and tells the owner."""
+    project = project_window()
+    if project:
+        return project_session(project)
     try:
         with open(LAST_SESSION) as f:
             since = f.read().strip()
@@ -1401,6 +1575,8 @@ def main(argv):
         problem = rescue_problem()
         print("Rescue LTS kernel: %s" % (problem or "would boot (entry, system and checksums match)"))
         return 1 if problem else 0
+    if command == "walls":
+        return cmd_walls()
     if command == "session":
         try:
             raw = sys.stdin.read() if not sys.stdin.isatty() else ""
