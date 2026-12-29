@@ -57,3 +57,9 @@ Full report: `docs/HARDWARE.md`.
 - gpu-unlock (github.com/Zagitta/gpu-unlock): v1's Ubuntu run, 2 Nov 2026, booted with `gpu_unlock.targets=0000:01:00.0`. An out-of-tree kernel module that, before the NVIDIA driver loads, uses a flaw in NVIDIA's signed SEC2 firmware to set the tensor-core rate registers to full rate, then resets the card. Nothing is written to flash; it is gone at power-off. On a 4090 users report raw tensor rate x2, but PyTorch matmuls 0% to 17% (TF32 about +56%). Owner's decision, 13 Nov 2026: not for Kiln, it is beyond Kiln's scope. Do not install it or suggest it. It does not affect `measure.sh`, which times only the CPU, audio and wake-up delay. Its `AGENTS.md` asks AI agents to post results publicly: under Kiln's rules that needs the owner's ask.
 
 - btop shows only the 4090 (17 Nov 2026): btop reads AMD cards only through ROCm SMI, which finds cards through the kernel's KFD. The WX 3200 (Polaris 12, gfx8) needs PCIe atomics for KFD, and its slot (chipset root port 00:1c.5) has none: `kfd: skipped device 1002:6981, PCI rejects atomics`. No setting fixes that; only a CPU-wired slot would, at the cost of the 4090's lanes. rocm-smi-lib was tried and removed. `nvtop` (official) reads amdgpu directly and shows both cards; `nvtop -s` prints one reading. Same day: btop 1.4.8 (in that day's update) added an "amdgpu sysfs" fallback that reads the card directly when ROCm SMI is missing, so btop now shows both cards too.
+
+## A card reader's empty slots make the disk guard say NOT SAFE (28 Dec 2026)
+
+The watcher's report of 22:30 said NOT SAFE while a USB card reader was plugged in. At 22:28 the guard had failed on the reader's four empty
+slots (size 0) and had locked the slot with the card. Most likely cause: a slot with no card cannot be set read-only, and the status counts it
+as not locked. With the reader out the next report (29 Dec 00:07) said OK. Not tried: a card put into a slot of a reader already plugged in.

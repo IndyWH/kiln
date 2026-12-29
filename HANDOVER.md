@@ -4,6 +4,14 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+0000000000. 29 Dec 2026, 04:20. **GermOS item 26 DONE and merged (germos 0b656de): the whole gate green on d04df6b with seed 4 on record,
+04:10.** The first start at 01:06 was refused by the rules hook over a relative output path; full paths passed. Every FAIL word in the logs is a
+planted fault. Evidence: ~/.local/state/kiln-builder/item26-final and item25a-final. The owner's copy holds the release folder and seed 4's
+build, sums OK; seed 3's stick image for the duplicate check is made (builder's stage8/out/seed3-stick). **HP-8d.md Part 2 is gone through
+again on the day itself; what is left there is the day's own: file server, firewall rule, 10.0.2.4 on eno2, screen kept on.** Next: sitting 1,
+on the owner's day. Updates of 29 Dec installed (25 packages, Hyprland's rebuild and firmware; no new kernel; limine held at 11.3): boot files
+10 of 10 match limine.conf, no failed service. Not restarted since.
+
 000000000. 29 Dec 2026, 01:10. **Items 25b, 25c (the helper after the practice and its review) and 26a (seed 4's line, release folder complete)
 MERGED; the whole gate with seed 4 on record (item 26b, prompts/8d-item-26b.md) STARTED 01:07, about 3 h 10 min.** The helper (ebe56b9f)
 held in 18 rounds on the real Ubuntu (vmtrial/FINDINGS.md, sets 6 and 7). The day's four pastes: `bash ~/Projects/germos/stage8/day/copy`,
