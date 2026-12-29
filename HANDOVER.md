@@ -4,13 +4,27 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+00000000000000. 29 Dec 2026, 23:10. **Item 28: the witness says `agree`** (22:12; 4 real calls today in all). **Item 28b: the real part inside the
+real seed on the twin, both sittings, three runs, all pass.** Everything merged in germos, not pushed. The CPU split is taken back. **Next: sitting 2,
+on a day the owner chooses, about an hour**: the conditions are in germos's HANDOVER; ask about F9 first; ask again before opening the firewall only
+if HP day has ended (the owner's yes covers it until then). Six updates wait (limine stays held); not while Tenorite works. My wall trial left
+`~/.cache/kiln-project/wall-trial` and a small settings file in `~/.claude`: harmless.
+
+0000000000000. 29 Dec 2026, 21:47. **Item 27: the real grow ended `beats`** (germos 7bd7f3d, merged, not pushed): part `236300c7cce3c405`, 864 bytes,
+work 18 instructions against 133; 2 calls. The reviewer: GO for the witness; for sitting 2, CONCERNS with three conditions: (1) the witness says
+`agree`; (2) **before the owner types `take`, the line "the counts are met: 3 sweeps and N reads" must show N of at least 3681** (the program accepts
+3, so I read it first); (3) the owner is told what no check covers (the closing check reads sectors 0-67583 and the last 33; the part's first
+write on the HP is live; live reads are not compared). For the next ring: shadow should fill the buffer before a read; drive fault bit 5 is not
+tested by either driver. **Item 28 (the witness) started 21:47**, prompts/8d-item-28.md; then item 28b (the real part inside the real seed on
+the twin, no calls), prompts/8d-item-28b.md.
+
 000000000000. 29 Dec 2026, 21:05. **HP day, sitting 1 PASSED (20:43)**: opening copy the same data as 28 Dec, dup8d.py PASS (seed 3 and 4),
 stick written, one GermOS start, healthy, disk reset 7 ms, watchdog hold 45 s, restart with the stick out. Identity `cpu 000306a9 pci
 8086:1e02:04`, in disk.md by the owner's hand (germos 113b5f9, not pushed). Firewall rules, 10.0.2.4, file server: closed and read back. **The
 HP stays off and its settings untouched until sitting 2.** Still to ask: was F9 needed. The owner gave the word for items 27 and 28 (at most 4
 calls). **Item 27 (the grow, once, effort high by CLAUDE_CODE_EFFORT_LEVEL) STARTED about 21:00**, prompts/8d-item-27.md; then read, merge, item 28
 (policy check of the day it starts), then sitting 2. Until both are done GermOS has CPUs 0-15 and the project windows 16-31 (runtime only:
-`systemctl set-property --runtime SLICE AllowedCPUs=` empties it). Later: the owner buys a Shelly Plus Plug UK; the HP's After Power Loss to On
+`systemctl set-property --runtime SLICE AllowedCPUs=` empties it). Later: a Shelly Plus Plug UK will switch the HP's power, over the home network; the HP's After Power Loss to On
 only after sitting 2 (Advanced, Power-On Options); one report says it works only if power was cut while the HP ran, so test it.
 
 00000000000. 29 Dec 2026, 20:25. **Project windows are in (docs/PROJECTS.md): `project NAME` opens Claude Code walled in to one project, any
