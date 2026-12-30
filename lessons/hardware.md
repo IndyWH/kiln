@@ -63,3 +63,12 @@ Full report: `docs/HARDWARE.md`.
 The watcher's report of 22:30 said NOT SAFE while a USB card reader was plugged in. At 22:28 the guard had failed on the reader's four empty
 slots (size 0) and had locked the slot with the card. Most likely cause: a slot with no card cannot be set read-only, and the status counts it
 as not locked. With the reader out the next report (29 Dec 00:07) said OK. Not tried: a card put into a slot of a reader already plugged in.
+
+## A project window can fill the disk and overheat the processor in a night (30 Dec 2026)
+
+Tenorite's window built in 13 worktrees at once. Each keeps a `target` folder of 10 to 27 GB: 193 GB in the project and 81 GB in its temporary
+folder after 11 hours, 69 GB of it in the last hour. The hourly home snapshots hold deleted build files too, so cleaning up frees space only
+when those snapshots go. The processor ran at 96 to 100 °C on all cores, and still 97 to 100 °C with 8 threads kept free; on the 16
+efficient cores (`AllowedCPUs=16-31` on kilnprojects.slice) it was 78 °C.
+To do: make the limit permanent in config/kilnprojects.slice; keep build files out of the snapshots (a build folder on a subvolume of its
+own); a free-space limit that pauses a window by itself; the watcher to warn on fast growth, not only on little space.
