@@ -4,6 +4,14 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+000000000000000. 30 Dec 2026, 09:15. Both repos pushed at 07:46 on the owner's word; commits since are not. F9 was not needed. **Tenorite filled the disk
+(276 GB of build files) and ran the processor at 100 C:** its window now has CPUs 16-31 (runtime only), and at the owner's paste it cleaned itself to
+about 20 GB. Free: 306 GB; the hourly home snapshots still hold the old files. **Two background watches in this session:** wake me under 220 GB; under
+120 GB freeze kiln-project-tenorite (`sudo systemctl thaw` lets it go on). The owner allowed that, and then deleting the night's hourly home
+snapshots but the newest. Real fix to build: hardware.md, last section. **Ur studied** (lessons/ur.md). **The sentry fixed and installed** (7f4c7ae3,
+reviewed three times): honest about Arch's nearly dead list, warns when updates are over 7 days old, accepts by name, tests/sentry. Its eight
+findings looked into and accepted. Small one left: a listening program with a space in its name stops the port check (line 332).
+
 00000000000000. 29 Dec 2026, 23:10. **Item 28: the witness says `agree`** (22:12; 4 real calls today in all). **Item 28b: the real part inside the
 real seed on the twin, both sittings, three runs, all pass.** Everything merged in germos, not pushed. The CPU split is taken back. **Next: sitting 2,
 on a day the owner chooses, about an hour**: the conditions are in germos's HANDOVER; ask about F9 first; ask again before opening the firewall only
