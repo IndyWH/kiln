@@ -33,6 +33,12 @@ Copies of the work: git first, so commit often. The launcher also takes a home s
 
 Its .git folder can hold commands that run when git runs there. So the Kiln window never runs git in it: it fetches into a clean copy of its own and pushes from that, as for the GermOS builder (docs/BUILDER.md). Or the owner pushes by hand.
 
+Once a day, for a project that already has its private repository:
+
+    ~/Projects/kiln/scripts/project-push tenorite
+
+It fetches `main` into the clean copy (~/.local/state/kiln-projects/NAME.git), checks the new commits for keys, passwords and tokens with gitleaks, pushes only `main`, and checks that the repository is still private. If anything is wrong it stops and pushes nothing. The first time, the Kiln window makes the repository and the clean copy, and scans the whole history.
+
 ## Limits, on purpose
 
 - All windows share one allowance.

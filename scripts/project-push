@@ -1,0 +1,37 @@
+#!/bin/bash
+# project-push NAME: bring a project's PRIVATE GitHub copy up to date. Only the branch main. See docs/PROJECTS.md.
+# Git never runs in the project's own folder: main is fetched into a clean copy, checked for secrets, pushed from there.
+set -uo pipefail
+stop() { echo "NOT pushed: $*"; exit 1; }
+name=${1:-}
+[[ $name =~ ^[a-z0-9][a-z0-9-]*$ ]] || stop "give the project's name, for example: project-push tenorite"
+src=$HOME/Projects/$name
+copy=$HOME/.local/state/kiln-projects/$name.git
+[ -d "$copy" ] || stop "$name has no clean copy yet. Ask Claude in the Kiln window to set it up."
+command -v gitleaks >/dev/null || stop "the secret scanner gitleaks is not installed"
+url=$(git --git-dir="$copy" remote get-url origin) || stop "the clean copy does not know its GitHub address"
+repo=${url#https://github.com/}
+repo=${repo%.git}
+private() { [ "$(gh api "repos/$repo" -q .private 2>/dev/null)" = true ]; }
+
+private || stop "could not confirm that $repo is private"
+# No + in front of the branch: a rewritten history stops here.
+git --git-dir="$copy" -c transfer.fsckObjects=true fetch -q --no-tags "$src" refs/heads/main:refs/heads/main ||
+  stop "main did not fetch cleanly. Was its history rewritten?"
+git --git-dir="$copy" fetch -q --no-tags origin || stop "GitHub did not answer"
+new=$(git --git-dir="$copy" rev-list --count origin/main..main) || stop "could not compare with GitHub"
+[ "$new" = 0 ] && { echo "Nothing new: GitHub already has all of $name."; exit 0; }
+
+echo "$new new commits. Checking them for keys, passwords and tokens..."
+# -m: merges too, which gitleaks leaves out by itself.
+git --git-dir="$copy" log -m -p --no-color origin/main..main | gitleaks stdin --redact=85 --no-banner -v ||
+  stop "the scanner found something that looks like a secret, or could not run. Show this to Claude in the Kiln window."
+names=$(git --git-dir="$copy" log -m --format= --name-only origin/main..main) || stop "could not list the changed files"
+bad=$(grep -iE '(^|/)([.]env[^/]*|id_(rsa|ed25519|ecdsa)|[.]netrc|[.]npmrc|[.]?credentials[^/]*)$|[.](pem|key|p12|pfx|kdbx)$' <<<"$names" | sort -u)
+[ -z "$bad" ] || stop "these files may hold a secret: $bad"
+
+git --git-dir="$copy" push -q origin refs/heads/main:refs/heads/main || stop "GitHub refused the push"
+[ "$(gh api "repos/$repo/commits/main" -q .sha)" = "$(git --git-dir="$copy" rev-parse main)" ] ||
+  { echo "Pushed, but GitHub does not show the newest commit. Tell Claude."; exit 1; }
+private || { echo "WARNING: $repo is NOT private any more. Tell Claude now."; exit 1; }
+echo "Done: $new new commits of $name are on GitHub, and it is still private."
