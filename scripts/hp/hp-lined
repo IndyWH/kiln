@@ -1,0 +1,169 @@
+#!/usr/bin/python3 -I
+"""hp-lined PORT SOCKET LOG: holds the cable to the HP and passes on a few fixed orders. See docs/HP.md.
+
+It is the only program between Claude and the cable. A client of SOCKET sends one line; if that line is exactly one of
+ORDERS it goes to the HP, otherwise it is refused and nothing is sent. Everything the HP says goes to the log and to
+every client, with unprintable bytes spelled out. So nothing but these orders can ever be typed on the HP from here,
+also not when another system with a login on its serial line runs there.
+"""
+
+import datetime
+import fcntl
+import os
+import select
+import socket
+import sys
+import termios
+
+ORDERS = (b"germos count", b"germos molt undo", b"germos restart")
+OWN = "\x01"              # starts the helper's own words to a client; the HP's can never hold this byte (plain)
+LINE_MAX = 4096          # a longer line from the HP is cut here
+CLIENTS_MAX = 8
+LOG_MAX = 20_000_000     # then the log moves to LOG.1, and the older LOG.1 goes
+
+
+def open_port(path):
+    """115200 8N1, raw, no flow control, as GermOS's broker/chart.py opens it. Held alone."""
+    fd = os.open(path, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK | os.O_CLOEXEC)
+    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    fcntl.ioctl(fd, termios.TIOCEXCL)
+    attr = termios.tcgetattr(fd)
+    attr[0] = attr[1] = attr[3] = 0
+    attr[2] = termios.CS8 | termios.CREAD | termios.CLOCAL
+    attr[4] = attr[5] = termios.B115200
+    attr[6][termios.VMIN], attr[6][termios.VTIME] = 1, 0
+    termios.tcsetattr(fd, termios.TCSANOW, attr)
+    return fd
+
+
+def plain(raw):
+    """Printable text only: the HP's bytes must not drive a terminal."""
+    text = raw.rstrip(b"\r").decode("utf-8", "backslashreplace")
+    return "".join(c if c.isprintable() else "\\x%02x" % ord(c) for c in text)
+
+
+class Line:
+    def __init__(self, fd, listener, log_path):
+        self.fd, self.listener, self.log_path = fd, listener, log_path
+        self.log = open(log_path, "a", encoding="utf-8")
+        self.clients = {}   # socket: what it has sent so far of its line
+        self.buf = b""      # what the HP has sent so far of its line
+
+    def note(self, text):
+        now = datetime.datetime.now().isoformat(timespec="milliseconds")
+        self.log.write("%s %s\n" % (now, text))
+        self.log.flush()
+        if self.log.tell() > LOG_MAX:
+            self.log.close()
+            os.replace(self.log_path, self.log_path + ".1")
+            self.log = open(self.log_path, "a", encoding="utf-8")
+
+    def drop(self, client):
+        self.clients.pop(client, None)
+        client.close()
+
+    def tell(self, client, text):
+        try:
+            client.sendall((text + "\n").encode())
+        except OSError:          # gone, or too slow to read: the HP's line goes on without it
+            self.drop(client)
+
+    def heard(self, raw):
+        text = plain(raw)
+        self.note(text)
+        for client in list(self.clients):
+            self.tell(client, text)
+
+    def from_hp(self):
+        """False when the cable has gone."""
+        try:
+            chunk = os.read(self.fd, 4096)
+        except BlockingIOError:
+            return True
+        except OSError:
+            return False
+        if not chunk:
+            return False
+        self.buf += chunk
+        while b"\n" in self.buf:
+            raw, self.buf = self.buf.split(b"\n", 1)
+            self.heard(raw)
+        while len(self.buf) > LINE_MAX:
+            self.heard(self.buf[:LINE_MAX])
+            self.buf = self.buf[LINE_MAX:]
+        return True
+
+    def from_client(self, client):
+        try:
+            chunk = client.recv(256)
+        except BlockingIOError:
+            return
+        except OSError:
+            chunk = b""
+        if not chunk:
+            self.drop(client)
+            return
+        line = self.clients[client] + chunk
+        if b"\n" not in line and len(line) <= 64:
+            self.clients[client] = line
+            return
+        order, _, rest = line.partition(b"\n")
+        self.clients[client] = b""
+        if order not in ORDERS or rest:      # one line at a time, to the letter
+            self.note("! refused: %s" % plain(line[:80]))
+            self.tell(client, OWN + "refused: not one of the orders this helper passes on")
+            return
+        self.note("> %s" % order.decode())
+        try:
+            sent = os.write(self.fd, order + b"\n")
+        except OSError:
+            sent = 0
+        if sent != len(order) + 1:
+            self.note("! not sent whole")
+            self.tell(client, OWN + "the order did not go out whole")
+
+    def run(self):
+        while True:
+            ready, _, _ = select.select([self.fd, self.listener, *self.clients], [], [], 1.0)
+            if not ready and self.buf:       # a line without an end, such as a prompt
+                raw, self.buf = self.buf, b""
+                self.heard(raw)
+            for one in ready:
+                if one == self.fd:
+                    if not self.from_hp():
+                        self.note("! the cable has gone")
+                        return 1
+                elif one is self.listener:
+                    client, _ = self.listener.accept()
+                    client.setblocking(False)
+                    if len(self.clients) >= CLIENTS_MAX:
+                        client.close()
+                    else:
+                        self.clients[client] = b""
+                elif one in self.clients:
+                    self.from_client(one)
+
+
+def main(argv):
+    if len(argv) != 3:
+        sys.stderr.write("usage: hp-lined PORT SOCKET LOG\n")
+        return 2
+    port, socket_path, log_path = argv
+    try:
+        fd = open_port(port)
+    except OSError as exc:
+        sys.stderr.write("hp-lined: the cable cannot be opened: %s\n" % exc)
+        return 1
+    if os.path.lexists(socket_path):
+        os.unlink(socket_path)
+    listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    listener.bind(socket_path)
+    os.chmod(socket_path, 0o660)
+    listener.listen(4)
+    line = Line(fd, listener, log_path)
+    line.note("! the helper holds the cable")
+    return line.run()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

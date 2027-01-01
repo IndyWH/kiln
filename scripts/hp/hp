@@ -1,0 +1,128 @@
+#!/usr/bin/python3 -I
+"""hp: talks to GermOS on the HP through the cable helper. See docs/HP.md.
+
+  hp up | down      start or stop the helper that holds the cable
+  hp count          ask GermOS for its counts: the quickest sign of life
+  hp undo           take back the last change of a part (closes the app that is running)
+  hp restart        restart GermOS, and wait until its keyboard is ready
+  hp watch [SECS]   show what the HP says, 10 seconds unless told otherwise
+  hp log [LINES]    the last lines of the log, 40 unless told otherwise
+"""
+
+import os
+import socket
+import subprocess
+import sys
+import time
+
+SOCKET = os.environ.get("KILN_HP_SOCKET", "/run/kiln-hp/line.sock")
+LOG = "/var/log/kiln-hp/line.log"
+UNIT = "kiln-hp-line.service"
+ORDERS = {"count": "germos count", "undo": "germos molt undo", "restart": "germos restart"}
+READY = "S7: keyboard ready"
+OWN = "\x01"      # the helper's own words start with this; the HP's never hold it
+
+
+def lines(sock, seconds):
+    """What the HP says, line by line, until the time is up or the helper goes."""
+    end, buf = time.monotonic() + seconds, b""
+    while (left := end - time.monotonic()) > 0:
+        sock.settimeout(left)
+        try:
+            chunk = sock.recv(4096)
+        except TimeoutError:
+            return
+        if not chunk:
+            print("The helper has stopped. Is the cable in?")
+            return
+        buf += chunk
+        while b"\n" in buf:
+            raw, buf = buf.split(b"\n", 1)
+            yield raw.decode("utf-8", "replace")
+
+
+def connect():
+    sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    try:
+        sock.connect(SOCKET)
+    except OSError:
+        sys.exit("The cable helper is not running. Start it with: hp up")
+    return sock
+
+
+def order(word):
+    sock = connect()
+    sock.sendall(ORDERS[word].encode() + b"\n")
+    answer, undone = None, False
+    said = lines(sock, 150 if word == "restart" else 20)   # one reader for it all: lines that come together must not get lost
+    for text in said:
+        if text.startswith(OWN):
+            print("The helper: " + text[1:])
+            return 1
+        print(text)
+        undone = undone or (text.startswith("molt: ") and " undo " in text)
+        if "order: " in text:            # a key typed on the HP can stand before it on the same line
+            answer = text.split("order: ", 1)[1]
+            break
+    if answer is None:
+        print("No answer from the HP.")
+        return 1
+    if word == "count":
+        return 0 if answer.startswith("count ") else 1
+    if word == "undo":
+        if answer == "done" and not undone:
+            print("GermOS answered, but reported no undo. Look before trying again: a second undo goes back one more.")
+        return 0 if answer == "done" and undone else 1
+    if answer != "restart":
+        return 1
+    for text in said:
+        print(text)
+        if READY in text:
+            return 0
+    print("GermOS did not come back.")
+    return 1
+
+
+def up():
+    for other in ("hp-day.py", "hp-helper.py", "broker/probe.py", "broker/chart.py"):
+        if subprocess.run(["pgrep", "-f", other], stdout=subprocess.DEVNULL).returncode == 0:
+            print("%s is using the cable. Let it end first." % other)
+            return 1
+    if subprocess.run(["sudo", "systemctl", "start", UNIT]).returncode:
+        return 1
+    for _ in range(20):
+        if os.path.exists(SOCKET):
+            print("The helper holds the cable.")
+            return 0
+        time.sleep(0.1)
+    subprocess.run(["sudo", "systemctl", "stop", UNIT])
+    print("The helper did not get the cable. See: systemctl status " + UNIT)
+    return 1
+
+
+def main(argv):
+    word = argv[0] if argv else ""
+    number = int(argv[1]) if len(argv) == 2 and argv[1].isdigit() else None
+    if len(argv) > 1 and (number is None or word not in ("watch", "log")):
+        word = ""
+    if word in ORDERS:
+        return order(word)
+    if word == "up":
+        return up()
+    if word == "down":
+        return subprocess.run(["sudo", "systemctl", "stop", UNIT]).returncode
+    if word == "watch":
+        for text in lines(connect(), number or 10):
+            print(text)
+        return 0
+    if word == "log":
+        return subprocess.run(["sudo", "tail", "-n", str(number or 40), LOG]).returncode
+    print(__doc__.strip())
+    return 2
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except KeyboardInterrupt:
+        sys.exit(130)

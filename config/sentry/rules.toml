@@ -16,7 +16,7 @@ red = [
   "/usr/local/lib/kiln-guard/*", "/etc/udev/rules.d/*kiln*", "/etc/claude-code/**",
   # The GermOS builder account (29 Nov 2026, docs/BUILDER.md): linger would give it a user
   # manager outside its sealed unit; its root-owned tools must never change.
-  "/var/lib/systemd/linger/*", "/usr/local/lib/kiln-builder/**",
+  "/var/lib/systemd/linger/*", "/usr/local/lib/kiln-builder/**", "/usr/local/lib/kiln-hp/*",
 ]
 # Places programs start from by themselves. New or changed entries are shown (amber), or only
 # noted when a package update or an operator change explains them.
