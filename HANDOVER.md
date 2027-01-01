@@ -4,6 +4,10 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+0000000000000000000. 1 Jan 2027, 18:45. **Ring 9a CLOSED by the owner's word: GermOS starts from the HP's own disk**, no stick in, back 15 s after `hp restart`. A USB stick
+still comes first. The HP stays on; firewall closed again. Ring 9b: spec, plan and rulings approved (germos stage9/rulings-9b.md), HANDS.md written, with the
+reviewer; then its freeze by the owner's hand, then the code. Nothing since bb003e0 (germos) and fbe89b7 (kiln) is pushed.
+
 000000000000000000. 1 Jan 2027, 17:10. **Processor limit 150 W, permanent** (kiln-power-limit.service; lessons/hardware.md): +9 % time, 66 °C in place of 88.
 After the next restart check both limits read 150000000. The small-cores setting is no longer to be made by hand. **Project windows: disk fix written, tested,
 reviewed, NOT installed**: the owner's paste before Tenorite's run of Monday 4 Jan (list: ~/.local/state/kiln-builder/before-tenorite-monday.md).
