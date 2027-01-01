@@ -32,6 +32,12 @@ cd "$repo" || exit 1
 base=$(git rev-parse main)
 git bundle create -q --version=2 /srv/germos/to-builder.bundle main || stop "could not write the operator's bundle"
 
+# Project windows (Tenorite) may use every core, but while the builder works they keep to the 16 small ones, so that
+# its timed tests are not disturbed (the owner, 1 Jan 2027). Given back however this script ends.
+cores() { sudo systemctl set-property --runtime kilnprojects.slice AllowedCPUs="$1"; }
+trap 'cores ""' EXIT
+cores 16-31
+
 # The run, as germos, in the unit.
 start=$(date +%s)
 # The P2 must never fill: below 50 GB free the run is stopped (snapshots and pacman need the space).

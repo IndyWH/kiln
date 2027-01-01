@@ -49,7 +49,7 @@ It fetches `main` into the clean copy (~/.local/state/kiln-projects/NAME.git), c
 ## Limits, on purpose
 
 - All windows share one allowance.
-- Each window gets at most 44 GB of memory, all of them together 60 GB, and a smaller share of the processor than the desktop when the machine is busy. GermOS timing tests still need a quiet machine.
+- Each window gets at most 44 GB of memory, all of them together 60 GB, and a smaller share of the processor than the desktop when the machine is busy. They may use every core, under the machine's 150 W limit (lessons/hardware.md); while the GermOS builder works they keep to the 16 small ones. GermOS timing tests still need a quiet machine.
 - No graphics card and no real-time sound: a project that needs them must be added by hand.
 - The internet is open, so this is not a wall against a hostile program. The home network, the HP and this machine's own services are closed.
 - Other projects can be read, and so can what other terminals show.

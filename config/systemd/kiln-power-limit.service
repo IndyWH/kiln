@@ -1,0 +1,16 @@
+# Kiln: lets all cores build without 99 °C (lessons/hardware.md, "Power limit for building on all cores").
+# Installed as /etc/systemd/system/kiln-power-limit.service. It only lowers the limit; the BIOS keeps Intel's 253 W.
+# Off for good:  sudo systemctl disable kiln-power-limit   and restart the computer.
+[Unit]
+Description=Kiln: processor power limit, 150 W
+# Sleep can put the BIOS's own limit back, so it is set again after waking. So no RemainAfterExit here.
+After=suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target
+
+[Service]
+Type=oneshot
+# If anything here fails, the service fails, and the watcher says so. The boot does not wait for it.
+ExecStartPre=/usr/bin/modprobe intel_rapl_msr
+ExecStart=/usr/bin/sh -ec 'for n in 0 1; do echo 150000000 > /sys/class/powercap/intel-rapl:0/constraint_$${n}_power_limit_uw; done'
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target hybrid-sleep.target suspend-then-hibernate.target

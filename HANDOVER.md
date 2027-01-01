@@ -4,6 +4,13 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+000000000000000000. 1 Jan 2027, 17:10. **Processor limit 150 W, permanent** (kiln-power-limit.service; lessons/hardware.md): +9 % time, 66 °C in place of 88.
+After the next restart check both limits read 150000000. The small-cores setting is no longer to be made by hand. **Project windows: disk fix written, tested,
+reviewed, NOT installed**: the owner's paste before Tenorite's run of Monday 4 Jan (list: ~/.local/state/kiln-builder/before-tenorite-monday.md).
+**Ring 9a, GermOS from its own disk:** tool and visit built and rehearsed (germos 7f84032), reviewed twice; item 2b (three fixes) with the builder now. Then the
+owner's visit, germos stage9/HP-9a.md: `hp down` first, ask for the firewall opening, one step per message. **Ring 9b, the owner's idea and yes: Claude's hands
+and eyes in GermOS, an MCP server on mlrig, and new seeds over the cable**: draft ~/.local/state/kiln-builder/spec-9b-draft.md, plan brief prompts/9b-plan.md.
+
 00000000000000000. 1 Jan 2027, 14:05. **HP day's sitting 2 PASSED; the owner closed ring 8d and handed the running of the HP to Claude** (germos
 bb003e0). **The HP by cable: docs/HP.md.** `hp up`, `hp count`, `hp restart` work on the real HP: first restart by Claude at 14:03, boot 27, 17 s. GermOS
 answers `order: not healthy yet` in its first minute: wait for `S8: healthy`. Installed by the owner's hand; it is a rule, not a lock. The reviewer's six

@@ -72,5 +72,28 @@ when those snapshots go. The processor ran at 96 to 100 °C on all cores, and st
 efficient cores (`AllowedCPUs=16-31` on kilnprojects.slice) it was 78 °C.
 The fix, 1 Jan 2027 (docs/PROJECTS.md, "Disk space"): `build` and `tmp` are subvolumes outside the snapshots, and the launcher pauses a window under
 200 GB free (the reviewer: under 20 % free snapper thins the copies to 50; and systemd refuses to stop a paused unit, so wake it first). Cargo 1.91 and later can keep its bulk apart from `target`: `CARGO_BUILD_BUILD_DIR=.../{workspace-path-hash}`; on a tiny program 3.6 MB
-went there and 0.5 MB stayed. Deleting the snapshots of two days gave back 119 and 293 GB. Still to do: the processor limit, permanent, after
-the power test; the watcher to warn on fast growth.
+went there and 0.5 MB stayed. Deleting the snapshots of two days gave back 119 and 293 GB. Still to do: the watcher to warn on fast growth.
+
+## Power limit for building on all cores (1 Jan 2027)
+
+Question: the owner would like all cores building without 99 °C. Job (`scripts/power-job.sh`): three copies of Tenorite built at once from nothing, as its
+window does, in a sealed unit. Limits are set through powercap, so they are gone after a restart; the BIOS stays on Intel's profile (253 W).
+Predicted before the first run, time against all cores at 253 W: 180 W +6 %, 150 W +12 %, 125 W +20 %, and the present setting (the 16 efficient
+cores, 253 W) +45 %. Hottest: 253 W 98 °C, 180 W 88, 150 W 80, 125 W 73, efficient cores 78. So 150 W on all cores should win.
+
+Measured, each setting twice, in a mixed order (seconds; average and hottest °C):
+
+| Setting | Time | Average | Hottest |
+|---|---|---|---|
+| all cores, 253 W | 37.0, 36.9 | 81, 85 | 91 |
+| all cores, 180 W | 38.9, 38.6 | 71, 70 | 83 |
+| all cores, 150 W | 40.5, 40.2 | 65, 64 | 80 |
+| all cores, 125 W | 42.3, 42.0 | 59, 60 | 72 |
+| 16 small cores, 253 W | 73.1, 71.2 | 65, 64 | 73 |
+
+Six runs on end (4 minutes): 150 W stayed at 65 to 67 °C, hottest 81; 180 W at 70 to 73, hottest 86; 253 W rose from 83 to 88, hottest 94, still rising.
+**Kept: 150 W on all cores, +9 % time.** The predictions for 150 and 180 W were a little too gloomy, and the one for the small cores badly wrong: they take
+almost twice as long (+95 %, not +45 %). Not proven: a whole night; the job is lighter than a real night's. Log the first one.
+`config/systemd/kiln-power-limit.service` sets it at every start and after sleep (the reviewer: a failure must show, so no ConditionPathExists, and `sh -e`).
+Benchmarks on all cores from 1 Jan 2027 on are at 150 W: not to be compared with older ones. Project windows have all cores, but while the GermOS
+builder works they keep to the small ones (`scripts/germos-cc.sh`).
