@@ -4,6 +4,15 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+00000000000000000. 1 Jan 2027, 14:05. **HP day's sitting 2 PASSED; the owner closed ring 8d and handed the running of the HP to Claude** (germos
+bb003e0). **The HP by cable: docs/HP.md.** `hp up`, `hp count`, `hp restart` work on the real HP: first restart by Claude at 14:03, boot 27, 17 s. GermOS
+answers `order: not healthy yet` in its first minute: wait for `S8: healthy`. Installed by the owner's hand; it is a rule, not a lock. The reviewer's six
+findings are fixed, the fixed version not reviewed again (tokens). **The owner's wishes, agreed order** (draft:
+~/.local/state/kiln-builder/hp-wishes-2027-01-01.md): GermOS boots from its own disk; files, note pad, explorer; paint; sound, music maker; one Tenorite
+instrument; graphics and desktop alongside. **Waiting:** the processor power test (owner's yes; 125, 150, 180 W by powercap, runtime only, on all cores,
+when the owner is done at the machine), then the permanent fix for project windows; the smart plug with the HP's After Power Loss. No big builder
+runs before the weekly allowance resets. After the restart of 1 Jan the cores setting and both disk watches are on again (this session).
+
 0000000000000000. 1 Jan 2027, midday. **25 updates installed (glibc, systemd 263-2; no new kernel; `--ignore limine`; log logs/update-2027-01-01.log),
 restart next.** Boot menu checked before it: 104 of 104 checksums match, LTS there, no failed service. Limine 12.12.0 still held, not on HP day.
 **After the restart, first:** (1) `sudo systemctl set-property --runtime kilnprojects.slice AllowedCPUs=16-31` (a restart takes it back, and Tenorite
