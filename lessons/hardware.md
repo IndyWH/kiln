@@ -70,5 +70,7 @@ Tenorite's window built in 13 worktrees at once. Each keeps a `target` folder of
 folder after 11 hours, 69 GB of it in the last hour. The hourly home snapshots hold deleted build files too, so cleaning up frees space only
 when those snapshots go. The processor ran at 96 to 100 °C on all cores, and still 97 to 100 °C with 8 threads kept free; on the 16
 efficient cores (`AllowedCPUs=16-31` on kilnprojects.slice) it was 78 °C.
-To do: make the limit permanent in config/kilnprojects.slice; keep build files out of the snapshots (a build folder on a subvolume of its
-own); a free-space limit that pauses a window by itself; the watcher to warn on fast growth, not only on little space.
+The fix, 1 Jan 2027 (docs/PROJECTS.md, "Disk space"): `build` and `tmp` are subvolumes outside the snapshots, and the launcher pauses a window under
+120 GB free. Cargo 1.91 and later can keep its bulk apart from `target`: `CARGO_BUILD_BUILD_DIR=.../{workspace-path-hash}`; on a tiny program 3.6 MB
+went there and 0.5 MB stayed. Deleting the snapshots of two days gave back 119 and 293 GB. Still to do: the processor limit, permanent, after
+the power test; the watcher to warn on fast growth.

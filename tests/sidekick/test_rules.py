@@ -732,6 +732,73 @@ class ProjectWindow(unittest.TestCase):
             make_room("a")
 
 
+class ProjectDisk(unittest.TestCase):
+    """Build files stay out of the home snapshots, and a window is paused before the disk is full (1 Jan 2027)."""
+
+    def setUp(self):
+        import runpy
+        self.p = runpy.run_path(REPO + "/sidekick/project", run_name="test")
+        self.g = self.p["make_room"].__globals__
+        self.ran, self.told = [], []
+        self.g["free"] = lambda: self.free * 2 ** 30
+        self.g["tell"] = self.told.append
+        self.g["subprocess"] = type("S", (), {"run": staticmethod(self.run_it)})
+        self.code = 0
+
+    def run_it(self, words, **_):
+        self.ran.append(" ".join(words))
+        return type("D", (), {"returncode": self.code})
+
+    def looks(self, floor, *frees):
+        self.ran.clear()
+        for self.free in frees:
+            floor.look()
+        return len(self.ran)
+
+    def test_paused_once_then_only_when_it_gets_worse_or_falls_again(self):
+        floor = self.p["Floor"]("a", "kiln-project-a")
+        self.assertEqual(self.looks(floor, 400, 121, 120), 0)
+        self.assertEqual(self.looks(floor, 119, 119, 115, 110), 1)
+        self.assertEqual(self.ran, ["sudo -n systemctl freeze kiln-project-a"])
+        self.assertEqual(self.looks(floor, 108), 1)
+        self.assertEqual(self.looks(floor, 130, 118), 1)
+        self.assertEqual(len(self.told), 3)
+        self.assertIn("paused", self.told[0])
+
+    def test_a_pause_that_fails_is_said(self):
+        self.code = 1
+        self.looks(self.p["Floor"]("a", "u"), 100)
+        self.assertIn("could NOT be paused", self.told[0])
+
+    def test_go_on_only_with_space(self):
+        for self.free, woken in ((100, 0), (200, 1)):
+            self.ran.clear()
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                self.p["go_on"]("a", "kiln-project-a")
+            self.assertEqual(len(self.ran), woken)
+
+    def test_build_is_emptied_only_when_space_is_short_and_it_is_a_subvolume(self):
+        with tempfile.TemporaryDirectory() as room:
+            os.makedirs(room + "/build/x")
+            self.free = 100
+            self.p["empty_build"](room)          # a plain folder: left alone
+            self.assertEqual(self.ran, [])
+            self.g["os"] = type("O", (), {"listdir": os.listdir, "makedirs": os.makedirs, "chmod": lambda *a: None,
+                                          "stat": lambda _: type("T", (), {"st_ino": 256})})
+            self.free = 300
+            self.p["empty_build"](room)
+            self.assertEqual(self.ran, [])
+            self.free = 100
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.p["empty_build"](room)
+            self.assertEqual(self.ran[0], "sudo -n btrfs subvolume delete %s/build" % room)
+
+    def test_rust_builds_in_the_room(self):
+        env = self.p["environment"]("a", "/r")
+        self.assertEqual(env["CARGO_BUILD_BUILD_DIR"], "/r/build/{workspace-path-hash}")
+        self.assertIn("/r/build", " ".join(self.p["properties"]("/f", "/r")))
+
+
 class PushBehindOptions(unittest.TestCase):
     """git's own options before the word push do not hide it (29 Dec 2026)."""
 

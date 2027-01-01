@@ -39,6 +39,12 @@ Once a day, for a project that already has its private repository:
 
 It fetches `main` into the clean copy (~/.local/state/kiln-projects/NAME.git), checks the new commits for keys, passwords and tokens with gitleaks, pushes only `main`, and checks that the repository is still private. If anything is wrong it stops and pushes nothing. The first time, the Kiln window makes the repository and the clean copy, and scans the whole history.
 
+## Disk space
+
+- Build files and temporary files (`build` and `tmp` in the project's room) are subvolumes of their own, so the home snapshots leave them out. Rust puts its half-finished files in `build`; finished programs stay in the project's `target`.
+- Each minute the launcher looks at the free space. Under 120 GB it pauses the window, and a notice says so. Nothing is lost. When there is space again: `project NAME --go-on`.
+- Opening a project with less than 250 GB free empties its `build` first. That only costs building time.
+
 ## Limits, on purpose
 
 - All windows share one allowance.
