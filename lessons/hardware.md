@@ -62,7 +62,9 @@ Full report: `docs/HARDWARE.md`.
 
 The watcher's report of 22:30 said NOT SAFE while a USB card reader was plugged in. At 22:28 the guard had failed on the reader's four empty
 slots (size 0) and had locked the slot with the card. Most likely cause: a slot with no card cannot be set read-only, and the status counts it
-as not locked. With the reader out the next report (29 Dec 00:07) said OK. Not tried: a card put into a slot of a reader already plugged in.
+as not locked. With the reader out the next report (29 Dec 00:07) said OK. It came back on 1 Jan 2027. Since then the
+watcher tells an empty slot (removable, size 0) from an unlocked disk; the guard is unchanged, and its own `status` still says NOT SAFE. The
+guard's udev rule also acts when a card goes in. Not tried: a card put into a slot of a reader already plugged in.
 
 ## A project window can fill the disk and overheat the processor in a night (30 Dec 2026)
 

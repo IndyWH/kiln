@@ -256,6 +256,23 @@ def boot_loader_problem():
     return "; ".join(found)
 
 
+def empty_slots(status, sysfs="/sys/class/block"):
+    """How many empty card slots make the guard say NOT SAFE; 0 if anything else is wrong.
+    A slot with no card has size 0 and cannot be set read-only. The guard locks a card when it goes in."""
+    if "CRUCIAL NOT FOUND" in status:
+        return 0
+    names = [line.split()[0] for line in status.splitlines() if line.rstrip().endswith("NOT LOCKED")]
+    for name in names:
+        try:
+            with open(os.path.join(sysfs, name, "size")) as size, \
+                    open(os.path.join(sysfs, name, "removable")) as removable:
+                if size.read().strip() != "0" or removable.read().strip() != "1":
+                    return 0
+        except OSError:
+            return 0
+    return len(names)
+
+
 def check_rescue_and_guard(r):
     problem = rescue_problem()
     loader = boot_loader_problem()
@@ -269,7 +286,10 @@ def check_rescue_and_guard(r):
         r.fact("Rescue LTS kernel: in the boot menu.")
     code, out = run(sys.executable or "/usr/bin/python3", GUARD, "status")
     last = out.strip().splitlines()[-1] if out.strip() else ""
-    if last != "Result: OK":
+    empty = empty_slots(out) if last == "Result: NOT SAFE" else 0
+    if empty:
+        r.fact("Disk guard: OK. Every disk is locked; %d card slot%s empty." % (empty, " is" if empty == 1 else "s are"))
+    elif last != "Result: OK":
         r.bad("The disk guard's status is not OK: %s" % (last or "no answer"))
     else:
         r.fact("Disk guard: OK.")

@@ -3,6 +3,7 @@
 import importlib.machinery
 import importlib.util
 import os
+import tempfile
 import unittest
 from unittest import mock
 
@@ -100,6 +101,33 @@ class FillingFast(unittest.TestCase):
 
     def test_nearly_full_still_flagged(self):
         self.assertIn("Only 5%", self.check(50, 0, state={})[0][0])
+
+
+class EmptyCardSlots(unittest.TestCase):
+    """The guard's status with made-up device names."""
+    def count(self, unlocked, devices, tail="Result: NOT SAFE"):
+        status = "\n".join(["DEVICE SERIAL MODEL STATE", "big ****0000 Some disk locked"]
+                           + ["%s - Some slot NOT LOCKED" % name for name in unlocked] + [tail]) + "\n"
+        with tempfile.TemporaryDirectory() as top:
+            for name, (size, removable) in devices.items():
+                os.mkdir(os.path.join(top, name))
+                for what, value in (("size", size), ("removable", removable)):
+                    with open(os.path.join(top, name, what), "w") as f:
+                        f.write("%s\n" % value)
+            return w.empty_slots(status, top)
+
+    def test_only_empty_slots(self):
+        self.assertEqual(self.count(["one", "two"], {"one": (0, 1), "two": (0, 1)}), 2)
+
+    def test_an_unlocked_card_or_disk_is_never_hidden(self):
+        self.assertEqual(self.count(["one", "two"], {"one": (0, 1), "two": (31116288, 1)}), 0)
+        self.assertEqual(self.count(["one"], {"one": (0, 0)}), 0)
+
+    def test_anything_unknown_is_never_hidden(self):
+        self.assertEqual(self.count(["one"], {}), 0)
+        self.assertEqual(self.count([], {}), 0)
+        self.assertEqual(self.count(["one"], {"one": (0, 1)},
+                                    "CRUCIAL NOT FOUND BY SERIAL.\nResult: NOT SAFE"), 0)
 
 
 if __name__ == "__main__":
