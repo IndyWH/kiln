@@ -71,6 +71,6 @@ folder after 11 hours, 69 GB of it in the last hour. The hourly home snapshots h
 when those snapshots go. The processor ran at 96 to 100 °C on all cores, and still 97 to 100 °C with 8 threads kept free; on the 16
 efficient cores (`AllowedCPUs=16-31` on kilnprojects.slice) it was 78 °C.
 The fix, 1 Jan 2027 (docs/PROJECTS.md, "Disk space"): `build` and `tmp` are subvolumes outside the snapshots, and the launcher pauses a window under
-120 GB free. Cargo 1.91 and later can keep its bulk apart from `target`: `CARGO_BUILD_BUILD_DIR=.../{workspace-path-hash}`; on a tiny program 3.6 MB
+200 GB free (the reviewer: under 20 % free snapper thins the copies to 50; and systemd refuses to stop a paused unit, so wake it first). Cargo 1.91 and later can keep its bulk apart from `target`: `CARGO_BUILD_BUILD_DIR=.../{workspace-path-hash}`; on a tiny program 3.6 MB
 went there and 0.5 MB stayed. Deleting the snapshots of two days gave back 119 and 293 GB. Still to do: the processor limit, permanent, after
 the power test; the watcher to warn on fast growth.

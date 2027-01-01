@@ -739,59 +739,110 @@ class ProjectDisk(unittest.TestCase):
         import runpy
         self.p = runpy.run_path(REPO + "/sidekick/project", run_name="test")
         self.g = self.p["make_room"].__globals__
-        self.ran, self.told = [], []
+        self.ran, self.told, self.fails, self.state, self.free = [], [], "", "inactive", 400
         self.g["free"] = lambda: self.free * 2 ** 30
         self.g["tell"] = self.told.append
         self.g["subprocess"] = type("S", (), {"run": staticmethod(self.run_it)})
-        self.code = 0
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.dir = os.path.realpath(d.name)
 
     def run_it(self, words, **_):
-        self.ran.append(" ".join(words))
-        return type("D", (), {"returncode": self.code})
+        line = " ".join(words)
+        if "ActiveState" not in line:
+            self.ran.append(line)
+        if line.startswith("btrfs subvolume create"):
+            os.mkdir(words[-1])
+        bad = bool(self.fails) and self.fails in line
+        return type("D", (), {"returncode": int(bad), "stdout": self.state + "\n"})
 
     def looks(self, floor, *frees):
         self.ran.clear()
         for self.free in frees:
             floor.look()
-        return len(self.ran)
+        return self.ran
+
+    FREEZE = "sudo -n systemctl freeze kiln-project-a"
 
     def test_paused_once_then_only_when_it_gets_worse_or_falls_again(self):
         floor = self.p["Floor"]("a", "kiln-project-a")
-        self.assertEqual(self.looks(floor, 400, 121, 120), 0)
-        self.assertEqual(self.looks(floor, 119, 119, 115, 110), 1)
-        self.assertEqual(self.ran, ["sudo -n systemctl freeze kiln-project-a"])
-        self.assertEqual(self.looks(floor, 108), 1)
-        self.assertEqual(self.looks(floor, 130, 118), 1)
+        self.assertEqual(self.looks(floor, 400, 201, 200), [])
+        self.assertEqual(self.looks(floor, 199, 199, 195, 189), [self.FREEZE])
+        self.assertEqual(self.looks(floor, 188), [self.FREEZE])
+        self.assertEqual(self.looks(floor, 230, 198), [self.FREEZE])
         self.assertEqual(len(self.told), 3)
-        self.assertIn("paused", self.told[0])
+        self.assertIn("is paused", self.told[0])
 
-    def test_a_pause_that_fails_is_said(self):
-        self.code = 1
-        self.looks(self.p["Floor"]("a", "u"), 100)
+    def test_opened_with_little_space_it_has_room_to_clean_up(self):
+        self.free = 150
+        floor = self.p["Floor"]("a", "kiln-project-a")
+        self.assertEqual(self.looks(floor, 150, 141), [])
+        self.assertEqual(self.looks(floor, 139), [self.FREEZE])
+
+    def test_a_pause_that_fails_is_said_once_and_tried_again(self):
+        floor = self.p["Floor"]("a", "kiln-project-a")
+        self.fails = "freeze"
+        self.assertEqual(self.looks(floor, 199, 199), [self.FREEZE] * 2)
+        self.assertEqual(len(self.told), 1)
         self.assertIn("could NOT be paused", self.told[0])
+        self.fails = ""
+        self.looks(floor, 199)
+        self.assertIn("is paused", self.told[1])
 
-    def test_go_on_only_with_space(self):
-        for self.free, woken in ((100, 0), (200, 1)):
+    def words(self, *words):
+        os.makedirs(self.dir + "/Projects/a", exist_ok=True)
+        self.g["HOME"], self.g["ROOMS"] = self.dir, self.dir + "/rooms"
+        self.ran.clear()
+        with self.assertRaises(SystemExit) as end, contextlib.redirect_stderr(io.StringIO()) as said, \
+                contextlib.redirect_stdout(io.StringIO()):
+            self.p["main"](["a"] + list(words))
+        return end.exception.code, said.getvalue()
+
+    @unittest.skipUnless(os.getuid() == 1000, "the launcher runs as the owner only")
+    def test_wake_and_close(self):
+        self.state, self.free = "active", 90
+        self.assertEqual(self.words("--go-on")[0], 0)
+        self.assertEqual(self.ran, ["sudo systemctl thaw kiln-project-a"])
+        self.assertEqual(self.words("--close")[0], 0)
+        self.assertEqual(self.ran, ["sudo systemctl thaw kiln-project-a", "sudo systemctl stop kiln-project-a"])
+        for self.state in ("active", "deactivating", "activating"):
+            self.assertIn("project a --close", self.words()[1])
+            self.assertEqual(self.ran, [])
+
+    def test_the_room_has_two_subvolumes_and_keeps_them(self):
+        self.g["ROOMS"] = self.dir + "/rooms"
+        want = ["btrfs subvolume create %s/rooms/%s/%s" % (self.dir, n, p) for n in ("a", "build") for p in ("tmp", "build")]
+        for name in ("a", "a", "build"):
+            self.p["make_room"](name)
+        self.assertEqual(self.ran, want)
+
+    def test_build_is_emptied_only_when_space_is_short_and_it_is_a_closed_windows_subvolume(self):
+        room, number = self.dir, [1]
+        os.makedirs(room + "/build/x")
+        names = {n: getattr(os, n) for n in ("listdir", "makedirs", "path")}
+        names.update(chmod=lambda *a: None, lstat=lambda _: type("T", (), {"st_ino": number[0]}))
+        self.g["os"] = type("O", (), names)
+        gone = "sudo -n btrfs subvolume delete %s/build" % room
+
+        def empty(free, inode, state):
             self.ran.clear()
-            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
-                self.p["go_on"]("a", "kiln-project-a")
-            self.assertEqual(len(self.ran), woken)
-
-    def test_build_is_emptied_only_when_space_is_short_and_it_is_a_subvolume(self):
-        with tempfile.TemporaryDirectory() as room:
-            os.makedirs(room + "/build/x")
-            self.free = 100
-            self.p["empty_build"](room)          # a plain folder: left alone
-            self.assertEqual(self.ran, [])
-            self.g["os"] = type("O", (), {"listdir": os.listdir, "makedirs": os.makedirs, "chmod": lambda *a: None,
-                                          "stat": lambda _: type("T", (), {"st_ino": 256})})
-            self.free = 300
-            self.p["empty_build"](room)
-            self.assertEqual(self.ran, [])
-            self.free = 100
-            with contextlib.redirect_stdout(io.StringIO()):
-                self.p["empty_build"](room)
-            self.assertEqual(self.ran[0], "sudo -n btrfs subvolume delete %s/build" % room)
+            self.free, number[0], self.state = free, inode, state
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                self.p["empty_build"](room, "u")
+            return list(self.ran), said.getvalue()
+        self.assertEqual(empty(100, 1, "inactive")[0], [])        # a plain folder
+        self.assertEqual(empty(300, 256, "inactive")[0], [])      # space enough
+        self.assertEqual(empty(100, 256, "deactivating")[0], [])  # the old window still closes
+        self.fails = "delete"
+        ran, said = empty(100, 256, "inactive")
+        self.assertEqual(ran, [gone])
+        self.assertIn("could not be deleted", said)
+        self.fails = ""
+        os.rename(room + "/build", room + "/gone")
+        names["listdir"] = lambda _: ["x"]
+        self.g["os"] = type("O", (), names)
+        self.assertEqual(empty(100, 256, "inactive")[0], [gone, "btrfs subvolume create %s/build" % room])
+        self.assertTrue(os.path.isdir(room + "/build"))
 
     def test_rust_builds_in_the_room(self):
         env = self.p["environment"]("a", "/r")

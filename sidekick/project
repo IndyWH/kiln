@@ -3,7 +3,8 @@
 
   project tenorite           goes on with this project's last conversation, or starts one
   project tenorite --check   tries the walls, starts no Claude
-  project tenorite --go-on   wakes a window that was paused because the disk was nearly full
+  project tenorite --go-on   wakes a window that was paused because the disk was filling up
+  project tenorite --close   closes a window whose terminal is gone, paused or not
 
 Several project windows can run side by side, beside the one Kiln window (29 Dec 2026,
 docs/PROJECTS.md). The walls are a sealed systemd unit, as for the GermOS builder, not a
@@ -28,8 +29,10 @@ PARTS = ("claude", "cache", "cargo", "run", "tmp", "build")  # what a project ma
 # give their space back at once (30 Dec 2026: snapshots held 290 GB of them).
 NOT_KEPT = ("tmp", "build")
 GIB = 2 ** 30
-ROOMY = 250 * GIB  # opening with less free than this empties the build folder first: it only costs time
-FLOOR = 120 * GIB  # with less free than this the window is paused, not stopped
+ROOMY = 300 * GIB  # opening with less free than this empties the build folder first: it only costs time
+# With less free than this the window is paused. Just above snapper's own line: under 20 % free (199 GB) it thins
+# the safety copies out to the newest 50.
+FLOOR = 200 * GIB
 NOT_HERE = {"kiln": "Kiln's own window changes the whole machine: open it with  cd ~/Projects/kiln && claude",
             "germos": "GermOS has its own builder. It is started from the Kiln window."}
 SNAPSHOT_EVERY = 3600
@@ -50,7 +53,7 @@ def make_room(name):
     and a link that is there all the same stops the start."""
     room = ROOMS + "/" + name
     for path in [ROOMS, room] + [room + "/" + p for p in PARTS]:
-        if os.path.basename(path) in NOT_KEPT and not os.path.lexists(path):
+        if path in [room + "/" + p for p in NOT_KEPT] and not os.path.lexists(path):
             own_subvolume(path)
         os.makedirs(path, mode=0o700, exist_ok=True)
         if os.path.realpath(path) != path:
@@ -68,16 +71,24 @@ def free():
     return shutil.disk_usage(HOME).free
 
 
-def empty_build(room):
+def is_open(unit):
+    """A window that is still closing counts as open."""
+    return subprocess.run(["systemctl", "show", "--value", "-p", "ActiveState", unit], capture_output=True,
+                          text=True, check=False).stdout.strip() not in ("inactive", "failed")
+
+
+def empty_build(room, unit):
     """Every project's build files can be made again. Only a subvolume at the exact place is deleted."""
     path = room + "/build"
-    if free() >= ROOMY or not os.listdir(path) or os.stat(path).st_ino != 256:
+    if free() >= ROOMY or not os.listdir(path) or os.lstat(path).st_ino != 256 or is_open(unit):
         return
     print("Less than %d GB is free, so this project's old build files go first." % (ROOMY // GIB), flush=True)
     if subprocess.run(["sudo", "-n", "btrfs", "subvolume", "delete", path],
                       capture_output=True, check=False).returncode == 0:
         own_subvolume(path)
         os.makedirs(path, mode=0o700, exist_ok=True)
+    else:
+        print("They could not be deleted, so they stay. Tell the Kiln window.", flush=True)
 
 
 def tell(text):
@@ -85,26 +96,35 @@ def tell(text):
 
 
 def go_on(name, unit):
-    if free() < FLOOR:
-        stop("Less than %d GB is still free, so %s stays paused. Tell the Kiln window." % (FLOOR // GIB, name))
+    """Always wakes: a project can only clean up after itself when it is awake."""
+    print("%d GB is free. If that falls by another 10 GB, %s is paused again." % (free() // GIB, name), flush=True)
     sys.exit(subprocess.run(["sudo", "systemctl", "thaw", unit], check=False).returncode)
 
 
+def close(unit):
+    """systemd refuses to stop a paused unit (tried 1 Jan 2027), so it is woken first."""
+    subprocess.run(["sudo", "systemctl", "thaw", unit], check=False)
+    sys.exit(subprocess.run(["sudo", "systemctl", "stop", unit], check=False).returncode)
+
+
 class Floor:
-    """Looks each minute. Pauses the window once when the disk is nearly full; after a go-on it pauses again only if the
-    space has been back above the floor in between, or has fallen by another 10 GB."""
+    """Looks each minute. Pauses the window when the disk fills up; then again only if the space has been back above
+    the floor in between, or has fallen by another 10 GB. A window opened with little space has those 10 GB too."""
     def __init__(self, name, unit):
-        self.name, self.unit, self.at = name, unit, FLOOR
+        self.name, self.unit, self.at, self.told = name, unit, min(FLOOR, free() - 10 * GIB), False
 
     def look(self):
         now = free()
         if now >= FLOOR:
-            self.at = FLOOR
+            self.at, self.told = FLOOR, False
         elif now < self.at:
-            self.at = now - 10 * GIB
             done = subprocess.run(["sudo", "-n", "systemctl", "freeze", self.unit], capture_output=True, check=False)
-            tell("The disk is nearly full, so %s is %s. Nothing is lost. Tell the Kiln window."
-                 % (self.name, "paused" if done.returncode == 0 else "filling it, and could NOT be paused"))
+            if done.returncode == 0:
+                self.at, self.told = now - 10 * GIB, False
+                tell("The disk is filling up, so %s is paused. Nothing is lost. Tell the Kiln window." % self.name)
+            elif not self.told:  # tried again each minute, said once
+                self.told = True
+                tell("The disk is filling up, and %s could NOT be paused. Tell the Kiln window." % self.name)
 
 
 def properties(folder, room):
@@ -192,8 +212,11 @@ def main(argv):
     unit = "kiln-project-%s%s" % (name, "-check" if check else "")
     if "--go-on" in rest:
         go_on(name, unit)
-    if subprocess.run(["systemctl", "is-active", "--quiet", unit], check=False).returncode == 0:
-        stop("%s is already open in another window. One window per project." % name)
+    if "--close" in rest:
+        close(unit)
+    if is_open(unit):
+        stop("%s is already open in another window. One window per project.\n"
+             "If that window is gone, close what is left of it with:  project %s --close" % (name, name))
     room = make_room(name)
     if check:
         inner = ["/usr/bin/python3", "-I", "/usr/local/lib/kiln-guard/kiln_rules.py", "walls"]
@@ -221,7 +244,7 @@ def main(argv):
 
     if not snapshot(name):
         stop("The snapshot of the home folder failed, so the project was not opened. Tell the Kiln window.")
-    empty_build(room)
+    empty_build(room, unit)
     print("Opening %s in its own walls. It can change only %s." % (name, folder), flush=True)
     window, floor, due = subprocess.Popen(run), Floor(name, unit), time.monotonic() + SNAPSHOT_EVERY
     while True:

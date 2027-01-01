@@ -42,8 +42,9 @@ It fetches `main` into the clean copy (~/.local/state/kiln-projects/NAME.git), c
 ## Disk space
 
 - Build files and temporary files (`build` and `tmp` in the project's room) are subvolumes of their own, so the home snapshots leave them out. Rust puts its half-finished files in `build`; finished programs stay in the project's `target`.
-- Each minute the launcher looks at the free space. Under 120 GB it pauses the window, and a notice says so. Nothing is lost. When there is space again: `project NAME --go-on`.
-- Opening a project with less than 250 GB free empties its `build` first. That only costs building time.
+- Each minute the launcher looks at the free space. Under 200 GB (just above snapper's own line, where it thins the safety copies out) it pauses the window, and a notice says so. Nothing is lost. `project NAME --go-on` wakes it; it is paused again only if another 10 GB goes.
+- A paused window does not answer its keys. If its terminal was closed: `project NAME --close`, then open it again.
+- Opening a project with less than 300 GB free empties its `build` first. That only costs building time.
 
 ## Limits, on purpose
 

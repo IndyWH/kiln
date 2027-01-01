@@ -1070,8 +1070,11 @@ def project_session(name):
           "in its status page under NEEDS THE OWNER, and go on with other work.\n"
           "- Your helpers may write here too. Give each its own git worktree inside the project folder, so "
           "that two never write the same files.\n"
-          "- There is no snapshot and no undo here: commit to git often.\n"
-          "- Other projects may be running beside this one." % (name, name))
+          "- There is no snapshot and no undo here: commit to git often. /tmp and the build folder are in no "
+          "safety copy at all: keep notes in the project.\n"
+          "- Rust's build files are in %s%s/build, not in target. Count that folder in any check of disk space, "
+          "and run cargo clean in a worktree before you remove it. When the disk fills up, this window is paused.\n"
+          "- Other projects may be running beside this one." % (name, name, PROJECT_ROOMS, name))
     return 0
 
 
@@ -1094,7 +1097,7 @@ def cmd_walls():
 
     room = PROJECT_ROOMS + name
     bad += ["cannot write in " + p for p in (projects + name, "/tmp", "/dev/shm", room + "/claude",
-                                             room + "/cache", room + "/cargo") if not can_write(p)]
+                                             room + "/cache", room + "/cargo", room + "/build") if not can_write(p)]
     outside = [projects + d for d in os.listdir(projects) if d != name]
     outside += [PROJECT_ROOMS + d for d in os.listdir(PROJECT_ROOMS)]  # the room itself holds its parts
     bad += ["can write in " + p for p in outside + [OWNER_HOME, "/var/tmp", "/run", "/srv"]
