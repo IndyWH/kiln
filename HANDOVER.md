@@ -4,6 +4,16 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+0000000000000000. 1 Jan 2027, midday. **25 updates installed (glibc, systemd 263-2; no new kernel; `--ignore limine`; log logs/update-2027-01-01.log),
+restart next.** Boot menu checked before it: 104 of 104 checksums match, LTS there, no failed service. Limine 12.12.0 still held, not on HP day.
+**After the restart, first:** (1) `sudo systemctl set-property --runtime kilnprojects.slice AllowedCPUs=16-31` (a restart takes it back, and Tenorite
+then heats the processor to 100 C); (2) start the two disk watches again: wake me under 160 GB; under 120 GB freeze kiln-project-tenorite, as the owner
+allowed. Both BEFORE the owner types `project tenorite`. (3) Then **sitting 2 of HP day, today**: germos stage8/HP-8d.md, one step per message. The owner
+waits for my OK before `take`: the count N must be at least 3681. The release files and part.bin were checked on 31 Dec.
+**Tenorite is on GitHub, PRIVATE** (github.com/IndyWH/tenorite, only `main`), by `scripts/project-push tenorite` (docs/PROJECTS.md); first real use
+today, 96 commits. **Disk:** the operator cannot delete snapshots, the rules refuse it even on the owner's yes: give the owner
+`sudo snapper -c home delete FIRST-LAST` after listing them. Done on 30 and 31 Dec (22 and 82 copies; 119 and 293 GB back). The real fix is still to build.
+
 000000000000000. 30 Dec 2026, 08:40. Both repos pushed at 07:46 on the owner's word; commits since are not. F9 was not needed. **Tenorite filled the disk
 (276 GB of build files) and ran the processor at 100 C:** its window now has CPUs 16-31 (runtime only), and at the owner's paste it cleaned itself to
 about 20 GB. Free: 306 GB; the hourly home snapshots still hold the old files. **Two background watches in this session:** wake me under 220 GB; under
