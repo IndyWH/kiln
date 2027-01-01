@@ -61,5 +61,46 @@ class RescueEntrySameAsHook(unittest.TestCase):
                 self.assertEqual(w.rescue_entry(*args), kiln_rules.rescue_entry(*args))
 
 
+class FillingFast(unittest.TestCase):
+    """A disk of 1000 GB, looked at again some hours after it had 500 GB free."""
+    def check(self, free, hours, state=None):
+        state = {"space": {"at": 1000.0, "free": 500e9}} if state is None else state
+        r = w.Report()
+        usage = mock.Mock(total=1000e9, free=free * 1e9)
+        with mock.patch.object(w.shutil, "disk_usage", return_value=usage):
+            w.check_space(r, state, now=1000.0 + hours * 3600)
+        return r.attention, state
+
+    def test_fast_is_flagged(self):
+        found, state = self.check(350, 24)
+        self.assertEqual(len(found), 1)
+        self.assertIn("150 GB less free in 24 hours", found[0])
+        self.assertIn("in about 24 hours", found[0])
+        self.assertEqual(state["space"]["free"], 350e9)
+
+    def test_already_under_the_line(self):
+        self.assertIn("go now", self.check(190, 24)[0][0])
+
+    def test_slow_or_far_off_is_quiet(self):
+        self.assertEqual(self.check(485, 24)[0], [])
+        self.assertEqual(self.check(450, 24)[0], [])
+
+    def test_freed_space_is_quiet(self):
+        self.assertEqual(self.check(600, 24)[0], [])
+
+    def test_too_soon_keeps_the_old_reading(self):
+        found, state = self.check(480, 0.5)
+        self.assertEqual(found, [])
+        self.assertEqual(state["space"]["free"], 500e9)
+
+    def test_first_run(self):
+        found, state = self.check(300, 0, state={})
+        self.assertEqual(found, [])
+        self.assertEqual(state["space"]["free"], 300e9)
+
+    def test_nearly_full_still_flagged(self):
+        self.assertIn("Only 5%", self.check(50, 0, state={})[0][0])
+
+
 if __name__ == "__main__":
     unittest.main()

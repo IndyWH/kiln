@@ -108,8 +108,21 @@ def check_btrfs(r):
         r.fact("btrfs: no errors.")
 
 
-def check_space(r):
+def check_space(r, state, now=None):
     usage = shutil.disk_usage("/")
+    now = now or time.time()
+    last = state.get("space") or {}
+    hours = (now - last.get("at", now)) / 3600
+    if hours >= 1:  # a pace from less than an hour says little
+        pace = (last["free"] - usage.free) / hours * 24
+        # Under 20 % free snapper thins the safety copies out to the newest 50.
+        left = usage.free - usage.total * 0.2
+        if pace > 20e9 and left < 2 * pace:
+            r.bad("The P2 is filling fast: %.0f GB less free in %.0f hours. At that pace the older safety copies go %s."
+                  % ((last["free"] - usage.free) / 1e9, hours,
+                     "in about %.0f hours" % (left / pace * 24) if left > 0 else "now"))
+    if hours >= 1 or not last:
+        state["space"] = {"at": now, "free": usage.free}
     free = usage.free / usage.total * 100
     if free < 10:
         r.bad("Only %.0f%% of the P2 is free (%.0f GB)." % (free, usage.free / 1e9))
@@ -417,7 +430,8 @@ def main(argv):
     except (OSError, ValueError):
         state = {}
     r = Report()
-    for check in (check_services, lambda r: check_disk(r, state), check_btrfs, check_space, check_boot,
+    for check in (check_services, lambda r: check_disk(r, state), check_btrfs,
+                  lambda r: check_space(r, state), check_boot,
                   check_snapshots, check_rescue_and_guard, check_kiln_kernel, check_updates,
                   lambda r: check_news(r, state), check_foreign_updates, check_v3):
         try:
