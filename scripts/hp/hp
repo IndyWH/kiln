@@ -3,12 +3,17 @@
 
   hp up | down      start or stop the helper that holds the cable
   hp count          ask GermOS for its counts: the quickest sign of life
+  hp look           what is on the HP's screen
+  hp facts          what GermOS says about itself
   hp undo           take back the last change of a part (closes the app that is running)
   hp restart        restart GermOS, and wait until its keyboard is ready
+  hp last           how the last order ended
+  hp resume WORDS   let Claude go on after the owner's stop, with the owner's words
   hp watch [SECS]   show what the HP says, 10 seconds unless told otherwise
   hp log [LINES]    the last lines of the log, 40 unless told otherwise
 """
 
+import json
 import os
 import socket
 import subprocess
@@ -18,9 +23,10 @@ import time
 SOCKET = os.environ.get("KILN_HP_SOCKET", "/run/kiln-hp/line.sock")
 LOG = "/var/log/kiln-hp/line.log"
 UNIT = "kiln-hp-line.service"
-ORDERS = {"count": "germos count", "undo": "germos molt undo", "restart": "germos restart"}
-READY = "S7: keyboard ready"
+ORDERS = {"count": "germos count", "undo": "germos molt undo", "restart": "germos restart", "look": "hand look",
+          "facts": "hand facts", "last": "hand last"}
 OWN = "\x01"      # the helper's own words start with this; the HP's never hold it
+ORDER_MAX = 1200  # seconds: longer than the helper lets any of these orders take
 
 
 def lines(sock, seconds):
@@ -50,36 +56,25 @@ def connect():
     return sock
 
 
-def order(word):
+def order(word, line=None):
     sock = connect()
-    sock.sendall(ORDERS[word].encode() + b"\n")
-    answer, undone = None, False
-    said = lines(sock, 150 if word == "restart" else 20)   # one reader for it all: lines that come together must not get lost
-    for text in said:
-        if text.startswith(OWN):
-            print("The helper: " + text[1:])
-            return 1
-        print(text)
-        undone = undone or (text.startswith("molt: ") and " undo " in text)
-        if "order: " in text:            # a key typed on the HP can stand before it on the same line
-            answer = text.split("order: ", 1)[1]
-            break
-    if answer is None:
-        print("No answer from the HP.")
-        return 1
-    if word == "count":
-        return 0 if answer.startswith("count ") else 1
-    if word == "undo":
-        if answer == "done" and not undone:
-            print("GermOS answered, but reported no undo. Look before trying again: a second undo goes back one more.")
-        return 0 if answer == "done" and undone else 1
-    if answer != "restart":
-        return 1
-    for text in said:
-        print(text)
-        if READY in text:
-            return 0
-    print("GermOS did not come back.")
+    sock.sendall((line or ORDERS[word]).encode("ascii", "replace") + b"\n")
+    for text in lines(sock, ORDER_MAX):
+        if not text.startswith(OWN):
+            if word == "restart":
+                print(text)
+            continue
+        answer = json.loads(text[1:])
+        for row in answer.get("rows", ()):
+            print(row)
+        for name, value in answer.get("facts", {}).items():
+            print("%-7s %s" % (name, value))
+        if answer.get("stopped"):
+            print("The hands are stopped: %s." % answer["stopped"])
+        if answer["say"]:
+            print(answer["say"])
+        return 0 if answer["ok"] else 1
+    print("No answer from the helper.")
     return 1
 
 
@@ -102,6 +97,8 @@ def up():
 
 def main(argv):
     word = argv[0] if argv else ""
+    if word == "resume" and argv[1:]:
+        return order(word, "hand resume " + " ".join(" ".join(argv[1:]).split())[:1000])
     number = int(argv[1]) if len(argv) == 2 and argv[1].isdigit() else None
     if len(argv) > 1 and (number is None or word not in ("watch", "log")):
         word = ""

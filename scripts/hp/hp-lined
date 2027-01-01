@@ -1,25 +1,84 @@
 #!/usr/bin/python3 -I
-"""hp-lined PORT SOCKET LOG: holds the cable to the HP and passes on a few fixed orders. See docs/HP.md.
+"""hp-lined PORT SOCKET LOG SEEDS: holds the cable to the HP, and is Claude's hands and eyes in GermOS. See docs/HP.md.
 
-It is the only program between Claude and the cable. A client of SOCKET sends one line; if that line is exactly one of
-ORDERS it goes to the HP, otherwise it is refused and nothing is sent. Everything the HP says goes to the log and to
-every client, with unprintable bytes spelled out. So nothing but these orders can ever be typed on the HP from here,
-also not when another system with a login on its serial line runs there.
+It is the only program between Claude and the cable. A client of SOCKET sends one line: one of WORDS with its fields. The
+helper checks them, makes the lines for GermOS itself (GermOS's stage9/HANDS.md, sections 2 to 5 and 9), and answers that
+client with one line: OWN and a JSON object. So nothing but those lines can reach the HP, also not when another system with a
+login on its serial line runs there. Everything the HP says goes to the log and to every client, unprintable bytes spelled out.
+
+The owner comes first: a key or a move of the mouse on the HP stops the hands, and they stay stopped until `hand resume`
+brings the owner's own words. The stop is kept in a file beside the log, so it outlives the helper.
 """
 
 import datetime
 import fcntl
+import hashlib
+import json
 import os
+import re
 import select
 import socket
 import sys
 import termios
+import time
+import zlib
 
-ORDERS = (b"germos count", b"germos molt undo", b"germos restart")
+WORDS = ("germos count", "germos molt undo", "germos restart", "hand look", "hand facts", "hand keys HEX", "hand open NAME",
+         "hand close", "hand click CCC RRR", "hand seed SHA256", "hand resume WORDS", "hand last")
 OWN = "\x01"              # starts the helper's own words to a client; the HP's can never hold this byte (plain)
 LINE_MAX = 4096          # a longer line from the HP is cut here
+CLIENT_MAX = 2100        # a longer line from a client is refused
 CLIENTS_MAX = 8
 LOG_MAX = 20_000_000     # then the log moves to LOG.1, and the older LOG.1 goes
+SEED_MAX = 1_048_064
+READY = "S7: keyboard ready"
+MARKERS = ("hand: ", "look: ", "facts: ", "seed: ")
+STOPS = {"hand: busy": "someone is using the HP", "hand: off": "the owner has switched the hands off"}
+OWNER_KEY = re.compile("hand: keys [0-9a-f]{2} [0-9a-f]{2} owner")
+LOOK_ROW = re.compile("look: row ([0-9a-f]{3}) ((?:[ -~]*[!-~])?)")
+LOOK_END = re.compile("look: end ([0-9a-f]{3})")
+ANSWER_S, QUESTION_S, GROW_S = 90, 150, 600     # how long an answer may take: at most, after a question, after a grow (HANDS.md 3.2)
+FACTS = re.compile(
+    r"facts: seed (?P<seed>[0-9a-z]{1,8}) place (?P<place>file|a|b|c|none) try (?P<try>yes|no) sha (?P<sha>[0-9a-f]{16}|-)"
+    r" seq (?P<seq>[0-9a-f]{8}|-) good (?P<good>file|a|b|c|-) state (?P<state>settled|trying|try|failed|-)"
+    r" screen (?P<screen>[0-9a-f]{3} [0-9a-f]{3}) focus (?P<focus>app|prompt) app (?P<app>\S+) hands (?P<hands>on|off)"
+    r" line (?P<line>owner|hands|none) human (?P<human>yes|no) health (?P<health>yes|no|none) last (?P<last>[0-9a-f]{2}|--)")
+GONE, DAMAGED, OLD, NOFIT = "gone", "damaged", "old", "nofit"     # ends of an exchange that are no answer
+WHY = {GONE: "GermOS did not answer.", DAMAGED: "The line is damaged: three answers in a row were not whole.",
+       OLD: "This GermOS does not know that order.", NOFIT: "GermOS gave no clear answer."}
+
+
+class Failed(Exception):
+    """An order that ends here, with what to tell the client."""
+
+
+def seal(text):
+    return "%s %08x" % (text, zlib.crc32(text.encode()))
+
+
+def sealed(line):
+    """The answer in a line of the HP's: the first marker from which the rest carries its own check sum (HANDS.md 2.4). Every
+    answer is plain ASCII, so a line with anything else in it, spelled out by plain(), never passes."""
+    for at in sorted(m.start() for mark in MARKERS for m in re.finditer(mark, line)):
+        text = line[at:-9]
+        if text and seal(text) == line[at:]:
+            return text
+    return None
+
+
+def marked(line):
+    return any(mark in line for mark in MARKERS)
+
+
+def cells(text):
+    """A look's row with one character for each cell of the screen, so that columns can be counted."""
+    def one(m):
+        byte = int(m[1], 16)
+        if byte == 1:
+            return "\u2588"                       # the solid block
+        letter = chr(byte & 0x7F)               # a cell with its top bit set is the letter in inverse colours
+        return letter if " " <= letter <= "~" and (byte >= 0x80 or byte == 0x5C) else "?"
+    return re.sub(r"\\([0-9a-f]{2})", one, text)
 
 
 def open_port(path):
@@ -42,21 +101,464 @@ def plain(raw):
     return "".join(c if c.isprintable() else "\\x%02x" % ord(c) for c in text)
 
 
+class Hands:
+    """The orders, one at a time. Each is a generator: it yields the time it wants to be woken at, and is given the next line
+    the HP says, or None once that time has come."""
+
+    def __init__(self, write, note, seeds, stop_path):
+        self.write, self.note, self.seeds, self.stop_path = write, note, seeds, stop_path
+        self.clock = time.monotonic
+        self.stopped = self.stop_before()               # why the owner's stop holds
+        self.slow_until = 0     # until when GermOS may be waiting for its broker
+        self.number = None      # the NN last used
+        self.ready_at = None    # when the HP last said that it is ready
+
+    def send(self, line):
+        self.note("> %s" % line)
+        if not self.write(line.encode() + b"\n"):
+            raise Failed("The order did not go out whole.")
+
+    def heard(self, line, running):
+        """Everything the HP says passes here first, whether an order runs or not."""
+        if READY in line:
+            self.ready_at, self.slow_until = self.clock(), 0
+        elif re.search(r"(^|> ?)! ", line):             # a grow, or a question: GermOS waits for its broker
+            self.slow_until = self.clock() + GROW_S
+        elif re.search(r"(^|> ?)\? ", line):
+            self.slow_until = max(self.slow_until, self.clock() + QUESTION_S)
+        answer = sealed(line)
+        if answer and (OWNER_KEY.fullmatch(answer) or answer == "hand: off" or (answer in STOPS and not running)):
+            self.stop(STOPS.get(answer, STOPS["hand: busy"]))       # also when it comes too late for its order
+
+    # --- the owner's stop
+
+    def stop_before(self):
+        try:
+            with open(self.stop_path, encoding="utf-8") as f:
+                return f.read().strip() or "it was stopped before"
+        except FileNotFoundError:
+            return None
+        except (OSError, ValueError):
+            return "it cannot be seen whether the owner stopped it"
+
+    def stop(self, why):
+        if not self.stopped:
+            self.note("! the owner's stop: %s" % why)
+        self.stopped = why
+        try:
+            with open(self.stop_path, "w", encoding="utf-8") as f:
+                f.write(why + "\n")
+        except OSError as exc:
+            self.note("! the stop could not be written down: %s" % exc)
+
+    def resume(self, words):
+        """False when the stop cannot be taken away."""
+        self.note("! the owner said: %s" % words)
+        try:
+            os.unlink(self.stop_path)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            return False
+        self.stopped = None
+        return True
+
+    def check_stop(self):
+        if self.stopped:
+            raise Failed("Stopped: %s. Ask the owner before going on." % self.stopped)
+
+    # --- one line and its answer (HANDS.md 3.2)
+
+    def ask(self, text, fits, once=False, patient=False, limit=ANSWER_S):
+        """Sends a sealed line until an answer fits. Returns it, or GONE, DAMAGED, OLD or NOFIT. once: sent again only after a
+        sealed `hand: ?`. patient: a busy GermOS is not taken for the owner's stop yet."""
+        line, kinds = seal(text), []
+        while True:
+            self.send(line)
+            answer = yield from self.one_answer(fits, limit)
+            if answer not in (DAMAGED, OLD, NOFIT, "hand: ?"):
+                self.stop_by(answer, patient)
+                return answer
+            kinds.append(answer)
+            if once and kinds != ["hand: ?"]:
+                return NOFIT
+            if len(kinds) == 3:
+                return OLD if kinds == [OLD] * 3 else DAMAGED
+
+    def stop_by(self, answer, patient):
+        if answer in STOPS and not (patient and answer == "hand: busy"):
+            self.stop(STOPS[answer])
+
+    def one_answer(self, fits, limit=ANSWER_S):
+        start, before = self.clock(), self.ready_at
+        poke = start + 3
+        while True:
+            end = max(start + limit, self.slow_until)
+            line = yield min(poke, end)
+            if line is None:
+                if self.clock() >= end:
+                    return GONE
+                self.note("> (an empty line)")
+                self.write(b"\n")
+                poke += 3
+                continue
+            if self.ready_at != before:                 # the HP has started again: that line will never be answered
+                return GONE
+            answer = sealed(line)
+            if answer == "seed: not kept":              # said by itself, no answer to anything
+                raise Failed("GermOS has given the new version up and goes back to the old one.")
+            if answer is not None:
+                return answer if answer == "hand: ?" or answer in STOPS or re.fullmatch(fits, answer) else NOFIT
+            if line.endswith("order: ?"):
+                return OLD
+            if marked(line):
+                return DAMAGED
+
+    def clear(self, answer):
+        """The answer, when it is one; otherwise the end of the order."""
+        if answer in WHY:
+            raise Failed(WHY[answer])
+        if answer in STOPS:
+            raise Failed("Stopped: %s. Ask the owner before going on." % STOPS[answer])
+        return answer
+
+    def facts(self):
+        """GermOS's facts, or OLD from a GermOS without hands."""
+        answer = yield from self.ask("germos facts", FACTS.pattern)
+        if answer == OLD:
+            return OLD
+        return FACTS.fullmatch(self.clear(answer)).groupdict()
+
+    def known_facts(self):
+        return self.clear_old((yield from self.facts()))
+
+    def clear_old(self, got):
+        if got == OLD:
+            raise Failed("The GermOS on the HP has no hands and eyes yet.")
+        return got
+
+    def may_act(self):
+        """GermOS's facts, when the hands may do something now."""
+        self.check_stop()
+        got = yield from self.known_facts()
+        self.watch(got)
+        return got
+
+    def watch(self, got):
+        if got["hands"] == "off":
+            self.stop(STOPS["hand: off"])
+        elif got["human"] == "yes":
+            self.stop(STOPS["hand: busy"])
+        self.check_stop()
+        self.number = None if got["last"] == "--" else int(got["last"], 16)
+
+    def not_on_owners_line(self, got):
+        if got["line"] == "owner":
+            raise Failed("Not sent: the owner has an unfinished line on the HP.")
+
+    def next_number(self):
+        self.number = 0 if self.number is None else (self.number + 1) % 256
+        return "%02x" % self.number
+
+    def rest(self, seconds):
+        """Lets the time pass, and the HP's lines with it."""
+        end = self.clock() + seconds
+        while (yield end) is not None:
+            pass
+
+    # --- the three orders of PARTS.md
+
+    def count(self):
+        self.send("germos count")
+        end = self.clock() + 20
+        while (line := (yield end)) is not None:
+            if "order: " in line:
+                said = line.split("order: ", 1)[1]
+                return {"ok": said.startswith("count "), "say": "GermOS answered: " + said}
+        raise Failed(WHY[GONE])
+
+    def undo_or_restart(self, undo):
+        """GermOS itself does not hold these back for the owner, so this does (HANDS.md 9.1)."""
+        self.check_stop()
+        got = yield from self.facts()
+        if got != OLD:
+            self.watch(got)
+            self.not_on_owners_line(got)
+        elif undo:
+            raise Failed("Not sent: this GermOS can hang on an undo while a long line stands unfinished on its screen.")
+        self.ready_at = None
+        self.send("germos molt undo" if undo else "germos restart")
+        end, undone = self.clock() + 20, False
+        while (line := (yield end)) is not None:
+            undone = undone or (line.startswith("molt: ") and " undo " in line)
+            if "order: " not in line:
+                continue
+            said = line.split("order: ", 1)[1]
+            if said == "busy":
+                self.stop(STOPS["hand: busy"])
+                self.check_stop()
+            if undo:
+                if said == "done" and not undone:
+                    raise Failed("GermOS answered, but reported no undo. Look before trying again: a second undo goes back one more.")
+                return {"ok": said == "done", "say": "GermOS answered: " + said}
+            if said != "restart":
+                return {"ok": False, "say": "GermOS answered: " + said}
+            yield from self.ready(150)
+            return {"ok": True, "say": "GermOS is ready."}
+        raise Failed(WHY[GONE])
+
+    def ready(self, seconds):
+        """Waits until the HP has said that it is ready since ready_at was cleared. Returns what the chooser said."""
+        end, said = self.clock() + seconds, []
+        while self.ready_at is None:
+            line = yield end
+            if line is None:
+                raise Failed("GermOS did not come back in %d seconds. %s" % (seconds, " ".join(said)))
+            if "chooser: " in line:
+                said.append(line[line.index("chooser: "):])
+        return " ".join(said)
+
+    # --- eyes
+
+    def look(self, patient=False):
+        """The screen, or what an exchange ends with."""
+        kinds = []
+        while len(kinds) < 3:
+            self.send(seal("germos look"))
+            before = self.ready_at
+            first = yield from self.one_answer(r"look: screen [0-9a-f]{3} [0-9a-f]{3} cursor [ -~]+")
+            self.stop_by(first, patient)
+            if first in STOPS or first == GONE:
+                return first
+            kinds.append(first)
+            if first in ("hand: ?", OLD):
+                continue
+            rows, whole, end = {}, first not in (DAMAGED, NOFIT), None
+            start = last = self.clock()
+            while end is None:                          # also after damage: the other rows are still coming
+                wake = min(last + (ANSWER_S if whole else 3), start + GROW_S)
+                line = yield wake
+                if self.ready_at != before:
+                    return GONE
+                if line is None:
+                    if self.clock() < wake:
+                        continue
+                    if whole:
+                        raise Failed("The look was lost half-way.")
+                    break
+                text = sealed(line) or ""
+                if row := LOOK_ROW.fullmatch(text):
+                    rows[int(row[1], 16)] = row[2]
+                elif done := LOOK_END.fullmatch(text):
+                    end = int(done[1], 16)
+                elif marked(line):
+                    whole = False
+                else:
+                    continue                            # not of this look: it gives it no more time
+                last = self.clock()
+            if whole and sorted(rows) == list(range(end)) and int(first.split()[3], 16) == end:
+                return {"screen": first[6:], "rows": [cells(rows[i]) for i in range(end)]}
+        return OLD if kinds == [OLD] * 3 else DAMAGED
+
+    def look_order(self):
+        got = yield from self.look()
+        return {"ok": True, **(got if isinstance(got, dict) else self.clear(self.clear_old(got)))}
+
+    def facts_order(self):
+        return {"ok": True, "facts": (yield from self.known_facts()), "stopped": self.stopped}
+
+    # --- hands
+
+    def type(self, keys):
+        got = yield from self.may_act()
+        return (yield from self.keys(keys, got))
+
+    def keys(self, keys, got):
+        """Types the keys, 24 to an order. Says how many GermOS took, and why it stopped."""
+        self.not_on_owners_line(got)
+        taken = 0
+        for at in range(0, len(keys), 24):
+            number = self.next_number()
+            answer = yield from self.ask("germos keys %s %s" % (number, keys[at:at + 24].hex()),
+                                         r"hand: line|hand: keys %s [0-9a-f]{2} (all|owner|full|refused)" % number,
+                                         limit=GROW_S if b"\r" in keys[at:at + 24] else ANSWER_S)     # Enter may start a grow
+            so_far = " %d of %d keys had gone in before that." % (taken, len(keys))
+            if answer == "hand: line":
+                raise Failed("Not typed: the owner has an unfinished line on the HP." + so_far)
+            try:
+                count, why = self.clear(answer).split()[3:5]
+            except Failed as end:
+                raise Failed(str(end) + so_far) from None
+            taken += int(count, 16)
+            if why == "owner":
+                self.stop(STOPS["hand: busy"])
+                raise Failed("Stopped: the owner touched the HP. %d of %d keys had gone in. Ask the owner before going on."
+                             % (taken, len(keys)))
+            if why == "full":
+                raise Failed("The line is full: %d of %d keys went in." % (taken, len(keys)))
+            if why == "refused":
+                raise Failed("GermOS does not take that word from Claude's hands.")
+        return {"ok": True, "say": "All %d keys went in." % taken}
+
+    def open_app(self, name):
+        got = yield from self.may_act()
+        if got["focus"] != "prompt" or got["line"] != "none":
+            raise Failed("Not opened: an app is running, or a line stands unfinished on the HP.")
+        return (yield from self.keys(b"! " + name.encode() + b"\r", got))
+
+    def close_app(self):
+        got = yield from self.may_act()
+        if got["focus"] != "app":
+            raise Failed("No app has the keys on the HP.")
+        return (yield from self.keys(b"\x1b", got))
+
+    def click(self, column, row):
+        columns, rows = ((yield from self.may_act())["screen"]).split()
+        if column >= columns or row >= rows:
+            raise Failed("Not clicked: the screen has %d columns and %d rows, counted from 0." % (int(columns, 16), int(rows, 16)))
+        for word, cell in (("point", " %s %s" % (column, row)), ("click", "")):
+            order = "%s %s%s" % (word, self.next_number(), cell)
+            if self.clear((yield from self.ask("germos " + order, "hand: line|hand: " + order))) == "hand: line":
+                raise Failed("Not clicked: the owner has an unfinished line on the HP.")
+        return {"ok": True, "say": "Clicked."}
+
+    # --- a new seed: sent, checked, tried once, and kept only when it has shown that it works (HANDS.md 5.4, 9.3)
+
+    def give_seed(self, sha):
+        seed = self.read_seed(sha)
+        count = (len(seed) + 511) // 512
+        self.not_on_owners_line((yield from self.may_act()))
+        begin = "germos seed begin %08x %s" % (len(seed), sha)
+        begun = r"seed: (begin [abc] %04x|none|not now|size|disk)" % count
+        place = self.seed_answer((yield from self.ask(begin, begun)), "seed: begin").split()[2]
+        for i in range(count):
+            data = seed[512 * i:512 * i + 512].ljust(512, b"\0")
+            self.seed_answer((yield from self.ask("germos seed put %04x %s" % (i, data.hex()), "seed: (put %04x|none|order|disk)" % i)),
+                             "seed: put")
+        self.seed_answer((yield from self.ask("germos seed end", "seed: (end [abc] [0-9a-f]{16}|wrong [0-9a-f]{16}|none|order|disk)")),
+                         "seed: end %s %s" % (place, sha[:16]))
+        self.ready_at = None
+        answer = yield from self.ask(
+            "germos seed try", "hand: line|seed: (try %s [0-9a-f]{8}|none|order|not now|not healthy yet|disk)" % place, once=True)
+        if answer not in (NOFIT, GONE):
+            self.seed_answer(answer, "seed: try")
+        said = yield from self.ready(300)
+        try:
+            yield from self.keep(begin, begun, place, sha)
+        except Failed as why:
+            raise Failed("The new seed is not kept: %s If it runs, GermOS goes back to the old one by itself, from 5 minutes after"
+                         " its start. %s" % (why, said)) from None
+        say = "The new seed runs from place %s and is kept. %s" % (place, said)
+        return {"ok": True, "say": say + (" The hands are stopped: %s." % self.stopped if self.stopped else "")}
+
+    def keep(self, begin, begun, place, sha):
+        ready = self.ready_at
+        while True:
+            got = yield from self.known_facts()
+            if (got["place"], got["try"], got["state"], got["sha"]) != (place, "yes", "trying", sha[:16]) or got["seq"] == "-":
+                raise Failed("GermOS runs from place %s, try %s, state %s." % (got["place"], got["try"], got["state"]))
+            if got["health"] == "yes" or (got["health"] == "none" and self.clock() >= ready + 60):
+                break
+            self.in_time(ready, "It did not say that it is healthy.")
+            yield from self.rest(3)
+        eyes = yield from self.patiently(ready, lambda: self.look(patient=True))
+        if isinstance(eyes, str):
+            self.clear(eyes)
+        self.seed_answer((yield from self.patiently(ready, lambda: self.ask(begin, begun, patient=True))), "seed: begin")
+        answer = yield from self.patiently(ready, lambda: self.ask(
+            "germos seed keep " + got["seq"], "seed: (kept %s [0-9a-f]{8}|none|not now|disk)" % place, once=True, patient=True))
+        if answer not in (NOFIT, GONE):
+            self.seed_answer(answer, "seed: kept")
+            return
+        got = yield from self.known_facts()
+        if (got["state"], got["good"]) != ("settled", place):
+            raise Failed("The keep was not answered, and the record does not show it.")
+
+    def patiently(self, ready, step):
+        """A step of the keep, again while someone uses the HP. Afterwards the hands wait for the owner's word all the same."""
+        while True:
+            self.in_time(ready, "The time was up.")
+            answer = yield from step()
+            if answer != "hand: busy":
+                return answer
+            self.stop(STOPS[answer])
+            yield from self.rest(3)
+
+    def in_time(self, ready, why):
+        if self.clock() >= ready + 280:
+            raise Failed(why)
+
+    def seed_answer(self, answer, wanted):
+        if not self.clear(answer).startswith(wanted):
+            raise Failed("GermOS refused: %s." % answer)
+        return answer
+
+    def read_seed(self, sha):
+        """Only a seed the owner has let into the seeds folder, and only when it is whole."""
+        try:
+            with open(os.path.join(self.seeds, sha + ".efi"), "rb") as f:
+                seed = f.read(SEED_MAX + 1)
+        except OSError:
+            raise Failed("No such seed is on this helper's list.") from None
+        if not 0 < len(seed) <= SEED_MAX or hashlib.sha256(seed).hexdigest() != sha:
+            raise Failed("The seed's file is not what its name says.")
+        return seed
+
+    def parse(self, line):
+        """The order for a client's line, to the letter; None when it is not one."""
+        fixed = {"germos count": self.count, "germos molt undo": lambda: self.undo_or_restart(True),
+                 "germos restart": lambda: self.undo_or_restart(False), "hand look": self.look_order,
+                 "hand facts": self.facts_order, "hand close": self.close_app}
+        if line in fixed:
+            return fixed[line]()
+        if m := re.fullmatch(r"hand keys ((?:0d|08|09|1b|[2-6][0-9a-f]|7[0-9a-e]){1,512})", line):
+            return self.type(bytes.fromhex(m[1]))
+        if m := re.fullmatch(r"hand open ([!-~](?:[ -~]{0,38}[!-~])?)", line):
+            return self.open_app(m[1])
+        if m := re.fullmatch(r"hand click ([0-9a-f]{3}) ([0-9a-f]{3})", line):
+            return self.click(m[1], m[2])
+        if m := re.fullmatch(r"hand seed ([0-9a-f]{64})", line):
+            return self.give_seed(m[1])
+        return None
+
+
 class Line:
-    def __init__(self, fd, listener, log_path):
+    def __init__(self, fd, listener, log_path, seeds):
         self.fd, self.listener, self.log_path = fd, listener, log_path
         self.log = open(log_path, "a", encoding="utf-8")
         self.clients = {}   # socket: what it has sent so far of its line
         self.buf = b""      # what the HP has sent so far of its line
+        self.hands = Hands(self.write, self.note, seeds, log_path + ".stop")
+        self.order = self.asker = self.wake = None      # the order that runs, who asked, and when it wants to be woken
+        self.name = ""                                  # its words, as far as they tell which order it is
+        self.last = {"ok": False, "say": "No order has ended yet."}
 
     def note(self, text):
+        """A line of the log: `<` the HP said it, `>` it was sent, `!` the helper's own."""
         now = datetime.datetime.now().isoformat(timespec="milliseconds")
-        self.log.write("%s %s\n" % (now, text))
-        self.log.flush()
-        if self.log.tell() > LOG_MAX:
-            self.log.close()
-            os.replace(self.log_path, self.log_path + ".1")
-            self.log = open(self.log_path, "a", encoding="utf-8")
+        try:
+            self.log.write("%s %s\n" % (now, text))
+            self.log.flush()
+            if self.log.tell() > LOG_MAX:
+                self.log.close()
+                os.replace(self.log_path, self.log_path + ".1")
+                self.log = open(self.log_path, "a", encoding="utf-8")
+        except (OSError, ValueError) as exc:            # a full disk must not stop the helper from seeing the owner's keys
+            sys.stderr.write("hp-lined: the log cannot be written: %s\n" % exc)
+
+    def write(self, data):
+        """True when it all went out. The port takes a line at once; if it is slow, it gets two seconds."""
+        end = time.monotonic() + 2
+        while data and time.monotonic() < end:
+            try:
+                data = data[os.write(self.fd, data):]
+            except BlockingIOError:
+                select.select([], [self.fd], [], 0.1)
+            except OSError:
+                break
+        if data:
+            self.note("! not sent whole")
+        return not data
 
     def drop(self, client):
         self.clients.pop(client, None)
@@ -68,11 +570,33 @@ class Line:
         except OSError:          # gone, or too slow to read: the HP's line goes on without it
             self.drop(client)
 
+    def reply(self, client, ok, say, **more):
+        if client in self.clients:
+            self.tell(client, OWN + json.dumps({"ok": ok, "say": say, **more}))
+
     def heard(self, raw):
         text = plain(raw)
-        self.note(text)
+        self.note("< " + text)
         for client in list(self.clients):
             self.tell(client, text)
+        self.hands.heard(text, bool(self.order))
+        if self.order:
+            self.step(text)
+
+    def step(self, line):
+        """Gives the running order a line, or None when its time has come."""
+        try:
+            self.wake = self.order.send(line)
+            return
+        except StopIteration as end:
+            answer = {"say": "", **end.value}
+        except Failed as why:
+            answer = {"ok": False, "say": str(why).strip()}
+        except Exception as exc:        # a fault here must not take the helper, and the owner's stop, down with it
+            answer = {"ok": False, "say": "The helper has a fault: %r" % exc}
+        self.order, self.last = None, {**answer, "say": "%s: %s" % (self.name, answer["say"] or "done")}
+        self.note("! done: %s %s" % ("ok" if answer["ok"] else "NOT OK", answer["say"]))
+        self.reply(self.asker, **answer)
 
     def from_hp(self):
         """False when the cable has gone."""
@@ -95,7 +619,7 @@ class Line:
 
     def from_client(self, client):
         try:
-            chunk = client.recv(256)
+            chunk = client.recv(4096)
         except BlockingIOError:
             return
         except OSError:
@@ -104,28 +628,41 @@ class Line:
             self.drop(client)
             return
         line = self.clients[client] + chunk
-        if b"\n" not in line and len(line) <= 64:
+        if b"\n" not in line and len(line) <= CLIENT_MAX:
             self.clients[client] = line
             return
-        order, _, rest = line.partition(b"\n")
+        word, _, rest = line.partition(b"\n")
         self.clients[client] = b""
-        if order not in ORDERS or rest:      # one line at a time, to the letter
-            self.note("! refused: %s" % plain(line[:80]))
-            self.tell(client, OWN + "refused: not one of the orders this helper passes on")
+        text = word.decode("latin-1")
+        one = not rest and len(word) <= CLIENT_MAX      # one line at a time
+        if one and text == "hand last":
+            if self.order:
+                self.reply(client, False, "%s: still running. Ask again later." % self.name)
+            else:
+                self.reply(client, **self.last)
             return
-        self.note("> %s" % order.decode())
-        try:
-            sent = os.write(self.fd, order + b"\n")
-        except OSError:
-            sent = 0
-        if sent != len(order) + 1:
-            self.note("! not sent whole")
-            self.tell(client, OWN + "the order did not go out whole")
+        if one and re.fullmatch(r"hand resume [ -~]{1,1000}", text):
+            freed = self.hands.resume(text[12:])
+            self.reply(client, freed, "The hands may go on." if freed else "The stop cannot be taken away: its file does not go.")
+            return
+        order = self.hands.parse(text) if one else None
+        if order is None:
+            self.note("! refused: %s" % plain(line[:80]))
+            self.reply(client, False, "refused: not one of the orders this helper passes on")
+        elif self.order:
+            self.reply(client, False, "Another order is still running on the HP.")
+        else:
+            self.order, self.asker, self.name = order, client, re.sub(" keys .*", " keys", text)[:30]
+            self.step(None)
 
     def run(self):
+        heard_at = time.monotonic()
         while True:
-            ready, _, _ = select.select([self.fd, self.listener, *self.clients], [], [], 1.0)
-            if not ready and self.buf:       # a line without an end, such as a prompt
+            wait = min(1.0, max(0.0, self.wake - time.monotonic())) if self.order else 1.0
+            ready, _, _ = select.select([self.fd, self.listener, *self.clients], [], [], wait)
+            if self.fd in ready:
+                heard_at = time.monotonic()
+            elif self.buf and not self.order and time.monotonic() - heard_at >= 1.0:   # a line without an end, such as a prompt
                 raw, self.buf = self.buf, b""
                 self.heard(raw)
             for one in ready:
@@ -142,13 +679,15 @@ class Line:
                         self.clients[client] = b""
                 elif one in self.clients:
                     self.from_client(one)
+            if self.order and time.monotonic() >= self.wake:
+                self.step(None)
 
 
 def main(argv):
-    if len(argv) != 3:
-        sys.stderr.write("usage: hp-lined PORT SOCKET LOG\n")
+    if len(argv) != 4:
+        sys.stderr.write("usage: hp-lined PORT SOCKET LOG SEEDS\n")
         return 2
-    port, socket_path, log_path = argv
+    port, socket_path, log_path, seeds = argv
     try:
         fd = open_port(port)
     except OSError as exc:
@@ -160,7 +699,7 @@ def main(argv):
     listener.bind(socket_path)
     os.chmod(socket_path, 0o660)
     listener.listen(4)
-    line = Line(fd, listener, log_path)
+    line = Line(fd, listener, log_path, seeds)
     line.note("! the helper holds the cable")
     return line.run()
 

@@ -1,10 +1,10 @@
-# Kiln: holds the serial cable to the HP and passes on a few fixed orders to GermOS (docs/HP.md).
+# Kiln: holds the serial cable to the HP and is Claude's hands and eyes in GermOS (docs/HP.md).
 # The owner installs it: sudo scripts/hp/install.sh. Not enabled: the operator starts it when the HP is in use.
 [Unit]
-Description=Kiln: the cable to the HP, a few fixed orders only (docs/HP.md)
+Description=Kiln: the cable to the HP, Claude's hands and eyes in GermOS (docs/HP.md)
 
 [Service]
-ExecStart=/usr/local/lib/kiln-hp/hp-lined /dev/ttyUSB0 /run/kiln-hp/line.sock /var/log/kiln-hp/line.log
+ExecStart=/usr/local/lib/kiln-hp/hp-lined /dev/ttyUSB0 /run/kiln-hp/line.sock /var/log/kiln-hp/line.log /var/lib/kiln-hp/seeds
 # No Restart: a helper that lost the cable stays down until it is started again, so it never takes the cable by surprise.
 User=kiln-hp
 Group=indy
