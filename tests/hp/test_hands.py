@@ -267,6 +267,15 @@ class Eyes(Case):
         self.germos.instead["look"] = [self.germos.look(None)[:3]]
         self.fails("hand look", "half-way")
 
+    def test_the_ready_line_shown_on_the_screen_is_no_restart(self):
+        for shown in ("look: row 010 S7: keyboard ready f82dcae5", "> S7: keyboard ready"):
+            self.hands.heard(shown, True)
+            self.assertIsNone(self.hands.ready_at, shown)
+        for real in ("S7: keyboard ready", "S7: keyboard ready "):
+            self.hands.ready_at = None
+            self.hands.heard(real, False)
+            self.assertEqual(self.hands.ready_at, self.now, real)
+
     def test_look_and_facts_go_on_after_the_owners_stop(self):
         self.hands.stopped = "someone is using the HP"
         self.works("hand look")

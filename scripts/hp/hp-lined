@@ -120,7 +120,7 @@ class Hands:
 
     def heard(self, line, running):
         """Everything the HP says passes here first, whether an order runs or not."""
-        if READY in line:
+        if line.strip() == READY:       # a line of its own: a look's row or a note may show the same words
             self.ready_at, self.slow_until = self.clock(), 0
         elif re.search(r"(^|> ?)! ", line):             # a grow, or a question: GermOS waits for its broker
             self.slow_until = self.clock() + GROW_S
@@ -314,7 +314,7 @@ class Hands:
             line = yield end
             if line is None:
                 raise Failed("GermOS did not come back in %d seconds. %s" % (seconds, " ".join(said)))
-            if "chooser: " in line:
+            if "chooser: " in line:         # right after a start a stray byte may stand before it
                 said.append(line[line.index("chooser: "):])
         return " ".join(said)
 
