@@ -33,7 +33,7 @@ Claude can give the HP a new version over the cable, but only one the owner has 
 
     sudo ~/Projects/kiln/scripts/hp/install.sh seed FILE
 
-(`unseed` takes every version off the list again.) It is sent, checked, started once, and kept only when it has shown its screen and can take a next version. Otherwise GermOS goes back to the old one by itself. A version that was kept and hangs at a later start needs the USB stick.
+(`unseed` takes every version off the list again.) It is sent, checked, started once, and kept only when it is that version which answers, has shown its screen and can take a next version. Otherwise GermOS goes back to the old one by itself. A version that was kept and hangs at a later start needs the USB stick.
 
 ## How it is held
 

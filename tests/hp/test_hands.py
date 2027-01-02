@@ -33,6 +33,9 @@ ROWS = ["prompt             q", "", r"a\5cb", r"> 2+3=5 \a0\e7\01\02"]
 SCREEN = ["prompt             q", "", "a\\b", "> 2+3=5  g\u2588?"]
 
 
+NAMED = b"facts: seed %s\0"      # how a seed's file carries its name
+
+
 class GermOS:
     """Answers each line with a list of (seconds later, line)."""
 
@@ -42,6 +45,7 @@ class GermOS:
         self.facts["try"] = "no"
         self.typed, self.seen, self.instead, self.sectors = b"", [], {}, {}
         self.keeps = True       # a tried seed starts
+        self.new = "6"          # the name it gives itself
 
     def hear(self, line):
         """instead[word]: answers to give in place of its own, one for each time the word comes; None for its own."""
@@ -102,7 +106,7 @@ class GermOS:
 
     def start_try(self):
         if self.keeps:
-            self.facts.update(place="a", sha=self.sha[:16], seq="00000003", state="trying", last="--")
+            self.facts.update(seed=self.new, place="a", sha=self.sha[:16], seq="00000003", state="trying", last="--")
             self.facts["try"] = "yes"
         else:
             self.facts.update(seq="00000003", state="failed", last="--")
@@ -440,7 +444,7 @@ class OldOrders(Case):
 class Seeds(Case):
     def setUp(self):
         super().setUp()
-        self.seed = bytes(range(256)) * 4 + b"the end"
+        self.seed = bytes(range(256)) * 4 + NAMED % b"6" + b"the end"
         self.sha = hashlib.sha256(self.seed).hexdigest()
         self.put(self.sha, self.seed)
         self.order_line = "hand seed " + self.sha
@@ -559,10 +563,23 @@ class Seeds(Case):
             self.assertEqual(self.order(self.order_line)["ok"], settled)
             self.assertEqual(self.germos.seen.count("seed keep"), 1)
 
+    def test_another_seed_than_the_one_sent_is_not_kept(self):
+        self.germos.new = "5"
+        self.fails(self.order_line, "Seed 5 answers, and the file holds 6")
+        self.assertNotIn("seed keep", self.germos.seen)
+
+    def test_a_seed_without_one_name_is_not_kept(self):
+        for data, words in ((b"no name", "no name"), (NAMED % b"6" + NAMED % b"7", "6 and 7")):
+            self.setUp()
+            sha = hashlib.sha256(data).hexdigest()
+            self.put(sha, data)
+            self.fails("hand seed " + sha, words)
+            self.assertNotIn("seed keep", self.germos.seen)
+
     def test_the_largest_seed(self):
         for size, fits in ((lined.SEED_MAX, True), (lined.SEED_MAX + 1, False), (0, False)):
             self.setUp()
-            data = b"x" * size
+            data = (NAMED % b"6")[:size].ljust(size, b"x")
             sha = hashlib.sha256(data).hexdigest()
             self.put(sha, data)
             if fits:

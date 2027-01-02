@@ -444,19 +444,25 @@ class Hands:
             self.seed_answer(answer, "seed: try")
         said = yield from self.ready(300)
         try:
-            yield from self.keep(begin, begun, place, sha)
+            yield from self.keep(begin, begun, place, sha, self.seed_names(seed))
         except Failed as why:
             raise Failed("The new seed is not kept: %s If it runs, GermOS goes back to the old one by itself, from 5 minutes after"
                          " its start. %s" % (why, said)) from None
-        say = "The new seed runs from place %s and is kept. %s" % (place, said)
+        say = "The new seed, %s, runs from place %s and is kept. %s" % (self.seed_names(seed)[0], place, said)
         return {"ok": True, "say": say + (" The hands are stopped: %s." % self.stopped if self.stopped else "")}
 
-    def keep(self, begin, begun, place, sha):
+    def seed_names(self, seed):
+        """The name a seed gives itself in facts, as its file carries it: one, or the seed is never kept."""
+        return sorted({name.decode() for name in re.findall(rb"facts: seed ([0-9a-z]{1,8})\0", seed)})
+
+    def keep(self, begin, begun, place, sha, names):
         ready = self.ready_at
         while True:
             got = yield from self.known_facts()
             if (got["place"], got["try"], got["state"], got["sha"]) != (place, "yes", "trying", sha[:16]) or got["seq"] == "-":
                 raise Failed("GermOS runs from place %s, try %s, state %s." % (got["place"], got["try"], got["state"]))
+            if [got["seed"]] != names:       # place, try and sum come from the chooser; this one from the seed that runs
+                raise Failed("Seed %s answers, and the file holds %s." % (got["seed"], " and ".join(names) or "no name"))
             if got["health"] == "yes" or (got["health"] == "none" and self.clock() >= ready + 60):
                 break
             self.in_time(ready, "It did not say that it is healthy.")
