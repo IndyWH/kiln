@@ -166,3 +166,14 @@ stage8/fixtures/disk-zapnote.bin
 stage8/copy8d.py
 stage8/hp-copy.sh
 stage8/hp-flash8d.sh
+stage9/HANDS.md
+stage9/hands.py
+stage9/checkhands.py
+stage9/test-9b.sh
+stage9/fixtures/standin9b.asm
+stage9/fixtures/standin9b.bin
+stage9/fixtures/tworows.asm
+stage9/fixtures/tworows.bin
+stage9/checkseed.py
+stage9/test-seeds.md
+stage9/fixtures/badseed9b.asm
