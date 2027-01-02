@@ -4,6 +4,13 @@
 
 Part 5 of docs/INSTALL.md, first start, is done: guard, snapshots, rules hook, machine rules, agents, NVIDIA checks, the Omarchy look, and a measured baseline. Open:
 
+00000000000000000000. 2 Jan 2027, 05:20. **Ring 9b, the night of 1 Jan** (germos stage9/rulings-9b.md, 123 rulings). Works in the twin: look, facts, keys, hands off,
+the owner's keys always first (items 3, 4, 4b); the chooser, which starts the file or a seed from a place and goes back by itself (items 6 to 6d, reviewed, GO).
+**Both gates frozen**, eleven paths (germos 992ca20): the owner runs the payload table once by hand, want `0 wrong`. Item 7 (the seed writes new versions to
+its disk) with the builder now; then a storage review, 8 (seed 5 recorded), 9 and 10 (seed 6, the mouse), 11 (day tool), 12 (rehearsal with Kiln's real
+helper), 13 (one visit with the stick). **Kiln's helper with hands and eyes: written, 84 tests, NOT installed** (docs/HP.md); second review after the
+rehearsal, then the owner installs it and the MCP server is registered. Nothing since bec2a11 (kiln) and faa48dd (germos) is pushed.
+
 0000000000000000000. 1 Jan 2027, 18:45. **Ring 9a CLOSED by the owner's word: GermOS starts from the HP's own disk**, no stick in, back 15 s after `hp restart`. A USB stick
 still comes first. The HP stays on; firewall closed again. Ring 9b: spec, plan and rulings approved (germos stage9/rulings-9b.md), HANDS.md written, with the
 reviewer; then its freeze by the owner's hand, then the code. Nothing since bb003e0 (germos) and fbe89b7 (kiln) is pushed.
